@@ -26,7 +26,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          file: packages/apmcm-2026-repro/Dockerfile
+          file: packages/apmcm-repro/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/apmcm-2026-repro:2026
