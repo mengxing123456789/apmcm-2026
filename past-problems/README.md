@@ -14,7 +14,7 @@ manifest.json                                             # 14 个原始归档�
 
 - `statements/` 覆盖 2015–2026；`2016` 只有文本、没有独立 PDF（归档里是 docx 附件）。
 - 题面 PDF 共 32 份；从官方 zip/rar 中只抽取 `*Problem*.pdf`，**没有**把 100 MB+ 的附件数据带进来。
-- 原始归档（14 个，258 MB，其中 `2019 APMCM Problems.zip` 128.8 MB 超过 GitHub 单文件上限）未入库；`manifest.json` 保留了文件名与字节数，便于回官方页面核对。
+- 原始归档（14 个，258 MB）已打包为 Release 资产 `apmcm-past-problems-2015-2026.zip`，不需要时可不下载；`manifest.json` 保留文件名与字节数。
 - `2023-5` 的“五一杯”不是 APMCM 主赛，已剔除。
 
 ## 怎么用

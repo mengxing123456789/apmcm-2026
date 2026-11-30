@@ -19,6 +19,7 @@
 |---|---|---|
 | `apmcm-2026-v1.0.0-source.zip` | 完整仓库 `git archive`（含 paper/code/results/tables/figures、skills、official、past-problems、award-papers、docs、packages、release） | 约 119 MB |
 | `apmcm-2026-data-and-weights-v1.0.0.zip.001/.002/.003` | 官方标签/SAR/光学/公开栅格/DEM + 15 个 checkpoint（三个分卷必须一起下载） | 合计 2.8 GiB |
+| `apmcm-past-problems-2015-2026.zip` | 2015–2026 全部原始赛题与附件资料（258 MB，来自本地归档） | 约 254 MB |
 | `DATA_AND_WEIGHTS.md` | 分卷内容、解压命令、校验方法 | — |
 | `DATA_SHA256SUMS.txt` | 三个分卷的 SHA256 | — |
 
@@ -36,10 +37,10 @@ GitHub Actions 已构建并推送：
 
 ```
 ghcr.io/mengxing123456789/apmcm-2026-repro:2026
-ghcr.io/mengxing123456789/apmcm-2026-repro:sha-063979dd7c5b885517bc0d72d5689f4180da61f3
+ghcr.io/mengxing123456789/apmcm-2026-repro:sha-829d0af6aee0da51fcf4113a96685410bcb25466
 ```
 
-摘要 `sha256:34f816681b85b24e802248c22cab48ec49e3091d4bc1ec009932d276d12eb85f`。私有仓库的镜像需要 `docker login ghcr.io` 后拉取；容器内已实测 `check_reproduction.py` 17/17 + 118/118、`xelatex ×2` 40 页 0 error。
+摘要 `sha256:ae157ee9ebdae50a047781ebd0cdddbc11475029780d09ceabfdfea226caa2f9`。公开包可匿名拉取；容器内已实测 `check_reproduction.py` 17/17 + 118/118、`xelatex ×2` 40 页 0 error。
 
 ## 验证过什么
 
