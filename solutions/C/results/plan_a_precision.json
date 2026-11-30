@@ -1,0 +1,156 @@
+[
+ {
+  "file": "tab01.tex",
+  "table": "0.850",
+  "prose": "0.85",
+  "n": 4,
+  "why": "mod recall，4 处同量"
+ },
+ {
+  "file": "tab03.tex",
+  "table": "0.007",
+  "prose": "0.0073",
+  "n": 1,
+  "why": "F01 flat-tv Holm p"
+ },
+ {
+  "file": "tab03.tex",
+  "table": "0.008",
+  "prose": "0.0079",
+  "n": 1,
+  "why": "F01 flat-tv raw p"
+ },
+ {
+  "file": "tab03.tex",
+  "table": "0.009",
+  "prose": "0.0088",
+  "n": 2,
+  "why": "F01 两行 perm p（同量，2 处）"
+ },
+ {
+  "file": "tab03.tex",
+  "table": "0.013",
+  "prose": "0.0130",
+  "n": 1,
+  "why": "F01 mod-tv raw p"
+ },
+ {
+  "file": "tab03.tex",
+  "table": "0.017",
+  "prose": "0.0173",
+  "n": 1,
+  "why": "Fpeak flat-tv Holm p"
+ },
+ {
+  "file": "tab03.tex",
+  "table": "0.026",
+  "prose": "0.0264",
+  "n": 1,
+  "why": "Q50 flat-tv raw p"
+ },
+ {
+  "file": "tab03.tex",
+  "table": "0.061",
+  "prose": "0.0612",
+  "n": 1,
+  "why": "F01 mod-tv Holm p"
+ },
+ {
+  "file": "tab05.tex",
+  "table": "0.997",
+  "prose": "0.9968",
+  "n": 1,
+  "why": "flat Hill R2"
+ },
+ {
+  "file": "tab05.tex",
+  "table": "366.75",
+  "prose": "366.746",
+  "n": 1,
+  "why": "tv logit AIC"
+ },
+ {
+  "file": "tab05.tex",
+  "table": "366.77",
+  "prose": "366.768",
+  "n": 1,
+  "why": "tv Hill AIC"
+ },
+ {
+  "file": "tab09.tex",
+  "table": "0.26",
+  "prose": "0.264",
+  "n": 1,
+  "why": "head-up group-size OR_lo"
+ },
+ {
+  "file": "tab09.tex",
+  "table": "0.41",
+  "prose": "0.411",
+  "n": 1,
+  "why": "vocal group-size OR_lo"
+ },
+ {
+  "file": "tab09.tex",
+  "table": "0.44",
+  "prose": "0.439",
+  "n": 1,
+  "why": "head-up group-size OR"
+ },
+ {
+  "file": "tab09.tex",
+  "table": "0.5520",
+  "prose": "0.552",
+  "n": 1,
+  "why": "distance GEE p"
+ },
+ {
+  "file": "tab09.tex",
+  "table": "0.58",
+  "prose": "0.576",
+  "n": 1,
+  "why": "group-size GEE OR"
+ },
+ {
+  "file": "tab09.tex",
+  "table": "0.73",
+  "prose": "0.730",
+  "n": 1,
+  "why": "head-up group-size OR_hi"
+ },
+ {
+  "file": "tab09.tex",
+  "table": "1.09",
+  "prose": "1.094",
+  "n": 1,
+  "why": "distance GEE OR_hi"
+ },
+ {
+  "file": "tab09.tex",
+  "table": "1.65",
+  "prose": "1.649",
+  "n": 1,
+  "why": "approach group-size OR_hi"
+ },
+ {
+  "file": "tab10.tex",
+  "table": "1.14",
+  "prose": "1.144",
+  "n": 1,
+  "why": "flat expected recruits at 150 m"
+ },
+ {
+  "file": "tab_vocal.tex",
+  "table": "0.17",
+  "prose": "0.173",
+  "n": 1,
+  "why": "control mean tokens"
+ },
+ {
+  "file": "tab_vocal.tex",
+  "table": "1.11",
+  "prose": "1.109",
+  "n": 1,
+  "why": "type-match lift"
+ }
+]

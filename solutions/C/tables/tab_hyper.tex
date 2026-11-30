@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{Model and inference settings that are held fixed across the reported results.}
+\label{tab:chyper}
+\small
+\begin{tabular}{p{0.28\linewidth}p{0.42\linewidth}p{0.20\linewidth}}
+\toprule
+Setting & Value & Applies to \\
+\midrule
+Curve family & Four-parameter Hill and logit curves fitted per call type and distance; both reported, the AIC winner is not assumed & P2 \\
+Model selection & AIC, BIC and leave-one-distance-out cross-validation, reported side by side & P2 \\
+Block bootstrap & 500 resamples of whole replicates, not of individual rows & P2 confidence intervals \\
+Weight uncertainty & 1{,}000 Dirichlet draws with concentration $\kappa=21.73$ & P4 objective weights \\
+Permutation test & 2{,}000 permutations for the log-linear independence test & P4 response combinations \\
+Operating points & Fidelity thresholds 0.5 and 0.7; reliability threshold $\theta=0.5$ and $0.7$ & P2, P3 \\
+Expected responders & Counted inside a 50~m radius around the source & P4 \\
+Compute & All analyses run on one workstation CPU; no GPU is used and no step is stochastic beyond the seeded bootstrap and permutation draws & all \\
+\bottomrule
+\end{tabular}
+\end{table}

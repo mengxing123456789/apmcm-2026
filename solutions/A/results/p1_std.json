@@ -1,0 +1,19 @@
+{
+  "n": 261,
+  "per_image": {
+    "min": 0.003098423359915614,
+    "median": 0.005911213345825672,
+    "max": 0.010193117894232273,
+    "mean": 0.005996921099722385,
+    "sd": 0.0012543033808469772,
+    "cv": 0.20915789902210236,
+    "ratio_max_min": 3.2897756099700928
+  },
+  "per_pixel": {
+    "p01": 0.0019409656524658203,
+    "p50": 0.004991849418729544,
+    "p99": 0.01773834228515625,
+    "max": 0.0438232421875
+  },
+  "note": "per-image mean posterior std spans a narrow band, so an uncertainty-adaptive threshold has no cross-image signal to key on; script 15 measured the resulting gain at 0.0001 IoU."
+}

@@ -1,0 +1,121 @@
+{
+ "rates_pct": {
+  "all": 38.8489,
+  "call": 64.7482,
+  "control": 12.9496,
+  "call_flat": 60.4167,
+  "call_mod": 63.6364,
+  "call_tv": 68.9655,
+  "call_context_commuting": 53.846199999999996,
+  "call_context_after": 52.7778,
+  "call_context_searching": 94.7368
+ },
+ "bins_pct": {
+  "1-4": 87.03699999999999,
+  "5-9": 57.1429,
+  "10-19": 66.6667,
+  "20+": 29.0323
+ },
+ "trend": {
+  "z": -4.978765373595249,
+  "p": 6.399115935988095e-07
+ },
+ "combo": {
+  "chi2": 98.82659846547314,
+  "p": 1.8844550411516543e-18,
+  "dof": 7,
+  "cramers_v": 0.5962309631230116
+ },
+ "latency": {
+  "headsUp": {
+   "Intercept": {
+    "coef": 0.913078,
+    "p": 0.000156
+   },
+   "C(CallType)[T.mod]": {
+    "coef": 0.00832,
+    "p": 0.973606
+   },
+   "C(CallType)[T.tv]": {
+    "coef": 0.130113,
+    "p": 0.606973
+   },
+   "C(Context)[T.after]": {
+    "coef": -0.149917,
+    "p": 0.621715
+   },
+   "C(Context)[T.searching]": {
+    "coef": -0.258684,
+    "p": 0.352974
+   },
+   "zDistance": {
+    "coef": 0.116182,
+    "p": 0.389196
+   },
+   "zNpenguins": {
+    "coef": -0.035771,
+    "p": 0.841175
+   }
+  },
+  "approach": {
+   "Intercept": {
+    "coef": 2.514934,
+    "p": 1e-06
+   },
+   "C(CallType)[T.mod]": {
+    "coef": -0.191645,
+    "p": 0.610174
+   },
+   "C(CallType)[T.tv]": {
+    "coef": -0.401601,
+    "p": 0.263759
+   },
+   "C(Context)[T.after]": {
+    "coef": 0.078067,
+    "p": 0.821344
+   },
+   "C(Context)[T.searching]": {
+    "coef": -0.005585,
+    "p": 0.986585
+   },
+   "zDistance": {
+    "coef": 0.456133,
+    "p": 0.002321
+   },
+   "zNpenguins": {
+    "coef": 0.117722,
+    "p": 0.465711
+   }
+  },
+  "vocal": {
+   "Intercept": {
+    "coef": 1.113155,
+    "p": 0.0
+   },
+   "C(CallType)[T.mod]": {
+    "coef": -0.103498,
+    "p": 0.680863
+   },
+   "C(CallType)[T.tv]": {
+    "coef": 0.13601,
+    "p": 0.494727
+   },
+   "C(Context)[T.after]": {
+    "coef": 0.145646,
+    "p": 0.553541
+   },
+   "C(Context)[T.searching]": {
+    "coef": -0.063443,
+    "p": 0.787201
+   },
+   "zDistance": {
+    "coef": 0.213867,
+    "p": 0.015925
+   },
+   "zNpenguins": {
+    "coef": 0.137157,
+    "p": 0.240787
+   }
+  }
+ }
+}

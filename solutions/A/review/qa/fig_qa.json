@@ -1,0 +1,98 @@
+[
+ {
+  "figure": "fig01_study_area.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795929105.144,
+  "bytes": 281385
+ },
+ {
+  "figure": "fig02_pipeline.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795929105.48,
+  "bytes": 49069
+ },
+ {
+  "figure": "fig03_p3_water_maps.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795929106.366,
+  "bytes": 54808
+ },
+ {
+  "figure": "fig04_p3_sensitivity.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795929107.313,
+  "bytes": 54922
+ },
+ {
+  "figure": "fig05_p4_exposure.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795929108.305,
+  "bytes": 59478
+ },
+ {
+  "figure": "fig06_p5_pareto.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795929109.896,
+  "bytes": 79718
+ },
+ {
+  "figure": "fig07_p1_training.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795919271.797,
+  "bytes": 81345
+ },
+ {
+  "figure": "fig08_p1_metrics.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795919272.321,
+  "bytes": 50313
+ },
+ {
+  "figure": "fig09_p1_qualitative.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795684208.645,
+  "bytes": 569217
+ },
+ {
+  "figure": "fig10_p1_uncertainty.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795919273.822,
+  "bytes": 56251
+ },
+ {
+  "figure": "fig11_p1_split.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795919279.78,
+  "bytes": 59422
+ },
+ {
+  "figure": "fig12_p2_grading.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795919281.45,
+  "bytes": 76283
+ }
+]

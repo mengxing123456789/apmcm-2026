@@ -1,0 +1,5 @@
+﻿call_type,best,n,share
+flat,hill4,600,1.0
+mod,logit4,600,1.0
+tv,hill4,22,0.03666666666666667
+tv,logit4,578,0.9633333333333334

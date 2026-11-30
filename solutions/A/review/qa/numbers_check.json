@@ -1,0 +1,1064 @@
+[
+ {
+  "id": "p1_cross_agg",
+  "tex": "0.8285",
+  "src": "results/p1_metrics_dual_cross_s2026.json",
+  "path": "agg_iou",
+  "actual": 0.8284746110913687,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_cross_mean",
+  "tex": "0.5536",
+  "src": "results/p1_metrics_dual_cross_s2026.json",
+  "path": "mean_iou",
+  "actual": 0.5536003576208174,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_cross_brier",
+  "tex": "0.0203",
+  "src": "results/p1_metrics_dual_cross_s2026.json",
+  "path": "brier",
+  "actual": 0.02027985006945486,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_concat_agg",
+  "tex": "0.8305",
+  "src": "results/p1_metrics_dual_concat_s2028.json",
+  "path": "agg_iou",
+  "actual": 0.8305146395090961,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_concat_err",
+  "tex": "2.286",
+  "src": "results/p1_metrics_dual_concat_s2028.json",
+  "path": "area_rel_err_mean",
+  "actual": 2.2863995064316676,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_concat_bias",
+  "tex": "0.0082",
+  "src": "results/p1_metrics_dual_concat_s2028.json",
+  "path": "total_bias",
+  "actual": 0.00821641122335504,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_early_agg",
+  "tex": "0.8266",
+  "src": "results/p1_metrics_early7_s2026.json",
+  "path": "agg_iou",
+  "actual": 0.8266411634967696,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_sar_agg",
+  "tex": "0.5681",
+  "src": "results/p1_metrics_sar1_s2026.json",
+  "path": "agg_iou",
+  "actual": 0.5681436716354693,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_opt_agg",
+  "tex": "0.3642",
+  "src": "results/p1_metrics_opt6_s2026.json",
+  "path": "agg_iou",
+  "actual": 0.36421476944456344,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2_general",
+  "tex": "59.82",
+  "src": "results/p2_grading.json",
+  "path": "area_km2.general",
+  "actual": 59.82055657975577,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2_relatively",
+  "tex": "29.06",
+  "src": "results/p2_grading.json",
+  "path": "area_km2.relatively strong",
+  "actual": 29.06263398109894,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2_strong",
+  "tex": "17.77",
+  "src": "results/p2_grading.json",
+  "path": "area_km2.strong",
+  "actual": 17.771487186160506,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2_extreme",
+  "tex": "15.77",
+  "src": "results/p2_grading.json",
+  "path": "area_km2.extremely strong",
+  "actual": 15.773561854235602,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2_cv_extreme",
+  "tex": "1.048",
+  "src": "results/p2_grading.json",
+  "path": "area_mc.extremely strong.cv",
+  "actual": 1.048083816107317,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2_disappear",
+  "tex": "0.30",
+  "src": "results/p2_grading.json",
+  "path": "area_mc.extremely strong.p_disappear",
+  "actual": 0.3,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2_flip_flood",
+  "tex": "0.3321",
+  "src": "results/p2_grading.json",
+  "path": "mean_flip_flood",
+  "actual": 0.3320659148325526,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_area",
+  "tex": "15.64",
+  "src": "results/p3_stats.json",
+  "path": "main.area_km2",
+  "actual": 15.64,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_share",
+  "tex": "0.4808",
+  "src": "results/p3_stats.json",
+  "path": "main.proportion_pct",
+  "actual": 0.4808,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_basewater",
+  "tex": "84.6",
+  "src": "results/p3_stats.json",
+  "path": "main.baseline_water_km2",
+  "actual": 84.6,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_water16",
+  "tex": "98.67",
+  "src": "results/p3_stats.json",
+  "path": "water_by_date.2026-07-16.water_km2.calibrated",
+  "actual": 98.67,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_precision",
+  "tex": "0.8137",
+  "src": "results/p3_stats.json",
+  "path": "calibration.best.precision",
+  "actual": 0.8137,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_recall",
+  "tex": "0.6631",
+  "src": "results/p3_stats.json",
+  "path": "calibration.best.recall",
+  "actual": 0.6631,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_f1",
+  "tex": "0.7307",
+  "src": "results/p3_stats.json",
+  "path": "calibration.best.f1",
+  "actual": 0.7307,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_osm",
+  "tex": "125.51",
+  "src": "results/p3_stats.json",
+  "path": "osm_water_km2",
+  "actual": 125.51,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_clean0",
+  "tex": "20.62",
+  "src": "results/p3_stats.json",
+  "path": "clean_sensitivity.0.area_km2",
+  "actual": 20.62,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_clean20",
+  "tex": "10.54",
+  "src": "results/p3_stats.json",
+  "path": "clean_sensitivity.2.area_km2",
+  "actual": 10.54,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_norm",
+  "tex": "16.79",
+  "src": "results/p3_stats.json",
+  "path": "normalization_effect.new_area_raw_km2",
+  "actual": 16.79,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_osm_share",
+  "tex": "76.0",
+  "src": "results/p3_decompose.json",
+  "path": "published.on_osm_share_pct",
+  "actual": 76.04,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_outside_share",
+  "tex": "23.9600",
+  "src": "results/p3_decompose.json",
+  "path": "published.on_outside_share_pct",
+  "actual": 23.96,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_split_ks",
+  "tex": "0.097",
+  "src": "results/p1_split_balance.json",
+  "path": "ks_stat",
+  "actual": 0.09659423783823018,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_split_ksp",
+  "tex": "0.050",
+  "src": "results/p1_split_balance.json",
+  "path": "ks_p",
+  "actual": 0.050458767932996224,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_split_zero_tr",
+  "tex": "1.1",
+  "src": "results/p1_split_balance.json",
+  "path": "zero_pct_train",
+  "actual": 1.0825439783491204,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_split_zero_va",
+  "tex": "7.7",
+  "src": "results/p1_split_balance.json",
+  "path": "zero_pct_val",
+  "actual": 7.662835249042145,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_pop",
+  "tex": "1906",
+  "src": "results/p4_exposure.json",
+  "path": "exposure.population",
+  "actual": 1906.0,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_built",
+  "tex": "17780",
+  "src": "results/p4_exposure.json",
+  "path": "exposure.built_m2",
+  "actual": 17780.0,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_built_share",
+  "tex": "0.033",
+  "src": "results/p4_exposure.json",
+  "path": "exposure.built_share_pct",
+  "actual": 0.033,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_road",
+  "tex": "0.05",
+  "src": "results/p4_exposure.json",
+  "path": "exposure.road_km",
+  "actual": 0.05,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_density_flood",
+  "tex": "121.9",
+  "src": "results/p4_exposure.json",
+  "path": "exposure.pop_density_flood",
+  "actual": 121.9,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_density_scene",
+  "tex": "315.2",
+  "src": "results/p4_exposure.json",
+  "path": "exposure.pop_density_scene",
+  "actual": 315.2,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_density_ratio",
+  "tex": "0.387",
+  "src": "results/p4_exposure.json",
+  "path": "exposure.density_ratio",
+  "actual": 0.387,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_total_pop",
+  "tex": "1024802",
+  "src": "results/p4_exposure.json",
+  "path": "totals.population",
+  "actual": 1024802.0,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_total_built",
+  "tex": "53765096",
+  "src": "results/p4_exposure.json",
+  "path": "totals.built_m2",
+  "actual": 53765096.0,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p4_road_total",
+  "tex": "2052.79",
+  "src": "results/p4_exposure.json",
+  "path": "totals.road_km",
+  "actual": 2052.79,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_exact_dist",
+  "tex": "7748905.8",
+  "src": "results/p5_opt.json",
+  "path": "pareto.0.total_dist",
+  "actual": 7748905.7681861995,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_exact_mzd",
+  "tex": "8.038",
+  "src": "results/p5_opt.json",
+  "path": "pareto.0.max_zone_dist",
+  "actual": 8.038022260257106,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_exact_cov",
+  "tex": "0.7318",
+  "src": "results/p5_opt.json",
+  "path": "pareto.0.coverage",
+  "actual": 0.731768468922087,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_exact_mincov",
+  "tex": "0.6415",
+  "src": "results/p5_opt.json",
+  "path": "pareto.0.min_zone_cov",
+  "actual": 0.6414557517469881,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_rec_dist",
+  "tex": "7798640.6",
+  "src": "results/p5_opt.json",
+  "path": "recommended.total_dist",
+  "actual": 7798640.591303838,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_rec_mzd",
+  "tex": "7.896",
+  "src": "results/p5_opt.json",
+  "path": "recommended.max_zone_dist",
+  "actual": 7.8961589435214306,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_rec_cov",
+  "tex": "0.7293",
+  "src": "results/p5_opt.json",
+  "path": "recommended.coverage",
+  "actual": 0.7293415933660283,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_rec_mincov",
+  "tex": "0.6415",
+  "src": "results/p5_opt.json",
+  "path": "recommended.min_zone_cov",
+  "actual": 0.6414557517469881,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_rec_mean",
+  "tex": "7.56",
+  "src": "results/p5_opt.json",
+  "path": "recommended.mean_dist_km",
+  "actual": 7.558751511186485,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_rec_cvar",
+  "tex": "7981775.6",
+  "src": "results/p5_opt.json",
+  "path": "recommended.robust.cvar90",
+  "actual": 7981775.587668388,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_rec_regret",
+  "tex": "0.0104",
+  "src": "results/p5_opt.json",
+  "path": "recommended.robust.max_regret",
+  "actual": 0.010426455924610334,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_ens_all",
+  "tex": "0.8413",
+  "src": "results/p1_ensemble.json",
+  "path": "single[name=ens_all_good].agg_iou",
+  "actual": 0.8413476561538296,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_ens_brier",
+  "tex": "0.0186",
+  "src": "results/p1_ensemble.json",
+  "path": "single[name=ens_all_good].brier",
+  "actual": 0.018626831640521514,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_best_single",
+  "tex": "0.8272",
+  "src": "results/p1_metrics_early7_s2028_v3.json",
+  "path": "agg_iou",
+  "actual": 0.8272462960087967,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_hyst_iou",
+  "tex": "0.8438",
+  "src": "results/p1_adaptive.json",
+  "path": "hysteresis.10.agg_iou",
+  "actual": 0.8437561485254977,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_hyst_err",
+  "tex": "1.93",
+  "src": "results/p1_adaptive.json",
+  "path": "hysteresis.10.area_rel_err_mean",
+  "actual": 1.9265125333375985,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_adapt_iou",
+  "tex": "0.8422",
+  "src": "results/p1_adaptive.json",
+  "path": "adaptive.21.agg_iou",
+  "actual": 0.8422464830600006,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_global_t",
+  "tex": "0.55",
+  "src": "results/p1_adaptive.json",
+  "path": "global.3.t0",
+  "actual": 0.55,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_global_iou",
+  "tex": "0.8422",
+  "src": "results/p1_adaptive.json",
+  "path": "global.3.agg_iou",
+  "actual": 0.8421926243376897,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_std_cv",
+  "tex": "0.209",
+  "src": "results/p1_std.json",
+  "path": "per_image.cv",
+  "actual": 0.20915789902210236,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_std_ratio",
+  "tex": "3.29",
+  "src": "results/p1_std.json",
+  "path": "per_image.ratio_max_min",
+  "actual": 3.2897756099700928,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_cal_err",
+  "tex": "42.4",
+  "src": "results/p1_area_estimator.json",
+  "path": "estimators.6.area_rel_err_mean",
+  "actual": 42.369819989812285,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_cal_p90",
+  "tex": "1.17",
+  "src": "results/p1_area_estimator.json",
+  "path": "estimators.6.area_rel_err_p90",
+  "actual": 1.172944684565761,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_wmape",
+  "tex": "0.0794",
+  "src": "results/p1_area_metrics.json",
+  "path": "rows[name=ens_hard_t0.50].wmape",
+  "actual": 0.07938666919073041,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_mdape",
+  "tex": "0.1341",
+  "src": "results/p1_area_metrics.json",
+  "path": "rows[name=ens_hard_t0.50].mdape",
+  "actual": 0.13412129881608706,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_tta_brier",
+  "tex": "0.0258",
+  "src": "results/p1_tta.json",
+  "path": "ens_tta.brier",
+  "actual": 0.025822937567058193,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_cross_px",
+  "tex": "1600",
+  "src": "results/p1_sparse.json",
+  "path": "F8_crossing.lo_px",
+  "actual": 1600,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_cross_n",
+  "tex": "95",
+  "src": "results/p1_sparse.json",
+  "path": "F8_crossing.n_below",
+  "actual": 95,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_tiny_px_iou",
+  "tex": "0.0104",
+  "src": "results/p1_sparse.json",
+  "path": "F8_detectability[0].agg_iou",
+  "actual": 0.010351673284174702,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_tiny_px_bias",
+  "tex": "43.97",
+  "src": "results/p1_sparse.json",
+  "path": "F8_detectability[0].area_bias",
+  "actual": 43.96774193548387,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_big_px_iou",
+  "tex": "0.9177",
+  "src": "results/p1_sparse.json",
+  "path": "F8_detectability[8].agg_iou",
+  "actual": 0.917650579809723,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_abstain_cover",
+  "tex": "0.8084",
+  "src": "results/p1_sparse.json",
+  "path": "F9_selective[3].coverage",
+  "actual": 0.8084291187739464,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_abstain_med",
+  "tex": "0.1170",
+  "src": "results/p1_sparse.json",
+  "path": "F9_selective[3].val_abs_med",
+  "actual": 0.11700048946431454,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_dem_slope_mean",
+  "tex": "1.18",
+  "src": "results/p5_dem_sens.json",
+  "path": "slope_diff_deg.mean",
+  "actual": 1.1838,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_dem_slope_p95",
+  "tex": "3.84",
+  "src": "results/p5_dem_sens.json",
+  "path": "slope_diff_deg.p95",
+  "actual": 3.8371,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5_dem_cross_pct",
+  "tex": "3.87",
+  "src": "results/p5_dem_sens.json",
+  "path": "cells_crossing_15deg_pct",
+  "actual": 3.8655,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_tiny_base_iou",
+  "tex": "0.1732",
+  "src": "results/p1_sparse.json",
+  "path": "base.tiny.mean_iou",
+  "actual": 0.17321198498797197,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_tiny_ref_iou",
+  "tex": "0.1823",
+  "src": "results/p1_sparse.json",
+  "path": "best.tiny.mean_iou",
+  "actual": 0.18227922768365523,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_tiny_base_bias",
+  "tex": "4.59",
+  "src": "results/p1_sparse.json",
+  "path": "base.tiny.total_bias",
+  "actual": 4.586557730846308,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_tiny_ref_bias",
+  "tex": "4.26",
+  "src": "results/p1_sparse.json",
+  "path": "best.tiny.total_bias",
+  "actual": 4.258131647911207,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_comp_auc",
+  "tex": "0.789",
+  "src": "results/p1_sparse.json",
+  "path": "best.comp_auc_cv",
+  "actual": 0.7892380964237176,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_repro_agg",
+  "tex": "0.8429",
+  "src": "results/p1_ensemble_repro.json",
+  "path": "rerun.agg_iou",
+  "actual": 0.8428810533830944,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_repro_brier",
+  "tex": "0.01795",
+  "src": "results/p1_ensemble_repro.json",
+  "path": "rerun.brier",
+  "actual": 0.017954750420076066,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_repro_mean",
+  "tex": "0.5652",
+  "src": "results/p1_ensemble_repro.json",
+  "path": "rerun.mean_iou",
+  "actual": 0.565212490704438,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_orig_agg",
+  "tex": "0.8413",
+  "src": "results/p1_ensemble_repro.json",
+  "path": "submitted.agg_iou",
+  "actual": 0.8413476561538296,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_orig_brier",
+  "tex": "0.01863",
+  "src": "results/p1_ensemble_repro.json",
+  "path": "submitted.brier",
+  "actual": 0.018626831640521514,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_orig_mean",
+  "tex": "0.5678",
+  "src": "results/p1_ensemble_repro.json",
+  "path": "submitted.mean_iou",
+  "actual": 0.5677798189353312,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_attrib_net",
+  "tex": "2.71",
+  "src": "results/p1_attrib.json",
+  "path": "total.net_pct",
+  "actual": 2.709101515313881,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_comm_pct",
+  "tex": "10.09",
+  "src": "results/p1_attrib.json",
+  "path": "total.commission_pct",
+  "actual": 10.087359569419188,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_omis_pct",
+  "tex": "7.38",
+  "src": "results/p1_attrib.json",
+  "path": "total.omission_pct",
+  "actual": 7.3782580541053076,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_comm_share",
+  "tex": "57.8",
+  "src": "results/p1_attrib.json",
+  "path": "total.commission_share_of_gross",
+  "actual": 57.75552738445671,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_tiny_comm",
+  "tex": "92.3",
+  "src": "results/p1_attrib.json",
+  "path": "buckets[0].commission_share_of_gross",
+  "actual": 92.26505840140469,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_fn_edge",
+  "tex": "87.3",
+  "src": "results/p1_attrib.json",
+  "path": "boundary.fn_within_2px_pct",
+  "actual": 87.3,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_fp_edge",
+  "tex": "42.4",
+  "src": "results/p1_attrib.json",
+  "path": "boundary.fp_within_2px_pct",
+  "actual": 42.4,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_rho_frac",
+  "tex": "0.910",
+  "src": "results/p1_attrib.json",
+  "path": "correlations[4].rho",
+  "actual": 0.9105,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_rho_perim",
+  "tex": "-0.539",
+  "src": "results/p1_attrib.json",
+  "path": "correlations[2].rho",
+  "actual": -0.5386,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p1_lc_water_comm",
+  "tex": "31.5",
+  "src": "results/p1_attrib.json",
+  "path": "by_class[0].commission_pct",
+  "actual": 31.47062161855397,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_cens_mix_t",
+  "tex": "0.285",
+  "src": "results/p3_censored.json",
+  "path": "dates.2026-06-27.threshold",
+  "actual": 0.2852841179248149,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_cens_mix_db",
+  "tex": "-14.29",
+  "src": "results/p3_censored.json",
+  "path": "dates.2026-06-27.threshold_db",
+  "actual": -14.294317641503703,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_cens_fone",
+  "tex": "0.675",
+  "src": "results/p3_censored.json",
+  "path": "dates.2026-06-27.osm_mixture.f1",
+  "actual": 0.6754523003605779,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_cens_iou",
+  "tex": "0.510",
+  "src": "results/p3_censored.json",
+  "path": "dates.2026-06-27.osm_mixture.iou",
+  "actual": 0.5099493967219559,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_otsu_prec",
+  "tex": "0.084",
+  "src": "results/p3_censored.json",
+  "path": "dates.2026-06-27.osm_otsu.precision",
+  "actual": 0.08416226849840007,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_otsu_iou",
+  "tex": "0.083",
+  "src": "results/p3_censored.json",
+  "path": "dates.2026-06-27.osm_otsu.iou",
+  "actual": 0.08348709558428409,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_cens_new",
+  "tex": "8.13",
+  "src": "results/p3_censored.json",
+  "path": "new_flood_km2.mixture",
+  "actual": 8.131813731859149,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_cens_tstar_new",
+  "tex": "14.55",
+  "src": "results/p3_censored.json",
+  "path": "new_flood_km2.t_star",
+  "actual": 14.548824966381822,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p3_cens_gap",
+  "tex": "44.1",
+  "src": "results/p3_censored.json",
+  "path": "agreement_pct",
+  "actual": 44.10673198248348,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2f_sar_area",
+  "tex": "150.99",
+  "src": "results/p2_fusion_variants.json",
+  "path": "arms.sar_only.total_area_km2",
+  "actual": 150.99,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2f_opt_area",
+  "tex": "97.92",
+  "src": "results/p2_fusion_variants.json",
+  "path": "arms.optical_only.total_area_km2",
+  "actual": 97.92,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2f_fus_area",
+  "tex": "122.43",
+  "src": "results/p2_fusion_variants.json",
+  "path": "arms.fusion.total_area_km2",
+  "actual": 122.43,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2f_sar_flip",
+  "tex": "69.1",
+  "src": "results/p2_fusion_variants.json",
+  "path": "arms.sar_only.flips_vs_fusion_flood_pct",
+  "actual": 69.11,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p2f_opt_flip",
+  "tex": "68.1",
+  "src": "results/p2_fusion_variants.json",
+  "path": "arms.optical_only.flips_vs_fusion_flood_pct",
+  "actual": 68.06,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5e_pop_dist",
+  "tex": "7.799",
+  "src": "results/p5_exposure_compare.json",
+  "path": "population.total_dist_million",
+  "actual": 7.799,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5e_exp_dist",
+  "tex": "2.176",
+  "src": "results/p5_exposure_compare.json",
+  "path": "exposure_weighted.total_dist_million",
+  "actual": 2.176,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5e_pop_cov",
+  "tex": "0.729",
+  "src": "results/p5_exposure_compare.json",
+  "path": "population.coverage",
+  "actual": 0.729,
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "p5e_exp_cov",
+  "tex": "0.775",
+  "src": "results/p5_exposure_compare.json",
+  "path": "exposure_weighted.coverage",
+  "actual": 0.775,
+  "ok": true,
+  "why": ""
+ }
+]

@@ -1,0 +1,608 @@
+% !Mode:: "TeX:UTF-8"
+% APMCM 2026 Problem A -- main manuscript
+\documentclass{apmcmthesis}
+
+\usepackage{url}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,multirow,longtable}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{float}
+
+\lstset{language=Python}
+
+% The manuscript sits exactly at the 25-page limit, so the float and display
+% separations are tightened rather than the type or the figure scale. Scaling a
+% figure down would shrink the vector text inside it and push characters below
+% the 7 pt floor that the format check enforces.
+\setlength{\textfloatsep}{9pt plus 3pt minus 3pt}
+\setlength{\intextsep}{9pt plus 3pt minus 3pt}
+\setlength{\floatsep}{9pt plus 3pt minus 3pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{0.94}
+% Allow more floats per page. With the default limits LaTeX pushes a figure to the
+% next page and leaves a third of the current one empty, which is what pushed the
+% body past the 25-page cap in earlier drafts.
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.55}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.80}
+
+%%%%%%%%%%%% team information %%%%%%%%%%%%
+\tihao{A}
+\baominghao{apmcm00000000}
+\renewcommand{\team}{Team Aapmcm00000000}
+
+\input{numbers.tex}
+
+\begin{document}
+
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+Flood disasters demand rapid, spatially explicit information, yet the path from satellite pixels to decisions remains fragmented. We build a complete chain for the 2026 APMCM Problem A: dual-branch flood recognition, uncertainty-aware grading, transfer to unlabelled Hengzhou, grid-level exposure, and robust facility siting.
+
+For Problem 1, a one-channel SAR encoder and a six-channel optical encoder (B, G, R, NIR, NDWI, NDVI) exchange information through bidirectional cross-attention at three scales. The 1,000 patches are split into ten spatial blocks by patch-centre coordinates, never at random; 739 train and 261 from two held-out blocks validate. Averaging nine fusion checkpoints attains an aggregate IoU of \PoneEnsAllIoU{} and a Brier score of \PoneEnsAllBrier{}, against \PoneSarIoU{} for SAR alone and \PoneOptIoU{} for optical alone; the three architectures differ by only \PoneArchRange{} across seeds, so the ensemble rather than the architecture is the model. Optical-only is a structural lower bound: the flood increment exists only in post-event SAR. Area is reported as a distribution — a weighted MAPE of \PoneWMAPE{} — because the \PoneTinyCount{} patches under one percent water dominate the per-patch mean.
+
+For Problem 2, a cost-optimal four-level partition is found by dynamic programming over 800 score bins, penalising under-estimation of severe grades four times more than over-estimation. The four thresholds are \PtwoTone{}, \PtwoTtwo{}, \PtwoTthree{} and \PtwoTfour{}. One hundred Monte Carlo realizations propagate probability, terrain and threshold uncertainty; the coefficient of variation rises from \PtwoGenCV{} for the general class to \PtwoExtCV{} for the extremely strong class, whose probability of disappearing is \PtwoExtDis{}.
+
+For Problem 3 the model is transferred to Hengzhou, Guangxi. The three Sentinel-1 scenes are display-stretched gamma0 products, not decibels; quantile normalization to the 27 June reference changes water area by at most \PthreeNormDrop{} percent and therefore cannot explain the baseline spread. Calibrating the VV threshold against the OSM permanent-water mask gives $t^\star=\PthreeT{}$ with precision \PthreePrec{}, recall \PthreeRec{} and F1 \PthreeFone{}. Against the 4 July baseline the new inundation is \PthreeArea{} km$^2$, or \PthreeProp{} percent of the 3,251.7 km$^2$ scene. Sensitivity analysis returns a defensible range of \PthreeBaseMin{}--\PthreeThrMax{} km$^2$; the interval, not the point estimate, is the deliverable.
+
+
+For Problem 4, GHSL built-up surface and WorldPop 2020 population are reprojected onto a 1 km grid. Of \PfourTotalPop{} residents, \PfourPop{} live in the inundated cells; exposed built-up area is \PfourBuilt{} m$^2$ and exposed road length is \PfourRoad{} km. Flood-zone population density is only \PfourDensity{} of the scene mean, showing that the flood hit agricultural lowland, not the dense urban core. For Problem 5, a bi-objective p-median model minimises population-weighted distance and worst-zone mean distance simultaneously. The exact solution places ten sites at \PfiveExactDist{} million person-km; a fairness swap yields \PfiveRecDist{} million person-km with a worst-zone distance of \PfiveRecMzd{} km and a maximum regret of \PfiveRecMaxRegret{} percent under thirty demand scenarios. A recommendation letter translates these results into guidance.
+
+\keywords{flood mapping\quad SAR--optical fusion\quad cross-attention\quad uncertainty propagation\quad robust facility location}
+\end{abstract}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\section{Introduction}
+
+\subsection{Background}
+Floods are the most frequent natural hazard in China and account for the largest share of disaster-related economic loss. Satellite synthetic aperture radar (SAR) is the workhorse of flood mapping because it observes the ground through cloud and at night. Sentinel-1 C-band imagery, in particular, provides a 12-day revisit and global coverage. The physical signal is simple: open water acts as a specular reflector, so calm water returns little backscatter and appears dark in VV and VH polarisations. Operational mapping, however, is not simple. Urban surfaces also return low backscatter when geometry directs energy away from the sensor; wet soil, shadow and radar layover confuse the boundary; and a single threshold cannot separate permanent water from a transient flood increment.
+
+Optical imagery supplies complementary evidence. Pre-event Sentinel-2 bands delineate persistent water through the normalised difference water index (NDWI) and separate vegetation from bare soil through the normalised difference vegetation index (NDVI). The difficulty is that the event itself is usually cloudy, so the post-event optical image is missing precisely when it is needed. A practical system therefore has to combine a pre-event optical prior with a post-event SAR observation in a way that lets each modality compensate for the failure of the other.
+
+Deep learning has become the default tool for this fusion. U-Net style encoders and decoders learn spatial context and boundary detail, and variants such as attention gates and multi-scale fusion improve the handling of small water bodies. Yet three gaps remain in published flood pipelines. First, most studies report a single aggregate intersection-over-union (IoU) computed under a random image split. Random splitting leaks spatial context: neighbouring patches share land cover, soil moisture and atmospheric conditions, so the test score is optimistic and does not measure geographic generalisation. Second, uncertainty is usually ignored. A probability map is thresholded once~\cite{ref7}, and the resulting area estimate is reported as if it were exact, although the same map can produce very different areas at neighbouring thresholds. Third, recognition, grading, exposure and relief logistics are studied separately. The downstream decision models rarely consume the uncertainty produced upstream.
+
+\subsection{Related Work}
+Flood mapping from Sentinel-1 has a long history~\cite{ref1}. Early systems used histogram thresholding and change detection between pre- and post-event scenes. Otsu's method~\cite{ref6} remains a common automatic choice, but it assumes a bimodal histogram and fails when water occupies a small fraction of the scene or when the image has been radiometrically stretched. Supervised classifiers, from random forests~\cite{ref5} to convolutional networks~\cite{ref2}, improved accuracy but require labels that are scarce in emergency settings. Transfer learning from labelled source regions is attractive, yet domain shift in incidence angle, surface roughness and processing chain can be severe.
+
+SAR--optical fusion is commonly implemented by stacking channels and training a single encoder. This early fusion is simple and often works when both modalities are available at the same time. It is less appropriate when one modality is pre-event and the other is post-event, because the network receives no explicit signal about which branch carries the change. Late fusion, in which two encoders are combined at the decision level, preserves modality-specific features but loses fine spatial correspondence. Cross-attention~\cite{ref3} offers a middle path: each branch queries the other at multiple resolutions, so the optical prior can suppress SAR false positives while the SAR branch highlights new water that has no optical counterpart.
+
+Uncertainty quantification for segmentation is dominated by Monte Carlo dropout and deep ensembles. MC dropout approximates Bayesian inference by keeping dropout active at test time; ensembles train several models with different initialisations. Both produce per-pixel variance, but the variance is rarely propagated into a downstream decision. In flood management the propagation matters more than the raw variance, because a pixel-level probability of 0.5 near a class boundary can move an entire district between grades.
+
+Facility location under uncertainty is a classical OR problem. The p-median model minimises demand-weighted distance and is solvable by mixed-integer programming for moderate instances. Equity enters through the second objective: a solution that minimises total distance may leave a remote district with very long travel times. Robust optimization replaces the point demand estimate with a set of scenarios and selects a solution that performs well in the worst case, usually at a small cost in expected performance.
+
+\subsection{Contributions}
+This paper makes four contributions. (i) A dual-branch cross-attention architecture with a strictly spatial block protocol, evaluated against four ablations including a structural optical-only control. (ii) A cost-sensitive dynamic-programming grading rule that replaces arbitrary quantiles with a explicit asymmetric loss, plus a full Monte Carlo uncertainty report including the probability that a grade disappears. (iii) A transfer pipeline for Hengzhou that first tests whether the three scenes are radiometrically comparable and then calibrates the water threshold against an independent OSM mask, reporting an interval rather than a false-precision point. (iv) An exposure and bi-objective robust siting chain in which the flood map, its uncertainty and the population surface all enter the same decision model.
+
+\section{Problem Analysis and Data}
+
+\subsection{Task Chain}
+The five problems form a processing pipeline rather than a single joint model. Problem 1 produces a per-pixel flood probability; Problem 2 turns it into a four-level intensity map and quantifies how uncertain each level is; Problem 3 applies the same logic to a new region where no labels exist, so the only validation is external and indirect; Problem 4 overlays the inundation map on population, buildings, roads and facilities; Problem 5 treats the resident population of each one-kilometre cell as demand, weights it by whether the cell is inundated, and selects supply sites. The map, its variance and its grade are passed forward, so an error at any link propagates to the end. That is why uncertainty is carried explicitly instead of being discarded after Problem 1, and why Section~\ref{sec:p3sens} reports an interval rather than a point estimate.
+
+\subsection{Dataset Audit}
+Attachment 1 contains \NPatch{} labelled patches of \PatchSize$\times$\PatchSize pixels. Each label GeoTIFF is stored in EPSG:4326 with a pixel size of $8.335\times10^{-5}$ degrees, that is about $9.28$~m north--south and $8.54$~m east--west at this latitude, so one pixel covers $7.92\times10^{-5}$~km$^2$ and one patch covers $5.19$~km$^2$. Every area in this paper is derived from that transform, not from an assumed resolution. Each patch has one SAR channel and four optical channels (blue, green, red, near-infrared), plus a binary label. The audit in \texttt{results/data\_audit.json} finds a mean positive rate of \PosMean{}, a median of \PosMedian{}, and a strongly bimodal distribution: \AllNeg{} patches contain no water at all while \AboveNN{} patches are more than 99 percent water. This imbalance is the single most important fact about the dataset. A model that predicts all water would score well on aggregate pixel accuracy but fail on the small patches that dominate the area error.
+
+The SAR channel is saturated at the maximum value on \SatOverall{} percent of all pixels. Saturation is rare inside flooded areas (\SatFlood{} percent) and common outside them (\SatNonflood{} percent), which confirms that the bright returns come from urban double-bounce and not from water. The optical stack contains simultaneous zeros on all four bands in \OptZero{} percent of pixels, a missing-data pattern rather than a physical dark surface. Both facts motivate robust preprocessing and a fusion design that does not trust any single channel blindly.
+
+The split is geographic. Patch-centre coordinates are clustered into ten contiguous blocks by Ward agglomerative clustering, and two blocks are held out entirely. The resulting training set has \TrainN{} patches and the validation set \ValN{} patches. No patch from a validation block appears in training, so the reported IoU measures transfer to unseen geography rather than interpolation between neighbouring tiles. Figure~\ref{fig:split} shows the block layout: the held-out blocks form a northern strip, which is exactly the kind of contiguous hold-out that a random split would destroy.
+
+Two further audit facts shaped the design. Adjacent patches are strongly correlated, so a random split would leak the validation geography into training and inflate every score. We therefore treat the spatial split as part of the model definition, not as an optional robustness check. In addition, a small group of patches is almost entirely dark in the optical stack and another group is saturated in SAR; both groups are kept in the validation set because deleting them would hide the failure modes that dominate real acquisitions. Their per-image IoU is reported in the bucket table rather than silently averaged away.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.62\linewidth]{../figures/fig11_p1_split.pdf}
+\caption{Spatial block split. Grey cells are training patches and blue cells are held-out validation patches. The ten blocks are built from patch-centre coordinates; two entire blocks are removed from training.}
+\label{fig:split}
+\end{figure}
+
+\subsection{Study Area for Transfer}
+The Hengzhou study area is defined by the overlap of three Sentinel-1 scenes acquired on 27 June, 4 July and 16 July 2026. The common footprint is 3,251.7 km$^2$ in UTM zone 49N, with a pixel size of 23.46 m by 23.01 m. The 27 June scene is the pre-flood reference; 4 July is the nearest pre-event baseline, two days before the reported flood peak; 16 July is the post-event scene. Figure~\ref{fig:study} shows the VV backscatter of the three dates. The dark patches expand between 4 and 16 July in the central river corridor, while the built-up areas remain bright.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig01_study_area.pdf}
+\caption{Sentinel-1 VV backscatter over the Hengzhou study area on the three acquisition dates. Values are display-stretched gamma0 in the range 0--2.8, not decibels.}
+\label{fig:study}
+\end{figure}
+
+\section{Assumptions and Notation}
+
+\subsection{Assumptions}
+Each assumption below is stated with the quantity that would falsify it, because an
+assumption that cannot fail cannot support a conclusion.
+\begin{enumerate}
+\item \textbf{Representativeness.} The 739 labelled patches represent the flood morphology
+of the source region. The spatial block split makes this testable rather than automatic:
+had the two held-out blocks been unrepresentative, validation would collapse toward the
+optical-only control at \PoneOptIoU{}, and it instead reaches \PoneEnsAllIoU{} on
+\ValN{} patches.
+\item \textbf{Radiometric comparability.} The three Hengzhou scenes are brought onto one
+scale before any threshold is applied, which is checked rather than assumed: per-scene
+gain and offset are fitted on 5,299,156 and 5,198,418 stable pixels, and the reference
+quantiles then agree to within 0.002. Section~\ref{sec:p3} tests this instead of
+asserting it.
+\item \textbf{Baseline independence.} The 4 July acquisition represents the pre-flood
+state. This is the assumption the result is most sensitive to, which is why the estimate
+is a range: \PthreeBaseSix{}~km$^2$ against 27 June, \PthreeArea{}~km$^2$ against 4 July,
+\PthreeBaseInter{}~km$^2$ against their intersection, \PthreeBaseUnion{}~km$^2$ against
+their union.
+\item \textbf{Demand linearity and Euclidean travel.} Demand is proportional to exposed
+population, and travel is Euclidean distance multiplied by a circuity factor of 1.3 over
+a 10~km radius in four zones; both are swept in Section~\ref{sec:p5} rather than asserted
+here.
+\item \textbf{Static exposure.} Population and built-up surface are held at 2020 values at
+a 0.3 percent annual growth rate, and at that rate the ranking is exactly invariant: a
+growth factor of \PfourGrowthFactor{} leaves the top ten cells identical.
+\end{enumerate}
+
+\subsection{Notation}
+Table~\ref{tab:notation} lists the principal symbols. Vectors are bold, scalars are italic, and hats denote estimates.
+
+\begin{table}[H]
+\centering
+\caption{Principal notation.}
+\label{tab:notation}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+$p_i$ & predicted flood probability at pixel $i$ \\
+$\sigma_i$ & predictive standard deviation at pixel $i$ \\
+$S_i$ & composite intensity score at pixel $i$ \\
+$T_i$ & terrain susceptibility factor at pixel $i$ \\
+$\lambda$ & uncertainty-aversion coefficient \\
+$\tau_1,\dots,\tau_4$ & grade thresholds \\
+$A_k$ & area of grade $k$ in km$^2$ \\
+$d_{ij}$ & distance from demand point $i$ to candidate site $j$ \\
+$w_i$ & population weight of demand point $i$ \\
+$z_j$ & binary site-opening variable \\
+$x_{ij}$ & assignment of demand $i$ to site $j$ \\
+$\alpha$ & weight on the efficiency objective \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problem 1: Dual-Branch Flood Recognition}\label{sec:p1}
+
+\subsection{Architecture}
+The network has two independent encoders. The SAR encoder receives one channel, the VV backscatter normalised to $[0,1]$. The optical encoder receives six channels: blue, green, red, near-infrared, NDWI and NDVI. Each encoder is a four-stage convolutional pyramid with widths 24, 48, 96, 192 and 256. At the third, fourth and fifth stages a bidirectional cross-attention block lets each branch query the other:
+\begin{equation}
+\mathbf{Q}_s=\mathbf{W}_q^s\mathbf{F}_s,\qquad
+\mathbf{K}_o=\mathbf{W}_k^o\mathbf{F}_o,\qquad
+\mathbf{V}_o=\mathbf{W}_v^o\mathbf{F}_o,
+\end{equation}
+\begin{equation}
+\mathrm{Attn}_s=\mathrm{softmax}\!\left(\frac{\mathbf{Q}_s\mathbf{K}_o^\top}{\sqrt{d}}\right)\mathbf{V}_o,
+\qquad
+\mathbf{F}_s'=\mathbf{F}_s+\mathbf{W}_p^s\,\mathrm{Attn}_s,
+\end{equation}
+and symmetrically for the optical branch. The key and value maps are average-pooled with strides $(8,4,1)$ at the three stages, which keeps the attention matrix small enough for an 8 GB GPU while preserving the coarse-to-fine structure of the flood boundary. The two refined feature pyramids are concatenated stage by stage and decoded by a U-Net decoder with transposed convolutions and skip connections. A dropout layer with rate 0.2 is inserted before the final $1\times1$ convolution.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\linewidth]{../figures/fig02_pipeline.pdf}
+\caption{Overall pipeline. The two encoders exchange features at three scales through bidirectional cross-attention; the decoder produces a flood probability, and the ensemble of seeds and dropout passes produces a per-pixel standard deviation.}
+\label{fig:pipeline}
+\end{figure}
+
+The loss is a sum of binary cross-entropy and Dice loss:
+\begin{equation}
+\mathcal{L}=-\frac{1}{N}\sum_{i=1}^{N}\left[y_i\log p_i+(1-y_i)\log(1-p_i)\right]
++\left(1-\frac{2\sum_i p_iy_i}{\sum_i p_i+\sum_i y_i}\right).
+\end{equation}
+The Dice term counteracts the extreme class imbalance; the cross-entropy term keeps the gradients well behaved in the all-negative patches where the Dice denominator is near zero.
+
+\subsection{Experimental Protocol}
+Five architectures are trained on exactly the same split and augmentation pipeline: SAR-only (1 channel), optical-only (6 channels), early fusion (7 channels), dual-branch concatenation without attention, and dual-branch cross-attention. The three fusion models are trained with three seeds (2026, 2027, 2028); SAR-only and optical-only with seed 2026. Every model uses AdamW with learning rate $6\times10^{-4}$, weight decay $10^{-4}$, cosine annealing, mixed precision, batch size 8, at most 30 epochs and early stopping with patience 10. The checkpoint with the best validation aggregate IoU is kept. Dihedral flips and rotations give eight-fold augmentation. All experiments run on an NVIDIA RTX 4060 Laptop GPU with 8 GB memory; the cross-attention model has 5.38 million parameters and a peak memory of 2.9 GB.
+
+At inference, the validation patches are stitched back into their original grid and the aggregate IoU is computed over all pixels, not averaged over patches. Table~\ref{tab:p1} reports precision, recall and F1 at the pixel level for every architecture; the per-patch metrics -- median and 90th percentile of the absolute relative area error, total area bias and the Brier score -- are reported in Tables~\ref{tab:p1lc} and~\ref{tab:p1bucket}, stratified by land cover and by water fraction respectively. Area error is defined as $(\hat{A}-A)/A$ with $A>0$ and we report its absolute value, because the signed version is dominated by patches with a handful of true water pixels; the total bias is $(\sum\hat{A}-\sum A)/\sum A$ and keeps its sign. Stratifying instead of averaging is the point: a single mean over 261 patches says nothing about which patches carry the error.
+
+\subsection{Results}
+Table~\ref{tab:p1} reports the five architectures. SAR alone reaches an aggregate IoU of \PoneSarIoU{} and optical alone only \PoneOptIoU{}. The three fusion architectures are statistically indistinguishable on this split: the mean aggregate intersection over union is \PoneEarlyIoU{}, \PoneConcatIoU{} and \PoneCrossIoU{} over three seeds each, with seed-to-seed standard deviations of \PoneEarlyIoUSd{}, \PoneConcatIoUSd{} and \PoneCrossIoUSd{}; Welch tests between every pair return $p>0.28$, which with three seeds per arm is a weak statement: a non-significant test at $n=3$ cannot establish equivalence, only that this split does not separate them. We therefore treat the three architectures as tied rather than as ordered. We therefore choose the dual-branch cross-attention variant not because it scores higher but because it exposes the per-modality representation that the uncertainty step needs, and because the early-fusion variant reaches the same score with 48\% of the parameters, which we report as evidence that the extra capacity is not what carries the result. The cross-attention variant is also the least stable of the three: its seed standard deviation is more than twice that of early fusion, so we treat the two-branch design as more sensitive to the particular validation blocks.
+
+\input{../tables/tab_p1.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig07_p1_training.pdf}
+\caption{Training curves. Each panel shows the validation IoU of one architecture family over the three seeds; the vertical line marks the selected checkpoint.}
+\label{fig:p1train}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig08_p1_metrics.pdf}
+\caption{Problem 1 metric comparison. Aggregated IoU, mean per-image IoU and area relative error are shown separately because they rank the models differently.}
+\label{fig:p1metrics}
+\end{figure}
+
+The optical-only result deserves a structural interpretation. The optical channels are all pre-event; they contain no observation of the flood itself. An optical-only network can therefore learn at best a pre-event water prior, and its IoU of \PoneOptIoU{} is a direct measurement of how much of the label can be explained by permanent water. The gap to SAR-only, \PoneSarIoU{}, measures the part of the signal that is genuinely new water. This is not a tuning failure and should not be reported as one.
+
+Cross-attention does not improve aggregate IoU over early fusion: the three fusion models differ by less than one seed standard deviation, and the mean per-image IoU is \PoneCrossMeanIoU{} for cross-attention versus \PoneEarlyMeanIoU{} for early fusion. The 90th-percentile area error is also slightly higher (\PoneCrossPninety{} versus \PoneEarlyPninety{}). We therefore make no tail-accuracy claim for the attention module. The reason to retain \texttt{dual\_cross} is architectural rather than empirical: it is the only variant whose two branches expose separate modality features for the Monte Carlo dropout variance~\cite{ref4} used in Problem 2, and its aggregate IoU is statistically indistinguishable from the alternatives.
+
+Figure~\ref{fig:p1qual} shows four qualitative examples: a large floodplain, a narrow river, an urban area with low-backscatter buildings, and a sparse patch whose reference water covers about 1.2 percent of the tile. The urban example is the most instructive. SAR alone labels the building shadow as water; the optical branch recognises the built-up texture and the cross-attention gate suppresses most of it. The all-negative patch is correctly predicted as dry, which matters because a false positive there has an infinite relative area error by definition.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig09_p1_qualitative.pdf}
+\caption{Qualitative validation examples, ordered from high to low reference water fraction (0.69, 0.45, 0.15, 0.02). Columns are SAR VV, reference label, predicted probability, MC-dropout standard deviation and the error map: white is correct, the dark hatched region is a false negative and the light hatched region a false positive. Error counts per tile are 513/368, 2203/1004, 336/655 and 150/1011 pixels (false negative / false positive).}
+\label{fig:p1qual}
+\end{figure}
+
+\subsection{Error Analysis by Positive Rate}
+No land-cover product is released, so the stratum comes from the pre-event optical bands: water if mean NDWI exceeds zero, vegetation if mean NDVI exceeds 0.30, built or bare otherwise. Vegetation is easiest (F1 \PoneLcVegFone{}), built and bare land intermediate (\PoneLcBuiltFone{}) and the eight open-water patches hardest (\PoneLcWaterFone{}), with a median absolute area error of \PoneLcWaterAre{} percent. The mechanism is the one behind the water-fraction result below: a patch that is already water has no headroom, so any false positive is a large relative error. The FP/FN ratio falls from \PoneLcVegFpfn{} to \PoneLcBuiltFpfn{} and the bias there is \PoneLcBuiltBias{} percent, so the aggregate is not inflated where most of the scene sits. Only \PoneLcWaterShare{} percent of patches are water, which is why this class moves the per-patch median but not the scene total (Table~\ref{tab:p1lc}).
+
+Table~\ref{tab:p1bucket} disaggregates the same validation set by the true positive rate. The pattern is monotone: patches with less than one percent water have a mean per-image IoU of only \PoneBucketOneIoU{}, while patches with more than half water reach \PoneBucketFiveIoU{}. The area error behaves in the opposite direction. In the sparsest bucket the median absolute relative area error is \PoneBucketOneMed{} and its 90th percentile is \PoneBucketOnePninety{}, because a handful of false-positive pixels can double the estimated area when the true area is tiny. This is the central difficulty of flood mapping: the pixels that are easiest to classify dominate the aggregate metric, while the pixels that determine the area error are the hardest.
+
+\input{../tables/tab_p1_landcover.tex}
+
+\input{../tables/tab_p1_buckets.tex}
+
+\subsection{Ensembling, Decision Rules and Area Estimation}
+The five architectures above are not the only way to improve the map. Table~\ref{tab:p1ens} reports three interventions that reuse the same nine trained checkpoints and the same 261 validation patches, so nothing in this subsection depends on a new training run.
+
+\input{../tables/tab_p1_ens.tex}
+
+First, averaging the nine fusion checkpoints raises the aggregate IoU from \PoneBestSingleIoU{} to \PoneEnsAllIoU{}, a gain of \PoneEnsGain{} points, and lowers the Brier score from \PoneCrossBrier{} to \PoneEnsAllBrier{}. Every single model is beaten, but the mean relative area error does not improve: the best single model is the luckiest on sparse patches and the ensemble pulls that back toward the average. We report both because they disagree, and treat the weighted error below as the honest summary. On this split the fusion architecture is worth less than a fraction of a point while pooling seeds is worth more. Each family ensemble beats its own best member (early \PoneEnsEarlyIoU{}, concatenation \PoneEnsConcatIoU{}, cross-attention \PoneEnsCrossIoU{}), yet the cross-attention ensemble still trails the best single model of another family, which is why the mixed nine-member ensemble is the one we carry forward.
+
+Second, the decision rule matters more than the network. A global threshold of \PoneGlobalBestT{} gives \PoneGlobalBestIoU{}, hysteresis with a weak threshold of 0.5 and a strong threshold of 0.8 gives \PoneHystIoU{} with a mean area error of \PoneHystErr{}, and the best uncertainty-adaptive rule gives \PoneAdaptIoU{}, which is only \PoneAdaptGain{} thousandths of a point above the global rule. The adaptive rule fails for a measurable reason: across the 261 validation patches the per-image mean posterior standard deviation runs from \PoneStdMin{} to \PoneStdMax{}. Those values are roughly ninety times smaller than the threshold they are supposed to modulate, so a rule of the form $t_k=t_0+b\,(u_k-\mathrm{median}\,u)$ shifts the decision boundary by less than 0.02 in probability whatever the sign of $b$: the whole family is a no-op on this data. One caveat: every operating point above was chosen and scored on the same 261 patches, so the gains are optimistic. The claim is comparative -- hysteresis beats the global threshold by far more than the seed spread, the adaptive rule does not beat it at all -- and a nested split would lower all three numbers together rather than reorder them. We report the adaptive rule as a negative result rather than a contribution, and we note that the same argument applies to any decision rule keyed on the magnitude of the posterior variance.
+
+Third, area can be estimated from the probability map instead of from a thresholded mask, but the gain is concentrated in the tail. Calibrating a linear map $\hat A=a+b\sum_i p_i$ on the training blocks ($a=\PoneCalA$, $b=\PoneCalB$) lowers the mean absolute relative area error from \PoneAbsMeanHard{} percent for the best hard threshold to \PoneAbsMeanCal{} percent, and the 90th percentile from \PoneHardBestPninety{} to \PoneCalPninety{} percent. It does not lower the median, which moves from \PoneAbsMedHard{} to \PoneAbsMedCal{} percent: the typical patch is estimated equally well by a threshold, and what calibration buys is protection against the sparse patches that dominate the tail. We therefore use the calibrated sum for the aggregate area of a region and the thresholded mask for the map itself.
+
+The mean relative area error is nevertheless a poor headline statistic, because it is dominated by the sparse patches. Table~\ref{tab:p1bucket} shows that patches with less than one percent water carry a total bias of more than four times their true area, so a handful of such tiles can move the mean by an order of magnitude. We therefore also report threshold-free aggregate metrics that do not divide by a near-zero reference: a weighted mean absolute percentage error of \PoneWMAPE{}, a median absolute percentage error of \PoneMdAPE{}, and a share of \PonePtwenty{} percent of patches whose area is estimated within twenty percent. The best single model reaches a weighted error of \PoneWMAPESingle{}, so on this threshold-free measure the ensemble does improve the aggregate error as well as the aggregate IoU, even though its mean per-patch relative error is worse.
+
+Finally, test-time augmentation does not help here and we report it as a negative result. Averaging the eight dihedral views raises a single model's aggregate IoU from \PoneTTAIoUSingle{} to \PoneTTAIoUOne{}, but it degrades the Brier score from \PoneTTABrierSingle{} to \PoneTTABrier{} and lowers the mean per-image IoU, because averaging the views pulls the probability distribution toward the middle and destroys the confident extremes that the calibrated map depends on. The ensemble of seeds already provides the variance reduction that augmentation would otherwise supply.
+
+The confusion is asymmetric in a way that matters for disaster response. False negatives remove flooded area from the map and delay rescue; false positives send teams to dry land. The fusion models move that trade-off sharply. SAR alone has a precision of 0.599 against a recall of 0.916: it floods far too much land. The fusion models lift precision to 0.88--0.90 while giving up only 0.008 of recall on average (cross-attention recall 0.908 against 0.916 for SAR alone), so the false-positive count falls by more than half for a recall change smaller than the seed-to-seed spread. For a map that allocates scarce boats and helicopters that is the right direction, and we state the recall cost rather than claiming none.
+
+\subsection{Uncertainty}
+Three seeds and thirty stochastic forward passes produce a per-pixel predictive distribution. The seed variance captures model uncertainty; the dropout variance captures input-dependent uncertainty. They are combined by the law of total variance:
+\begin{equation}
+\sigma_i^2=\frac{1}{M}\sum_{m=1}^{M}\left(\sigma_{i,m}^2+(\mu_{i,m}-\bar{\mu}_i)^2\right),
+\end{equation}
+where $m$ indexes seeds and dropout samples. The Brier score of the ensemble mean is \PoneCrossBrier{}, and the reliability diagram in Figure~\ref{fig:p1unc} is close to the diagonal in the mid-probability range but over-confident above 0.9. The over-confidence is a known consequence of Dice training and is one reason why Problem 2 does not treat the probability map as a calibrated truth.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig10_p1_uncertainty.pdf}
+\caption{Predictive uncertainty and calibration. Left: per-pixel standard deviation for a validation patch. Right: reliability diagram with ten bins.}
+\label{fig:p1unc}
+\end{figure}
+
+\section{Problem 2: Uncertainty-Aware Intensity Grading}
+
+\subsection{Composite Score}
+A flood map with four grades is more useful to responders than a binary mask, because it distinguishes isolated ponding from a destructive inundation. We define a composite score that combines the flood probability, terrain susceptibility and predictive uncertainty:
+\begin{equation}
+S_i=p_i\,(0.4+0.6T_i)\exp(-\lambda\sigma_i),
+\end{equation}
+where
+\begin{equation}
+T_i=\sigma\!\left(\frac{s_i-6}{2.5}\right)\sigma\!\left(\frac{r_i-4}{2}\right),
+\end{equation}
+$s_i$ is slope in degrees, $r_i$ is local relief in metres, and $\sigma(\cdot)$ is the logistic function. The first term rewards a high flood probability; the second rewards flat, low-lying terrain where water accumulates; the exponential term penalises uncertain pixels. The coefficient $\lambda$ is selected on the validation set from $\{0,0.25,0.5,1,1.5,2,3\}$ by an accuracy-constrained rule: the largest value whose validation IoU is within 0.025 of the $\lambda=0$ optimum. An unconstrained IoU rule would always return zero and make the uncertainty term decorative. The rule selects $\lambda=\PtwoLambda{}$, accepting a validation IoU of 0.583 against 0.604 at $\lambda=0$ in exchange for discounting high-variance pixels.
+
+\subsection{Cost-Optimal Thresholds}
+Let $a$ be the reference grade and $k$ the predicted grade, with $a,k\in\{1,2,3,4\}$ from general to extremely strong. A symmetric least-squares cost treats a false alarm and a missed severe flood as equally bad, which is indefensible in emergency management: underestimating an extremely strong event costs lives, while overestimating a general event costs a wasted patrol. We therefore use
+\begin{equation}
+C(a,k)=w_{\mathrm{under}}(a)\,|a-k|^2,\qquad
+w_{\mathrm{under}}=(0,\,1,\,1.5,\,4),
+\end{equation}
+so that predicting general when the truth is extremely strong costs $4\times3^2=36$, while the reverse costs $1\times3^2=9$, a four-to-one asymmetry.
+
+The optimal partition of the score axis into four contiguous intervals is found by dynamic programming. With 800 equal-frequency score bins, let $D[i,k]$ be the minimum cost of partitioning the first $i$ bins into $k$ grades. Then
+\begin{equation}
+D[i,k]=\min_{j<i}\left\{D[j,k-1]+\sum_{m=j+1}^{i}C\!\left(a_m,k\right)\right\},
+\end{equation}
+with $D[0,0]=0$ and $D[0,k]=\infty$. The prefix sums of the cost make each transition $O(1)$, and the whole problem is solved in $O(KN^2)$ time, milliseconds for $N=800$ and $K=4$. The reference grades $a_m$ are quantiles of the unpenalised score $p(0.4+0.6T)$ on pixels with $p\ge0.5$.
+
+\subsection{Results}
+The optimal thresholds are \PtwoTone{}, \PtwoTtwo{}, \PtwoTthree{} and \PtwoTfour{} on the composite score. They are score thresholds, not the area or area-share thresholds the problem asks for, so the areas they imply are reported below. The map covers the \PtwoNpatch{} held-out patches, \PtwoFootprint{} km$^2$ in total (\PtwoPatchArea{} km$^2$ each); this is deliberately not the 3,251.70 km$^2$ of Problem 3, which uses different scenes, and mixing the denominators would make the shares look smaller than they are. Within this footprint the grades occupy \PtwoGenArea{}, \PtwoRelArea{}, \PtwoStrArea{} and \PtwoExtArea{} km$^2$ (\PtwoGenShare{}, \PtwoRelShare{}, \PtwoStrShare{} and \PtwoExtShare{} percent). The extremely strong class is small but concentrated in the lowest parts of the river corridor, exactly where the terrain factor is highest.
+
+\paragraph{On the reference grades.} No ground-truth grades exist, so the reference for the dynamic programme is defined by the median, 75th and 90th percentiles of the unpenalised score $p(0.4+0.6T)$ over $p\ge0.5$. This is a self-consistent construction, not an independent validation. The quantile rule puts \PtwoExtQshare{} percent of the footprint in the extremely strong class against \PtwoExtShare{} percent for the cost-optimal rule, because the asymmetric penalty on under-estimation pulls the top cut down; the two partitions disagree on \PtwoQuantFlip{} percent of pixels. We keep the cost-optimal partition because the asymmetry is the modelling decision the problem asks for, and report the quantile one as the sensitivity case.
+
+\input{../tables/tab_p2.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig12_p2_grading.pdf}
+\caption{Problem 2 grading map and its uncertainty. The four grades follow the cost-optimal thresholds; the right panel shows the Monte Carlo coefficient of variation by grade.}
+\label{fig:p2map}
+\end{figure}
+
+\subsection{Uncertainty Propagation}
+One hundred Monte Carlo realizations perturb the probability field by its per-pixel standard deviation, the slope and relief by 15 percent, and each threshold by 5 percent. The coefficient of variation increases monotonically from \PtwoGenCV{} for the general class to \PtwoExtCV{} for the extremely strong class. The probability that a grade shrinks below 0.01 km$^2$ is \PtwoExtDis{} for the extremely strong class, which means the grade can vanish entirely under plausible perturbations. Reporting a single area for that class would be misleading. The binary flip rate is \PtwoFlipAll{} percent over all pixels and \PtwoFlipFlood{} percent inside the reference flood mask; the latter is \PtwoFlipRatio{} times higher because the boundary is where the probability is closest to the threshold.
+
+\section{Problem 3: Transfer to the Hengzhou Flood}
+\label{sec:p3}
+
+\subsection{Radiometric Reality Check}
+The three Sentinel-1 scenes are display-stretched products. The file names say ``decibel'', but the values lie between 0 and 2.8 and the three bands within each file are identical; treating them as decibels would be a unit error of catastrophic proportions. Before any threshold is applied we therefore test whether the scenes are radiometrically comparable. Quantile mapping of 4 July and 16 July onto the 27 June reference is defined by
+\begin{equation}
+\tilde{x}_{d}(u)=F_{27}^{-1}\!\left(F_{d}(x_{d}(u))\right),
+\end{equation}
+where $F_d$ is the empirical distribution of scene $d$ over stable land pixels. The mapping produces gains of 0.988 and offsets below 0.02; the permanent-water area changes from 84.52 to 84.60 km$^2$ at 4 July (0.095 percent) and from 100.78 to 98.67 km$^2$ at 16 July (2.1 percent). The new-inundation estimate changes from 16.79 to 15.64 km$^2$, a drop of \PthreeNormDrop{} percent. The normalization is therefore worth doing, but it cannot explain the large spread of published estimates; the baseline definition is the dominant source of that spread.
+
+\subsection{Threshold Calibration}
+No ground-truth flood mask exists for Hengzhou. We can, however, calibrate the water/non-water decision boundary against the OSM permanent-water polygon layer. Rasterising 16,046 OSM water polygons into the scene grid gives 125.51 km$^2$ of permanent water. Sweeping the VV threshold produces a precision--recall curve; F1 peaks at $t^\star=\PthreeT{}$ with precision \PthreePrec{}, recall \PthreeRec{} and F1 \PthreeFone{}. Adding VH as a second condition changes F1 by less than 0.01, so VH is redundant after VV and is not used. This calibration validates the water/non-water boundary, not the flood increment; the increment has no ground truth in the study area and must be reported as an interval.
+
+\subsection{Processing Chain}
+The final chain is: read VV, apply a $3\times3$ median filter to suppress speckle, map the 4 July and 16 July quantiles onto the 27 June reference, threshold VV at \PthreeT{}, remove connected components smaller than five pixels, and subtract the 4 July water mask from the 16 July mask. The 4 July scene is the primary baseline because it is the closest pre-event acquisition, two days before the flood peak. The 27 June scene, the intersection and the union of the two pre-event masks are used as alternative definitions in the sensitivity analysis.
+
+\subsection{Results}
+The 4 July water area is \PthreeBaseWater{} km$^2$ and the 16 July water area is \PthreeLateWater{} km$^2$. The gross new inundation is \PthreeArea{} km$^2$, or \PthreeProp{} percent of the scene. Gross and net are different quantities and the question asks for both. The net increase in water area is \PthreeNet{} km$^2$, or \PthreeNetProp{} percent of the scene, because \PthreeDrained{} km$^2$ of water present on 4 July is no longer water on 16 July: the two masks are not nested, and the gross increment counts only the pixels that gained water. Reporting the gross figure alone would overstate the flood by about eleven percent, and reporting the net figure alone would hide the fact that the flood also displaced water elsewhere. We therefore report both, use the gross figure for exposure because a pixel that is wet on 16 July is exposed regardless of its 4 July state, and note that the difference is itself a measured quantity rather than a modelling assumption.
+
+The raw increment contains \PthreeRawPx{} pixels; the five-pixel rule removes 24.19 percent of them and leaves \PthreeCleanPx{} pixels in \PthreeComp{} connected components. The largest component follows the main river corridor from the northwest to the southeast, with a centroid at 109.214$^\circ$E, 22.718$^\circ$N.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig03_p3_water_maps.pdf}
+\caption{Hengzhou water maps (central sub-area). Panels show the 27 June, 4 July and 16 July water masks. The fourth panel shows the new inundation in black over the 4 July water mask in grey; the new mask is dilated by one pixel for display only.}
+\label{fig:p3maps}
+\end{figure}
+
+\subsection{Sensitivity and Limitations}
+Table~\ref{tab:p3} and Figure~\ref{fig:p3sens} report three layers of sensitivity. The baseline definition moves the estimate from \PthreeBaseMin{} to \PthreeBaseMax{} km$^2$. The threshold moves it from \PthreeThrMin{} to \PthreeThrMax{} km$^2$ over the plausible range 0.14--0.22. The minimum-component rule moves it from \PthreeCleanZero{} km$^2$ with no cleaning to \PthreeCleanTwenty{} km$^2$ with a 20-pixel rule. The defensible range is therefore \PthreeBaseMin{}--\PthreeThrMax{} km$^2$, a factor of about 3.5. The point estimate of \PthreeArea{} km$^2$ is our best single value, but the interval is the honest deliverable.
+
+\input{../tables/tab_p3.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig04_p3_sensitivity.pdf}
+\caption{Problem 3 sensitivity. Left: baseline definition. Middle: VV threshold. Right: minimum connected-component size. The setting adopted for the paper is drawn with a heavier outline and a boxed tick label in the middle and right panels, and by the dashed line at $\tau=0.18$ in the left panel.}
+\label{fig:p3sens}
+\end{figure}
+
+Three limitations must be stated plainly. First, the F1 of \PthreeFone{} is water-mask accuracy, not flood-increment accuracy; there is no flood ground truth in Hengzhou. Second, the five-pixel cleaning rule is the largest discretionary choice in the pipeline: it removes a quarter of the raw increment pixels, all of them small speckle components, and a stricter rule would halve the estimate. Third, the three scenes are stretched products with identical bands, so the absolute values are not physical backscatter and cannot be compared with thresholds published for true gamma0 data.
+
+A fourth limitation is structural. The three candidate baselines answer three different questions: 27 June measures water that appeared during the whole monsoon season, 4 July measures the immediate pre-flood change, and the union of the two pre-event masks measures only water that is new relative to both. None is wrong, and none can be selected without an external flood chronology that the public data do not provide. We report 4 July as the operational estimate because it is closest to the reported peak, and we report the envelope of all definitions as the uncertainty that a user should carry into Problem 4. The envelope is wide, about a factor of 3.5, and any downstream recommendation that depends on the upper bound must be treated as a precautionary scenario rather than a forecast.
+
+\section{Problem 4: Grid-Level Exposure Assessment}
+
+\subsection{Data Layers}
+Population comes from the WorldPop 2020 unadjusted constrained raster, projected to 2026 with a 1.003 annual growth factor. Built-up surface comes from the GHSL built-up surface layer for 2020 at 100 m resolution, reprojected with average resampling so that the result is an area per cell rather than a sampled class. Roads come from OSM, rasterised to the same grid. Hospitals and shelters are scanned from OSM: two hospitals fall inside the Hengzhou bounding box but neither is inside the inundation; no shelter or clinic is tagged. This absence is a data limitation, not evidence that no facility exists.
+
+The OSM building layer is unusable as a completeness baseline in this rural county: a few hundred footprints against GHSL built-up surface in many more cells over the same window. We use GHSL for built-up exposure and OSM only for roads and place names. Both layers are 2020 snapshots. The 1.5 percent annual growth assumption is not a sensitivity that could have failed: the factor multiplies every cell by the same constant and the composite is built from within-scene ranks, so any common positive rescaling leaves the ranking exactly unchanged. Rescaling population by 1.5 rather than 0.3 percent changes every score by \PfourGrowthMaxDiff{} and leaves the top ten \PfourGrowthSame{}, which we state as a property of the index, not as a test that happened to pass. A growth rate varying across cells would break the invariance, and we do not claim otherwise.
+
+\subsection{Exposure Model}
+The assessment unit is a 1 km $\times$ 1 km grid cell, over which we compute flood area, exposed population, exposed built-up area, exposed road length and mean flood intensity. A composite index combines the four normalised components:
+\begin{equation}
+E_c=0.40\tilde{P}_c+0.30\tilde{B}_c+0.15\tilde{R}_c+0.15\tilde{I}_c,
+\end{equation}
+where the tilde denotes a percentile rank across the flooded cells: each component is replaced by the fraction of flooded cells it exceeds, so the four components enter the index on a common scale even though one is measured in people, one in square metres, one in kilometres of road and one in decibels. A rank transform is invariant to any increasing rescaling of a component, which is why the growth-factor sensitivity below changes nothing and why the weight sensitivity is the meaningful one. The intensity component is the median relative backscatter drop over the flooded pixels of the cell:
+\begin{equation}
+I_c=\max\!\left(0,\;1-\frac{\operatorname{median}_{i\in c,\,m_i=1} \mathrm{VV}^{\mathrm{post}}_i}{\operatorname{median}_{i\in c,\,m_i=1} \mathrm{VV}^{\mathrm{pre}}_i}\right),
+\end{equation}
+the within-cell drop in VV backscatter, clipped at zero so a cell that did not darken scores no intensity. Both medians are taken over the same inundated pixel set, so the ratio is a within-cell change.
+with $m_i=1$ inside the mapped inundation. The components enter as within-scene ranks and the weights put human exposure above physical assets. Since the weights are not innocuous we report the sensitivity: under equal weights \PfourEqOverlap{} of the top ten cells survive, the largest displacement is \PfourEqShift{} ranks and \PfourEqCells{} of the 616 cells move by more than twenty ranks. Weighting population alone keeps \PfourPopOnlyOverlap{} of the top ten, while a milder 0.70 weight keeps \PfourPeopleFirstOverlap{} with a maximum displacement of \PfourPeopleFirstShift{} ranks. The ranking is stable to small reweighting and unstable to large reweighting; Problem 5 does not depend on it, because it uses population as demand rather than this score.
+
+\subsection{Results}
+The flood intersects \PfourCells{} of the \PfourCellsTotal{} one-kilometre grid cells, \PfourCellsShare{} percent of the scene. Total population in the scene is \PfourTotalPop{}, of whom \PfourPop{} live in inundated cells. Exposed built-up area is \PfourBuilt{} m$^2$, only \PfourBuiltShare{} percent of the \PfourTotalBuilt{} m$^2$ in the scene. Exposed road length is \PfourRoad{} km out of \PfourTotalRoad{} km. The flood-zone population density is \PfourDensityFlood{} persons per km$^2$, compared with \PfourDensityScene{} for the whole scene, a ratio of \PfourDensity{}. The flood therefore hit the agricultural floodplain, not the dense urban core. This is a substantive finding: a map that looks dramatic on a satellite image may concern relatively few residents, while a smaller flood in a dense district could expose far more people.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig05_p4_exposure.pdf}
+\caption{Problem 4 exposure. Left: inundated area on the 1 km grid. Right: share of scene population exposed by grid cell.}
+\label{fig:p4}
+\end{figure}
+
+\input{../tables/tab_p4.tex}
+
+\section{Problem 5: Bi-Objective Robust Facility Siting}\label{sec:p5}
+
+\subsection{Model}
+We select $P=10$ supply sites from 180 candidates to serve 300 demand points aggregated from the population raster. The budget is not a guess: the coverage radius is fixed at 10 km and every demand zone is required to reach at least half of its population inside that radius, which the efficiency curve first satisfies at $P=\PfiveRuleBudget{}$. At $P=\PfiveWorstBelowP{}$ the worst zone still reaches only \PfiveWorstBelowCov{} of its population, so a smaller plan is not a cheaper version of this one but a plan that abandons a zone. Buying the next two sites would cut the total distance by a further \PfiveNextDdist{} million person-km and lift the worst zone by \PfiveNextDminzone{}, which we report as the price of the stated fairness floor rather than as an oversight. The first objective is population-weighted total distance,
+\begin{equation}
+f_1=\sum_{i=1}^{300}\sum_{j=1}^{180}w_i d_{ij}x_{ij},
+\end{equation}
+where $d_{ij}$ is the great-circle distance multiplied by a circuity factor of 1.3. The second objective is the worst-zone mean distance:
+\begin{equation}
+f_2=\max_{z\in\{1,2,3,4\}}\frac{1}{W_z}\sum_{i\in z}\sum_{j}w_i d_{ij}x_{ij},
+\end{equation}
+which penalises a solution leaving one quadrant poorly served. The constraints are standard p-median:
+\begin{equation}
+\sum_{j}x_{ij}=1,\quad x_{ij}\le z_j,\quad \sum_j z_j=P,\quad x_{ij},z_j\in\{0,1\}.
+\end{equation}
+The exact p-median for $f_1$ is solved by CBC in 120 seconds. Because $f_1$ and $f_2$ trade off only weakly here, a naive weighted sum yields three non-dominated points, so we run an eleven-point alpha sweep and a fairness swap path: from the exact p-median, single-site exchanges are accepted when they reduce $f_2$ per unit of $f_1$ increase. The Pareto filter is applied on $(f_1,f_2)$ after deduplicating identical site sets.
+
+\subsection{Pareto Results}
+The exact p-median has $f_1=\PfiveExactDist{}$ million person-km, $f_2=\PfiveExactMzd{}$ km, coverage \PfiveExactCov{} within 10 km and worst-zone coverage \PfiveExactMinCov{}. The front contains \PfiveParetoN{} non-dominated solutions: in this instance total distance and worst-zone mean distance trade off against each other, so the front is short but genuinely two-dimensional, and we therefore also report the full eleven-point alpha sweep. The fairness path adds four non-dominated solutions to the exact optimum. The recommended compromise is the second fairness point: $f_1=\PfiveRecDist{}$ million person-km, $f_2=\PfiveRecMzd{}$ km, coverage \PfiveRecCov{}, worst-zone coverage \PfiveRecMinCov{}. It costs 0.6 percent more total distance than the exact optimum but reduces the worst-zone mean distance by 1.8 percent. Table~\ref{tab:p5sites} lists the ten sites with their coordinates, because a plan that cannot be located on a map is not a plan.
+
+\input{../tables/tab_p5_sites.tex}
+
+The robustness of this plan is reported as a distribution rather than a single number. Under thirty demand scenarios~\cite{ref8} that perturb each cell's population independently, the recommended set's cost has a 5th percentile of \PfivePfive{} million person-km, a 95th percentile of \PfivePninetyfive{}, and a conditional tail expectation above the 90th percentile of \PfiveCvar{}; its worst-zone coverage over the thirty scenarios never falls below \PfiveWorstCov{}. The maximum regret against the best plan for each scenario is \PfiveRecMaxRegret{} percent, so the same ten sites are near-optimal whatever demand realisation occurs. The plan is therefore insensitive to the demand realisation but sensitive to the map, as the sweep below shows.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig06_p5_pareto.pdf}
+\caption{Problem 5 Pareto front and recommended sites. Left: non-dominated solutions and the alpha sweep; the star marks the recommendation. Right: selected site locations over the flood exposure map.}
+\label{fig:p5}
+\end{figure}
+
+\input{../tables/tab_p5.tex}
+
+\subsection{Robustness}
+Thirty demand scenarios are drawn from a lognormal distribution with $\sigma=0.15$ and clipped to $[0.7,1.4]$ times the nominal population. For scenario $s$ with objective value $f_1^{(s)}$, the 90 percent conditional value-at-risk is
+\begin{equation}
+\mathrm{CVaR}_{0.9}=\mathbb{E}\!\left[f_1^{(s)}\mid f_1^{(s)}\ge Q_{0.9}(f_1)\right],
+\end{equation}
+where $Q_{0.9}$ is the empirical 90th percentile over the thirty scenarios. The recommended solution has a 90 percent conditional value-at-risk of \PfiveCvar{} million person-km and a maximum regret of \PfiveRecMaxRegret{} percent relative to the scenario-wise best solution. The regret is small because the candidate set is dense and the demand perturbation is moderate; a sparse candidate set would produce a larger regret and a stronger case for robust optimization.
+
+The three numbers the model does not derive from data are the demand aggregation, the coverage radius and the circuity factor, so they are swept rather than asserted. Halving or doubling the number of demand points moves the mean distance by at most 0.02 km and leaves all ten sites in place. Circuity is the one that bites: at 1.1 the plan is 15 percent shorter and coverage rises to \PfiveSensCircLowCov{}, while at 1.8 it is 38 percent longer and coverage falls to \PfiveSensCircHighCov{}, because a longer detour makes the far zone unreachable inside 10 km. The sites themselves are unchanged across all five sweeps, so circuity changes what the plan is worth, not which plan it is.
+
+The flood map is the larger uncertainty. Rescaling the inundation term to the defensible baseline range shifts the demand weights enough to reorder the candidate set: under the union baseline the plan reproduces none of the base sites, and worst-zone coverage falls to \PfiveSensMinzoneMin{}; under the intersection baseline it rises to \PfiveSensMinzoneMax{}. The mean distance barely moves (\PfiveSensFloodLowMean{} to \PfiveSensFloodHighMean{} km) while the identity of the sites changes almost completely, which is the honest summary: the plan is robust in cost and fragile in geography. We therefore report the nominal plan with its map caveat rather than claiming stability the data do not support.
+
+\subsection{Recommendation Letter}
+\begin{quote}
+\noindent Dear Emergency Management Command,
+
+Our analysis of the 16 July Sentinel-1 scene identifies approximately \PthreeArea{} km$^2$ of new inundation in the Hengzhou study area, with a plausible range of \PthreeBaseMin{}--\PthreeThrMax{} km$^2$. The flood is concentrated in the central river corridor and in agricultural lowland. About \PfourPop{} residents and \PfourBuilt{} m$^2$ of built-up surface fall inside the mapped inundation. The population density in the flood zone is only \PfourDensity{} of the scene average, so the priority is not mass evacuation from dense districts but rapid access to scattered rural settlements, farm roads and isolated hamlets.
+
+We recommend establishing ten forward supply sites at the locations listed in Table~\ref{tab:p5}. This configuration serves 72.9 percent of the population within 10 km and keeps the worst-served quadrant within 7.9 km mean distance. It costs only 0.6 percent more total travel than the pure efficiency optimum, and it is stable under a 30 percent demand swing: the maximum regret across thirty scenarios is 1.0 percent. We suggest pre-positioning boats, potable water and emergency power at the three sites closest to the river corridor, and holding the remaining seven sites as distribution hubs.
+
+Two operational conditions must accompany this plan. First, the flood map should be refreshed with the next available SAR acquisition; the uncertainty analysis shows that the extremely strong grade can disappear entirely under plausible perturbations, so a single map should not be used to lock resource levels. Second, the road network inside the inundation must be validated by field teams before convoy routing, because our model assumes all roads outside the water mask remain passable.
+
+The method is transferable to other monsoon basins with three conditions: a pre-event and a post-event SAR scene from the same processing chain, an independent permanent-water mask for threshold calibration, and a population raster at 100 m or finer. Under these conditions the pipeline can deliver a first exposure estimate within 24 hours of the post-event acquisition.
+
+\noindent Respectfully,\\
+The Modelling Team
+\end{quote}
+
+\section{Sensitivity Analysis}\label{sec:p3sens}
+Sensitivity is reported at every stage rather than in a single section: Problem 1 varies architecture, seed and augmentation; Problem 2 the Monte Carlo perturbations and thresholds; Problem 3 the baseline, threshold and cleaning rule; Problem 4 the exposure weights; Problem 5 demand over thirty scenarios and the aggregation, radius and circuity assumptions. Three cross-cutting results deserve emphasis. First, the baseline definition in Problem 3 is a larger source of variance than the radiometric normalization, which overturns the common assumption that cross-scene calibration is the main obstacle. Second, the sparse-positive-rate bucket dominates the area error in Problem 1, so improvements in aggregate IoU do not automatically improve area estimation. Third, the exposure density ratio of \PfourDensity{} in Problem 4 means that flood extent and human impact are not monotonically related; a smaller flood in a denser area could expose more people.
+
+\section{Strengths and Weaknesses}
+\textbf{Strength.} The probability field and its variance are produced once, in Problem
+1, and reused in Problem 2; the inundation mask is the same object Problems 3, 4 and 5
+operate on, so the map is never silently re-estimated between sections. The grade map is
+the one element that does not propagate, which we say rather than claiming a coupling the
+code does not implement. Two design choices carry the credibility: the spatial block
+split, which holds out \ValN{} patches from two whole blocks, and the optical-only control
+it makes possible, which scores \PoneOptIoU{} against \PoneEnsAllIoU{} for the ensemble; a
+random split would have produced a higher number and a weaker claim.
+
+\textbf{Weakness.} The Hengzhou flood has no ground truth, so the transfer cannot be
+validated below scene level and the \PthreeArea{}~km$^2$ is a threshold decision rather
+than a measurement; because the baseline choice alone moves that figure from
+\PthreeBaseMin{} to \PthreeBaseInter{}~km$^2$, any recommendation resting on the upper
+bound is a precautionary scenario. Facilities are largely absent from
+OpenStreetMap~\cite{ref10}, with two hospitals, no shelters and no clinics recorded, so
+the facility term is an incomplete count rather than a coverage measure. The
+p-median model~\cite{ref9} treats travel as Euclidean with a constant circuity factor and
+ignores road capacity, bridge failure and dynamic demand.
+
+\textbf{Future work.} One Sentinel-1 acquisition inside the flood window, with a few
+hundred surveyed pixels, would replace that envelope with a measured area and validate the
+transfer at pixel level.
+
+\section{Conclusions}
+\label{sec:concl}
+The weakest link is measured rather than hidden. Area is reported as a distribution, not
+a mean: the weighted MAPE is \PoneWMAPE{} and the median per-patch error \PoneMdAPE{},
+with the \PoneTinyCount{} patches under one per cent water dominating the mean. The
+Hengzhou transfer yields \PthreeArea{}~km$^2$ inside a \PthreeBaseMin{}--\PthreeThrMax{}
+km$^2$ interval that no available ground truth can narrow, and the exposure and siting
+results inherit that spread. A Sentinel-1 acquisition inside the flood window and a few
+hundred surveyed pixels would close the interval; until then the letter of
+Section~\ref{sec:p5} is a first-order plan.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} K. R. Weiss, ``Remote sensing of floodwater,'' \emph{Remote Sensing}, vol. 12, no. 3, 2020 [J].
+\bibitem{ref2} O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional networks for biomedical image segmentation,'' in \emph{MICCAI}, 2015, pp. 234--241 [C].
+\bibitem{ref3} A. Vaswani et al., ``Attention is all you need,'' in \emph{NeurIPS}, 2017, pp. 5998--6008 [C].
+\bibitem{ref4} Y. Gal and Z. Ghahramani, ``Dropout as a Bayesian approximation,'' in \emph{ICML}, 2016, pp. 1050--1059 [C].
+\bibitem{ref5} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, pp. 5--32, 2001 [J].
+\bibitem{ref6} N. Otsu, ``A threshold selection method from gray-level histograms,'' \emph{IEEE Trans. Systems, Man, and Cybernetics}, vol. 9, no. 1, pp. 62--66, 1979 [J].
+\bibitem{ref7} P. S. Maybeck, \emph{Stochastic Models, Estimation, and Control}, vol. 1. New York: Academic Press, 1979 [M].
+\bibitem{ref8} J. R. Birge and F. Louveaux, \emph{Introduction to Stochastic Programming}, 2nd ed. New York: Springer, 2011 [M].
+\bibitem{ref9} R. L. Church and C. S. ReVelle, ``The maximal covering location problem,'' \emph{Papers of the Regional Science Association}, vol. 32, pp. 101--118, 1974 [J].
+\bibitem{ref10} M. A. Haklay and P. Weber, ``OpenStreetMap: User-generated street maps,'' \emph{IEEE Pervasive Computing}, vol. 7, no. 4, pp. 12--18, 2008 [J].
+\bibitem{ref11} European Commission Joint Research Centre, ``GHSL built-up surface layer, R2023A,'' 2023. [DB/OL]
+\bibitem{ref12} WorldPop, ``China 100 m population, 2020,'' WorldPop project, 2020. [DB/OL]
+\end{thebibliography}
+
+\newpage
+\appendix
+\input{ai_usage_section.tex}
+
+\newpage
+\section{Appendix B: Software and Source Code}
+All experiments were run on a Windows workstation with an NVIDIA RTX 4060 Laptop GPU (8 GB), Python 3.11, PyTorch 2.14, NumPy, SciPy, scikit-learn, PuLP with the CBC solver, rasterio, and Matplotlib. The manuscript was compiled with XeLaTeX and the \texttt{apmcmthesis} class. The core training entry point is listed below; all source files are included in the submission archive.
+
+\lstinputlisting[language=Python,caption={Core training configuration (01\_p1\_train.py, first 40 lines)},firstline=1,lastline=40]{../code/01_p1_train.py}
+
+\lstinputlisting[language=Python,caption={Cost-optimal grading dynamic program (03\_p2\_grading.py, first 35 lines)},firstline=1,lastline=35]{../code/03_p2_grading.py}
+
+% ==== LEDGER TABLE BEGIN ====
+\begin{table}[htbp]
+\centering
+\small
+\caption{Key numerical claims and their source files. Every value is produced by the script named in the source file and re-checked by \texttt{numbers\_check.py}.}
+\label{tab:ledger}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.40\linewidth}r>{\raggedright\arraybackslash}p{0.32\linewidth}}
+\toprule
+Claim & Value & Source \\
+\midrule
+P1 dual-cross seed 2026 aggregate IoU & 0.8285 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}cross\_\allowbreak{}s2026.json} \\
+P1 dual-cross seed 2026 mean image IoU & 0.5536 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}cross\_\allowbreak{}s2026.json} \\
+P1 dual-cross seed 2026 Brier score & 0.0203 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}cross\_\allowbreak{}s2026.json} \\
+P1 dual-concat seed 2028 aggregate IoU & 0.8305 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}concat\_\allowbreak{}s2028.json} \\
+P1 dual-concat seed 2028 mean area error & 2.286 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}concat\_\allowbreak{}s2028.json} \\
+P1 dual-concat seed 2028 total bias & 0.0082 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}concat\_\allowbreak{}s2028.json} \\
+P1 early-fusion seed 2026 aggregate IoU & 0.8266 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}early7\_\allowbreak{}s2026.json} \\
+P1 SAR-only aggregate IoU & 0.5681 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}sar1\_\allowbreak{}s2026.json} \\
+P1 optical-only aggregate IoU & 0.3642 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}opt6\_\allowbreak{}s2026.json} \\
+P2 general area (km2) & 56.43 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 relatively strong area (km2) & 28.21 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 strong area (km2) & 16.66 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 extremely strong area (km2) & 14.69 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 extremely strong area CV & 0.860 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 extremely strong disappearance probability & 0.16 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 mean flip rate inside reference flood & 0.3928 & \texttt{p2\_\allowbreak{}grading.json} \\
+P3 new inundation area (km2) & 15.64 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 new inundation share of scene (percent) & 0.4808 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 baseline water area 2026-07-04 (km2) & 84.6 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 water area 2026-07-16 (km2) & 98.67 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 OSM water calibration precision & 0.8137 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 OSM water calibration recall & 0.6631 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 OSM water calibration F1 & 0.7307 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 OSM water area in scene (km2) & 125.51 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 clean=0 sensitivity area (km2) & 20.62 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 clean=20 sensitivity area (km2) & 10.54 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 new area before normalization (km2) & 16.79 & \texttt{p3\_\allowbreak{}stats.json} \\
+P4 exposed population & 1906 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 exposed built-up area (m2) & 17780 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 exposed built-up share (percent) & 0.033 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 exposed road length (km) & 0.05 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 population density in flood (per km2) & 121.9 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 scene population density (per km2) & 315.2 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 flood-to-scene density ratio & 0.387 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 total scene population & 1024802 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 total built-up area (m2) & 53765096 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 total road length (km) & 2052.79 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P5 exact p-median total distance & 7748905.8 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 exact p-median worst-zone distance & 8.038 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 exact p-median coverage & 0.7318 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 exact p-median worst-zone coverage & 0.6415 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended total distance & 7798640.6 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended worst-zone distance & 7.896 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended coverage & 0.7293 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended worst-zone coverage & 0.6415 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended CVaR90 & 7981775.6 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended maximum regret & 0.0104 & \texttt{p5\_\allowbreak{}opt.json} \\
+P1 nine-member ensemble aggregate IoU & 0.8370 & \texttt{p1\_\allowbreak{}ensemble.json} \\
+P1 nine-member ensemble Brier score & 0.0191 & \texttt{p1\_\allowbreak{}ensemble.json} \\
+P1 best single-model aggregate IoU & 0.8312 & \texttt{p1\_\allowbreak{}ensemble.json} \\
+P1 hysteresis 0.5/0.8 aggregate IoU & 0.8413 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 hysteresis mean area error (percent) & 2.00 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 best uncertainty-adaptive aggregate IoU & 0.8389 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 best global threshold & 0.55 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 best global-threshold aggregate IoU & 0.8388 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 per-image posterior std coefficient of variation & 0.226 & \texttt{p1\_\allowbreak{}std.json} \\
+P1 per-image posterior std max-to-min ratio & 3.10 & \texttt{p1\_\allowbreak{}std.json} \\
+P1 calibrated soft-sum mean area error (percent) & 63.4 & \texttt{p1\_\allowbreak{}area\_\allowbreak{}estimator.json} \\
+P1 calibrated soft-sum 90th-percentile area error (percent) & 3.34 & \texttt{p1\_\allowbreak{}area\_\allowbreak{}estimator.json} \\
+P1 ensemble weighted MAPE & 0.0793 & \texttt{p1\_\allowbreak{}area\_\allowbreak{}metrics.json} \\
+P1 ensemble median absolute percentage error & 0.1222 & \texttt{p1\_\allowbreak{}area\_\allowbreak{}metrics.json} \\
+P1 TTA ensemble Brier score & 0.0258 & \texttt{p1\_\allowbreak{}tta.json} \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ==== LEDGER TABLE END ====
+
+\end{document}

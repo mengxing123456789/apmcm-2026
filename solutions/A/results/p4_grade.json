@@ -1,0 +1,806 @@
+{
+  "question": "does passing P2 grade into P4 change the exposure conclusion?",
+  "inputs": {
+    "p2_thresholds": [
+      0.5,
+      0.7050000000000001,
+      0.81,
+      0.835
+    ],
+    "p2_lambda": 0.5,
+    "p2_score": "S = p*(0.4+0.6T)*exp(-lambda*sigma); sigma has no Hengzhou analogue so exp(-lambda*sigma) is dropped",
+    "grid": [
+      59,
+      56
+    ],
+    "cell_km2": 1.0,
+    "flooded_cells": 616
+  },
+  "grade_field": {
+    "absolute": {
+      "counts": [
+        28959,
+        0,
+        0,
+        0,
+        0
+      ],
+      "km2": [
+        15.636,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "share": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "harmonised": {
+      "counts": [
+        0,
+        14060,
+        7075,
+        7824,
+        0
+      ],
+      "km2": [
+        0.0,
+        7.591,
+        3.82,
+        4.224,
+        0.0
+      ],
+      "share": [
+        0.0,
+        0.4855,
+        0.2443,
+        0.2702,
+        0.0
+      ]
+    },
+    "p1_reference_share": {
+      "none": 0.0,
+      "general": 0.4865,
+      "relatively strong": 0.2432,
+      "strong": 0.1436,
+      "extremely strong": 0.1267
+    },
+    "p1_reference_km2": {
+      "none": 1239.493,
+      "general": 56.427,
+      "relatively strong": 28.208,
+      "strong": 16.659,
+      "extremely strong": 14.69
+    },
+    "hengzhou_S_on_flood": {
+      "p5": 0.0345,
+      "p50": 0.1062,
+      "p95": 0.1467,
+      "max": 0.1467
+    },
+    "p1_S_on_flood": {
+      "p5": 0.52,
+      "p50": 0.7104,
+      "p95": 0.8452,
+      "max": 0.8706
+    },
+    "p_on_flood": {
+      "p5": 0.0496,
+      "p50": 0.1378,
+      "p95": 0.1658
+    },
+    "p1_probability_on_flood_labels": {
+      "p5": 0.3339,
+      "p50": 0.9533,
+      "p95": 0.9821,
+      "source": "recomputed from work/p1_probs_dual_cross_s*.npz"
+    },
+    "terrain": {
+      "T_on_flood_p50": 0.7612,
+      "T_on_flood_p95": 0.8075,
+      "p2_T_mean": 0.6174
+    },
+    "logit": {
+      "coef": [
+        -8.9366,
+        -4.8862
+      ],
+      "intercept": -1.6157,
+      "auc": 0.9835,
+      "note": "P(flood) from (VV,VH); fitted on the P3 mask itself, so AUC measures separability, not accuracy"
+    }
+  },
+  "variants": {
+    "A_vv_drop": {
+      "flooded_cells": 616,
+      "flood_km2": 15.634,
+      "exposed_pop": 1906.0,
+      "exposed_built_m2": 17779.0,
+      "exposed_road_km": 0.047,
+      "mean_intensity": 0.7401,
+      "severity_weighted_pop": 1559.0,
+      "top10": [
+        {
+          "cell": 3097,
+          "lon": 109.26566,
+          "lat": 22.92395,
+          "flood_km2": 0.028,
+          "pop": 37.1,
+          "built_m2": 348.0,
+          "road_km": 0.0,
+          "intensity": 0.907,
+          "score": 0.9555,
+          "rank_in_A": 0
+        },
+        {
+          "cell": 161,
+          "lon": 109.40736,
+          "lat": 22.47387,
+          "flood_km2": 0.07,
+          "pop": 15.1,
+          "built_m2": 1036.0,
+          "road_km": 0.0,
+          "intensity": 0.889,
+          "score": 0.9541,
+          "rank_in_A": 1
+        },
+        {
+          "cell": 2705,
+          "lon": 109.47108,
+          "lat": 22.86284,
+          "flood_km2": 0.09,
+          "pop": 24.1,
+          "built_m2": 336.0,
+          "road_km": 0.0,
+          "intensity": 0.929,
+          "score": 0.9337,
+          "rank_in_A": 2
+        },
+        {
+          "cell": 339,
+          "lon": 109.41677,
+          "lat": 22.50106,
+          "flood_km2": 0.084,
+          "pop": 9.6,
+          "built_m2": 82.0,
+          "road_km": 0.0,
+          "intensity": 0.861,
+          "score": 0.9065,
+          "rank_in_A": 3
+        },
+        {
+          "cell": 2931,
+          "lon": 109.37321,
+          "lat": 22.898,
+          "flood_km2": 0.013,
+          "pop": 19.9,
+          "built_m2": 250.0,
+          "road_km": 0.0,
+          "intensity": 0.813,
+          "score": 0.9025,
+          "rank_in_A": 4
+        },
+        {
+          "cell": 3156,
+          "lon": 109.26554,
+          "lat": 22.93298,
+          "flood_km2": 0.017,
+          "pop": 10.7,
+          "built_m2": 72.0,
+          "road_km": 0.0,
+          "intensity": 0.846,
+          "score": 0.895,
+          "rank_in_A": 5
+        },
+        {
+          "cell": 2957,
+          "lon": 109.05148,
+          "lat": 22.90341,
+          "flood_km2": 0.035,
+          "pop": 16.9,
+          "built_m2": 144.0,
+          "road_km": 0.0,
+          "intensity": 0.795,
+          "score": 0.8878,
+          "rank_in_A": 6
+        },
+        {
+          "cell": 2622,
+          "lon": 109.23735,
+          "lat": 22.8514,
+          "flood_km2": 0.019,
+          "pop": 31.8,
+          "built_m2": 233.0,
+          "road_km": 0.0,
+          "intensity": 0.828,
+          "score": 0.8876,
+          "rank_in_A": 7
+        },
+        {
+          "cell": 2509,
+          "lon": 109.28629,
+          "lat": 22.83387,
+          "flood_km2": 0.074,
+          "pop": 1.7,
+          "built_m2": 641.0,
+          "road_km": 0.0,
+          "intensity": 0.956,
+          "score": 0.8798,
+          "rank_in_A": 8
+        },
+        {
+          "cell": 2288,
+          "lon": 109.43283,
+          "lat": 22.79925,
+          "flood_km2": 0.16,
+          "pop": 59.1,
+          "built_m2": 261.0,
+          "road_km": 0.0,
+          "intensity": 0.794,
+          "score": 0.8641,
+          "rank_in_A": 9
+        }
+      ],
+      "top10_overlap_with_A": 10,
+      "top10_jaccard": 1.0,
+      "rank_shift_of_A_top10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_abs_rank_shift_of_A_top10": 0,
+      "spearman_vs_A": 1.0
+    },
+    "B_grade_harmonised": {
+      "flooded_cells": 616,
+      "flood_km2": 15.634,
+      "exposed_pop": 1906.0,
+      "exposed_built_m2": 17779.0,
+      "exposed_road_km": 0.047,
+      "mean_intensity": 0.3402,
+      "severity_weighted_pop": 702.4,
+      "top10": [
+        {
+          "cell": 161,
+          "lon": 109.40736,
+          "lat": 22.47387,
+          "flood_km2": 0.07,
+          "pop": 15.1,
+          "built_m2": 1036.0,
+          "road_km": 0.0,
+          "intensity": 0.4477,
+          "score": 0.9571,
+          "rank_in_A": 1
+        },
+        {
+          "cell": 2705,
+          "lon": 109.47108,
+          "lat": 22.86284,
+          "flood_km2": 0.09,
+          "pop": 24.1,
+          "built_m2": 336.0,
+          "road_km": 0.0,
+          "intensity": 0.6114,
+          "score": 0.9376,
+          "rank_in_A": 2
+        },
+        {
+          "cell": 339,
+          "lon": 109.41677,
+          "lat": 22.50106,
+          "flood_km2": 0.084,
+          "pop": 9.6,
+          "built_m2": 82.0,
+          "road_km": 0.0,
+          "intensity": 0.4679,
+          "score": 0.9248,
+          "rank_in_A": 3
+        },
+        {
+          "cell": 3097,
+          "lon": 109.26566,
+          "lat": 22.92395,
+          "flood_km2": 0.028,
+          "pop": 37.1,
+          "built_m2": 348.0,
+          "road_km": 0.0,
+          "intensity": 0.3284,
+          "score": 0.9146,
+          "rank_in_A": 0
+        },
+        {
+          "cell": 2288,
+          "lon": 109.43283,
+          "lat": 22.79925,
+          "flood_km2": 0.16,
+          "pop": 59.1,
+          "built_m2": 261.0,
+          "road_km": 0.0,
+          "intensity": 0.4924,
+          "score": 0.9102,
+          "rank_in_A": 9
+        },
+        {
+          "cell": 2931,
+          "lon": 109.37321,
+          "lat": 22.898,
+          "flood_km2": 0.013,
+          "pop": 19.9,
+          "built_m2": 250.0,
+          "road_km": 0.0,
+          "intensity": 0.3438,
+          "score": 0.9057,
+          "rank_in_A": 4
+        },
+        {
+          "cell": 2957,
+          "lon": 109.05148,
+          "lat": 22.90341,
+          "flood_km2": 0.035,
+          "pop": 16.9,
+          "built_m2": 144.0,
+          "road_km": 0.0,
+          "intensity": 0.3038,
+          "score": 0.8817,
+          "rank_in_A": 6
+        },
+        {
+          "cell": 2509,
+          "lon": 109.28629,
+          "lat": 22.83387,
+          "flood_km2": 0.074,
+          "pop": 1.7,
+          "built_m2": 641.0,
+          "road_km": 0.0,
+          "intensity": 0.5292,
+          "score": 0.8715,
+          "rank_in_A": 8
+        },
+        {
+          "cell": 2886,
+          "lon": 109.50977,
+          "lat": 22.89031,
+          "flood_km2": 0.14,
+          "pop": 0.0,
+          "built_m2": 100.0,
+          "road_km": 0.0,
+          "intensity": 0.5338,
+          "score": 0.8604,
+          "rank_in_A": 11
+        },
+        {
+          "cell": 2568,
+          "lon": 109.28617,
+          "lat": 22.8429,
+          "flood_km2": 0.158,
+          "pop": 4.2,
+          "built_m2": 18.0,
+          "road_km": 0.0,
+          "intensity": 0.6464,
+          "score": 0.8592,
+          "rank_in_A": 13
+        }
+      ],
+      "top10_overlap_with_A": 8,
+      "top10_jaccard": 0.6667,
+      "rank_shift_of_A_top10": [
+        3,
+        -1,
+        -1,
+        -1,
+        1,
+        28,
+        0,
+        6,
+        -1,
+        -5
+      ],
+      "max_abs_rank_shift_of_A_top10": 28,
+      "spearman_vs_A": 0.9746
+    },
+    "C_binary": {
+      "flooded_cells": 616,
+      "flood_km2": 15.634,
+      "exposed_pop": 1906.0,
+      "exposed_built_m2": 17779.0,
+      "exposed_road_km": 0.047,
+      "mean_intensity": 1.0,
+      "severity_weighted_pop": 1906.0,
+      "top10": [
+        {
+          "cell": 3097,
+          "lon": 109.26566,
+          "lat": 22.92395,
+          "flood_km2": 0.028,
+          "pop": 37.1,
+          "built_m2": 348.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.9643,
+          "rank_in_A": 0
+        },
+        {
+          "cell": 3300,
+          "lon": 109.51883,
+          "lat": 22.95361,
+          "flood_km2": 0.003,
+          "pop": 9.5,
+          "built_m2": 193.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.9586,
+          "rank_in_A": 23
+        },
+        {
+          "cell": 2931,
+          "lon": 109.37321,
+          "lat": 22.898,
+          "flood_km2": 0.013,
+          "pop": 19.9,
+          "built_m2": 250.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.9401,
+          "rank_in_A": 4
+        },
+        {
+          "cell": 2957,
+          "lon": 109.05148,
+          "lat": 22.90341,
+          "flood_km2": 0.035,
+          "pop": 16.9,
+          "built_m2": 144.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.9344,
+          "rank_in_A": 6
+        },
+        {
+          "cell": 3156,
+          "lon": 109.26554,
+          "lat": 22.93298,
+          "flood_km2": 0.017,
+          "pop": 10.7,
+          "built_m2": 72.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.9326,
+          "rank_in_A": 5
+        },
+        {
+          "cell": 3147,
+          "lon": 109.17781,
+          "lat": 22.932,
+          "flood_km2": 0.024,
+          "pop": 10.0,
+          "built_m2": 70.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.9293,
+          "rank_in_A": 14
+        },
+        {
+          "cell": 3206,
+          "lon": 109.17769,
+          "lat": 22.94103,
+          "flood_km2": 0.006,
+          "pop": 11.1,
+          "built_m2": 10.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.9167,
+          "rank_in_A": 16
+        },
+        {
+          "cell": 2705,
+          "lon": 109.47108,
+          "lat": 22.86284,
+          "flood_km2": 0.09,
+          "pop": 24.1,
+          "built_m2": 336.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.9088,
+          "rank_in_A": 2
+        },
+        {
+          "cell": 2622,
+          "lon": 109.23735,
+          "lat": 22.8514,
+          "flood_km2": 0.019,
+          "pop": 31.8,
+          "built_m2": 233.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.8951,
+          "rank_in_A": 7
+        },
+        {
+          "cell": 2288,
+          "lon": 109.43283,
+          "lat": 22.79925,
+          "flood_km2": 0.16,
+          "pop": 59.1,
+          "built_m2": 261.0,
+          "road_km": 0.0,
+          "intensity": 1.0,
+          "score": 0.8699,
+          "rank_in_A": 9
+        }
+      ],
+      "top10_overlap_with_A": 7,
+      "top10_jaccard": 0.5385,
+      "rank_shift_of_A_top10": [
+        0,
+        14,
+        5,
+        26,
+        -2,
+        -1,
+        -3,
+        1,
+        5,
+        0
+      ],
+      "max_abs_rank_shift_of_A_top10": 26,
+      "spearman_vs_A": 0.9644
+    },
+    "D_grade_absolute": {
+      "flooded_cells": 616,
+      "flood_km2": 15.634,
+      "exposed_pop": 1906.0,
+      "exposed_built_m2": 17779.0,
+      "exposed_road_km": 0.047,
+      "mean_intensity": 0.0,
+      "severity_weighted_pop": 0.0,
+      "top10": [
+        {
+          "cell": 3097,
+          "lon": 109.26566,
+          "lat": 22.92395,
+          "flood_km2": 0.028,
+          "pop": 37.1,
+          "built_m2": 348.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.9643,
+          "rank_in_A": 0
+        },
+        {
+          "cell": 3300,
+          "lon": 109.51883,
+          "lat": 22.95361,
+          "flood_km2": 0.003,
+          "pop": 9.5,
+          "built_m2": 193.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.9586,
+          "rank_in_A": 23
+        },
+        {
+          "cell": 2931,
+          "lon": 109.37321,
+          "lat": 22.898,
+          "flood_km2": 0.013,
+          "pop": 19.9,
+          "built_m2": 250.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.9401,
+          "rank_in_A": 4
+        },
+        {
+          "cell": 2957,
+          "lon": 109.05148,
+          "lat": 22.90341,
+          "flood_km2": 0.035,
+          "pop": 16.9,
+          "built_m2": 144.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.9344,
+          "rank_in_A": 6
+        },
+        {
+          "cell": 3156,
+          "lon": 109.26554,
+          "lat": 22.93298,
+          "flood_km2": 0.017,
+          "pop": 10.7,
+          "built_m2": 72.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.9326,
+          "rank_in_A": 5
+        },
+        {
+          "cell": 3147,
+          "lon": 109.17781,
+          "lat": 22.932,
+          "flood_km2": 0.024,
+          "pop": 10.0,
+          "built_m2": 70.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.9293,
+          "rank_in_A": 14
+        },
+        {
+          "cell": 3206,
+          "lon": 109.17769,
+          "lat": 22.94103,
+          "flood_km2": 0.006,
+          "pop": 11.1,
+          "built_m2": 10.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.9167,
+          "rank_in_A": 16
+        },
+        {
+          "cell": 2705,
+          "lon": 109.47108,
+          "lat": 22.86284,
+          "flood_km2": 0.09,
+          "pop": 24.1,
+          "built_m2": 336.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.9088,
+          "rank_in_A": 2
+        },
+        {
+          "cell": 2622,
+          "lon": 109.23735,
+          "lat": 22.8514,
+          "flood_km2": 0.019,
+          "pop": 31.8,
+          "built_m2": 233.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.8951,
+          "rank_in_A": 7
+        },
+        {
+          "cell": 2288,
+          "lon": 109.43283,
+          "lat": 22.79925,
+          "flood_km2": 0.16,
+          "pop": 59.1,
+          "built_m2": 261.0,
+          "road_km": 0.0,
+          "intensity": 0.0,
+          "score": 0.8699,
+          "rank_in_A": 9
+        }
+      ],
+      "top10_overlap_with_A": 7,
+      "top10_jaccard": 0.5385,
+      "rank_shift_of_A_top10": [
+        0,
+        14,
+        5,
+        26,
+        -2,
+        -1,
+        -3,
+        1,
+        5,
+        0
+      ],
+      "max_abs_rank_shift_of_A_top10": 26,
+      "spearman_vs_A": 0.9644
+    }
+  },
+  "grade_stratified_exposure": {
+    "harmonised": {
+      "none": {
+        "cells": 0,
+        "pop": 0.0,
+        "built_m2": 0.0,
+        "road_km": 0.0,
+        "flood_km2": 0.0,
+        "mean_dominant_share": null
+      },
+      "general": {
+        "cells": 506,
+        "pop": 1510.6,
+        "built_m2": 14314.0,
+        "road_km": 0.047,
+        "flood_km2": 8.28,
+        "mean_dominant_share": 0.8485
+      },
+      "relatively strong": {
+        "cells": 50,
+        "pop": 288.2,
+        "built_m2": 2611.0,
+        "road_km": 0.0,
+        "flood_km2": 2.559,
+        "mean_dominant_share": 0.5521
+      },
+      "strong": {
+        "cells": 60,
+        "pop": 107.2,
+        "built_m2": 854.0,
+        "road_km": 0.0,
+        "flood_km2": 4.795,
+        "mean_dominant_share": 0.6494
+      },
+      "extremely strong": {
+        "cells": 0,
+        "pop": 0.0,
+        "built_m2": 0.0,
+        "road_km": 0.0,
+        "flood_km2": 0.0,
+        "mean_dominant_share": null
+      }
+    },
+    "absolute": {
+      "none": {
+        "cells": 616,
+        "pop": 1906.0,
+        "built_m2": 17779.0,
+        "road_km": 0.047,
+        "flood_km2": 15.634,
+        "mean_dominant_share": 1.0
+      },
+      "general": {
+        "cells": 0,
+        "pop": 0.0,
+        "built_m2": 0.0,
+        "road_km": 0.0,
+        "flood_km2": 0.0,
+        "mean_dominant_share": null
+      },
+      "relatively strong": {
+        "cells": 0,
+        "pop": 0.0,
+        "built_m2": 0.0,
+        "road_km": 0.0,
+        "flood_km2": 0.0,
+        "mean_dominant_share": null
+      },
+      "strong": {
+        "cells": 0,
+        "pop": 0.0,
+        "built_m2": 0.0,
+        "road_km": 0.0,
+        "flood_km2": 0.0,
+        "mean_dominant_share": null
+      },
+      "extremely strong": {
+        "cells": 0,
+        "pop": 0.0,
+        "built_m2": 0.0,
+        "road_km": 0.0,
+        "flood_km2": 0.0,
+        "mean_dominant_share": null
+      }
+    }
+  },
+  "grade_vs_vv_drop": {
+    "pearson": 0.4421,
+    "spearman": 0.4147,
+    "vv_drop_mean_by_dominant_grade": {
+      "general": 0.711,
+      "relatively strong": 0.8592,
+      "strong": 0.8861,
+      "extremely strong": null
+    }
+  },
+  "primary_variant": "B_grade_harmonised",
+  "primary_reason": "the absolute transfer leaves 65% of the P3 flood mask at grade none because the Hengzhou water detector saturates at p~0.85 while P1 saturates at p~0.98; P2 thresholds are in substance quantile cut points of the P1 flood-domain score, so only the harmonised transfer compares like with like. The absolute variant is kept as a robustness row and its degenerate outcome is itself reported."
+}

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apmcm-toolkit"
+version = "1.0.0"
+description = "Offline checker wrapper for the APMCM 2026 Problem A reproduction repository"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "[Author Name]"}]
+dependencies = []
+
+[project.scripts]
+apmcm-check = "apmcm_toolkit.cli:main"

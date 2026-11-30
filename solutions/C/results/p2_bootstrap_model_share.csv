@@ -1,0 +1,5 @@
+﻿call_type,model,share
+flat,hill4,1.0
+mod,logit4,1.0
+tv,logit4,0.958
+tv,hill4,0.042

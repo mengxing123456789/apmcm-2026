@@ -1,0 +1,747 @@
+{
+  "assoc_F02": {
+    "chi2": 108.00000000000003,
+    "p": 3.532628572200763e-24,
+    "dof": 2,
+    "cramers_v": 1.0,
+    "min_expected": 5.333333333333333
+  },
+  "assoc_PulseRate": {
+    "chi2": 74.26666666666665,
+    "p": 7.467895612174046e-17,
+    "dof": 2,
+    "cramers_v": 0.8292492514242351,
+    "min_expected": 12.0
+  },
+  "missingness_table": [
+    {
+      "feature": "F02",
+      "call_type": "flat",
+      "observed": 0,
+      "n": 44,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.080296
+    },
+    {
+      "feature": "F02",
+      "call_type": "mod",
+      "observed": 0,
+      "n": 40,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.087622
+    },
+    {
+      "feature": "F02",
+      "call_type": "tv",
+      "observed": 24,
+      "n": 24,
+      "p": 1.0,
+      "lo": 0.862024,
+      "hi": 1.0
+    },
+    {
+      "feature": "PulseRate",
+      "call_type": "flat",
+      "observed": 0,
+      "n": 44,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.080296
+    },
+    {
+      "feature": "PulseRate",
+      "call_type": "mod",
+      "observed": 34,
+      "n": 40,
+      "p": 0.85,
+      "lo": 0.709277,
+      "hi": 0.929388
+    },
+    {
+      "feature": "PulseRate",
+      "call_type": "tv",
+      "observed": 20,
+      "n": 24,
+      "p": 0.833333,
+      "lo": 0.641469,
+      "hi": 0.933213
+    }
+  ],
+  "deterministic_rule": {
+    "f02_rule_acc": 1.0,
+    "pr_rule_acc": 0.9074074074074074,
+    "both_rule_acc": 0.9074074074074074,
+    "n_joint_patterns": 4,
+    "joint_pattern_table": {
+      "0/0": {
+        "flat": 44,
+        "mod": 6,
+        "tv": 0
+      },
+      "0/1": {
+        "flat": 0,
+        "mod": 34,
+        "tv": 0
+      },
+      "1/0": {
+        "flat": 0,
+        "mod": 0,
+        "tv": 4
+      },
+      "1/1": {
+        "flat": 0,
+        "mod": 0,
+        "tv": 20
+      }
+    }
+  },
+  "wav_physics": {
+    "flat": {
+      "duration_s": 1.21125,
+      "sr": 12000,
+      "am_depth": 0.9154028447531009,
+      "am_rate_hz": 6.600660066006601,
+      "am_peak_share": 0.09669086688466323,
+      "am_prominence": 52.00728232075707,
+      "voice_peaks_hz": [
+        213.87,
+        325.2
+      ],
+      "voice_rel": [
+        0.1238,
+        1.0
+      ],
+      "n_voice_bands": 2
+    },
+    "mod": {
+      "duration_s": 1.0,
+      "sr": 12000,
+      "am_depth": 0.9033797896530797,
+      "am_rate_hz": 12.0,
+      "am_peak_share": 0.07184810679589253,
+      "am_prominence": 38.235356106244105,
+      "voice_peaks_hz": [
+        257.81
+      ],
+      "voice_rel": [
+        1.0
+      ],
+      "n_voice_bands": 1
+    },
+    "tv": {
+      "duration_s": 1.0,
+      "sr": 12000,
+      "am_depth": 0.9202311559149152,
+      "am_rate_hz": 112.0,
+      "am_peak_share": 0.05108644942917865,
+      "am_prominence": 24.08040270653677,
+      "voice_peaks_hz": [
+        249.02,
+        281.25,
+        319.34
+      ],
+      "voice_rel": [
+        0.2109,
+        1.0,
+        0.8036
+      ],
+      "n_voice_bands": 3
+    }
+  },
+  "two_voice_beat": {
+    "n": 20,
+    "pearson_r": 0.26968282413397776,
+    "pearson_p": 0.2501999285171975,
+    "spearman_rho": 0.47196115895080504,
+    "spearman_p": 0.035639804169985335,
+    "mean_abs_diff_hz": 7.66315,
+    "dF_mean": 31.85,
+    "dF_sd": 9.734772183964255,
+    "dF_min": 17.0,
+    "dF_max": 60.0,
+    "pr_mean": 32.54695,
+    "pr_sd": 9.382440455025828,
+    "ols_slope": 0.25992216267251667,
+    "ols_se": 0.21875457848764585,
+    "ols_intercept": 24.26842911888035,
+    "ols_r2": 0.07272882563287791,
+    "ratio_mean": 1.1183987226144596,
+    "ratio_sd": 0.03854583760620895,
+    "ratio_min": 1.0679611650485437,
+    "t_vs_1": {
+      "t": 13.73676685507687,
+      "p": 2.5595320427589524e-11
+    }
+  },
+  "detection_model": {
+    "outcome": "PulseRate_observed",
+    "n": 108,
+    "n_observed": 54,
+    "method": "Firth penalised logistic",
+    "terms": [
+      "Intercept",
+      "type_mod",
+      "type_tv",
+      "z_Duration",
+      "z_Fpeak"
+    ],
+    "beta": [
+      -4.3175106120001265,
+      5.879325686503963,
+      5.697482292220853,
+      0.06716267029700375,
+      -0.2497187714684413
+    ],
+    "se": [
+      1.390584855247478,
+      1.4565289798949599,
+      1.4905047673482847,
+      0.3168080419045252,
+      0.3159905460896489
+    ],
+    "OR": [
+      0.0133330333571903,
+      357.5680474375768,
+      298.11588663043585,
+      1.069469434936035,
+      0.7790198348723693
+    ],
+    "z": [
+      -3.1048163624878202,
+      4.036531897173759,
+      3.822518664168437,
+      0.21199799693608853,
+      -0.790272919739802
+    ],
+    "p": [
+      0.0019039719351598983,
+      5.424715325363927e-05,
+      0.00013209547666614974,
+      0.8321085970220181,
+      0.4293683983194221
+    ]
+  },
+  "detection_model_F02": {
+    "outcome": "F02_observed",
+    "n": 108,
+    "n_observed": 24,
+    "terms": [
+      "Intercept",
+      "type_mod",
+      "type_tv",
+      "z_Duration",
+      "z_Fpeak"
+    ],
+    "beta": [
+      -4.247250089331346,
+      0.3193772394526485,
+      7.498413906239906,
+      -0.13621734633010443,
+      0.039530362136019744
+    ],
+    "se": [
+      1.2927276320772416,
+      1.7619857346014558,
+      1.760266414777111,
+      0.6146804796946806,
+      0.6809513510991024
+    ]
+  },
+  "sigma_z": [
+    {
+      "call_type": "flat",
+      "metric": "envelope",
+      "sd_z_pooled": 0.2401343,
+      "mean_sd_z": 0.20212803,
+      "sd_sd_z": 0.12708702,
+      "n_dist": 7.0
+    },
+    {
+      "call_type": "flat",
+      "metric": "spectrogram",
+      "sd_z_pooled": 0.23559718,
+      "mean_sd_z": 0.20563008,
+      "sd_sd_z": 0.111078,
+      "n_dist": 7.0
+    },
+    {
+      "call_type": "flat",
+      "metric": "spectrum",
+      "sd_z_pooled": 0.31418815,
+      "mean_sd_z": 0.27500328,
+      "sd_sd_z": 0.14868022,
+      "n_dist": 7.0
+    },
+    {
+      "call_type": "mod",
+      "metric": "envelope",
+      "sd_z_pooled": 0.1605981,
+      "mean_sd_z": 0.15334581,
+      "sd_sd_z": 0.04969025,
+      "n_dist": 7.0
+    },
+    {
+      "call_type": "mod",
+      "metric": "spectrogram",
+      "sd_z_pooled": 0.19662222,
+      "mean_sd_z": 0.18223596,
+      "sd_sd_z": 0.07771528,
+      "n_dist": 7.0
+    },
+    {
+      "call_type": "mod",
+      "metric": "spectrum",
+      "sd_z_pooled": 0.23286998,
+      "mean_sd_z": 0.21820616,
+      "sd_sd_z": 0.08522099,
+      "n_dist": 7.0
+    },
+    {
+      "call_type": "tv",
+      "metric": "envelope",
+      "sd_z_pooled": 0.13752637,
+      "mean_sd_z": 0.11725617,
+      "sd_sd_z": 0.06343812,
+      "n_dist": 7.0
+    },
+    {
+      "call_type": "tv",
+      "metric": "spectrogram",
+      "sd_z_pooled": 0.15632716,
+      "mean_sd_z": 0.14309394,
+      "sd_sd_z": 0.05015331,
+      "n_dist": 7.0
+    },
+    {
+      "call_type": "tv",
+      "metric": "spectrum",
+      "sd_z_pooled": 0.17208357,
+      "mean_sd_z": 0.15815743,
+      "sd_sd_z": 0.05422408,
+      "n_dist": 7.0
+    }
+  ],
+  "detectability": [
+    {
+      "call_type": "flat",
+      "metric": "spectrogram",
+      "family": "hill4",
+      "anchor": "dprime1",
+      "dprime": 1.0,
+      "sd_z": 0.23559717746099806,
+      "r_threshold": 0.23133281039649198,
+      "distance_m": 197.5054861408646,
+      "status": "ok",
+      "in_range": true
+    },
+    {
+      "call_type": "flat",
+      "metric": "spectrogram",
+      "family": "hill4",
+      "anchor": "dprime2",
+      "dprime": 2.0,
+      "sd_z": 0.23559717746099806,
+      "r_threshold": 0.43916382609699023,
+      "distance_m": 121.14226242001648,
+      "status": "ok",
+      "in_range": true
+    },
+    {
+      "call_type": "flat",
+      "metric": "spectrum",
+      "family": "logit4",
+      "anchor": "dprime1",
+      "dprime": 1.0,
+      "sd_z": 0.314188145578594,
+      "r_threshold": 0.3042424000842058,
+      "distance_m": null,
+      "status": "inversion_out_of_domain",
+      "in_range": false
+    },
+    {
+      "call_type": "flat",
+      "metric": "spectrum",
+      "family": "logit4",
+      "anchor": "dprime2",
+      "dprime": 2.0,
+      "sd_z": 0.314188145578594,
+      "r_threshold": 0.5569331528037096,
+      "distance_m": null,
+      "status": "inversion_out_of_domain",
+      "in_range": false
+    },
+    {
+      "call_type": "flat",
+      "metric": "envelope",
+      "family": "hill4",
+      "anchor": "dprime1",
+      "dprime": 1.0,
+      "sd_z": 0.24013430424519894,
+      "r_threshold": 0.23562260149270606,
+      "distance_m": 100.8384909571053,
+      "status": "ok",
+      "in_range": true
+    },
+    {
+      "call_type": "flat",
+      "metric": "envelope",
+      "family": "hill4",
+      "anchor": "dprime2",
+      "dprime": 2.0,
+      "sd_z": 0.24013430424519894,
+      "r_threshold": 0.44645870404069166,
+      "distance_m": 45.70876624031484,
+      "status": "ok",
+      "in_range": true
+    },
+    {
+      "call_type": "mod",
+      "metric": "spectrogram",
+      "family": "logit4",
+      "anchor": "dprime1",
+      "dprime": 1.0,
+      "sd_z": 0.1966222216222289,
+      "r_threshold": 0.19412697673238008,
+      "distance_m": null,
+      "status": "threshold_below_asymptote",
+      "in_range": false
+    },
+    {
+      "call_type": "mod",
+      "metric": "spectrogram",
+      "family": "logit4",
+      "anchor": "dprime2",
+      "dprime": 2.0,
+      "sd_z": 0.1966222216222289,
+      "r_threshold": 0.3741538593538293,
+      "distance_m": 100.43287179140611,
+      "status": "ok",
+      "in_range": true
+    },
+    {
+      "call_type": "mod",
+      "metric": "spectrum",
+      "family": "logit4",
+      "anchor": "dprime1",
+      "dprime": 1.0,
+      "sd_z": 0.23286997970042134,
+      "r_threshold": 0.22874993515973885,
+      "distance_m": null,
+      "status": "threshold_below_asymptote",
+      "in_range": false
+    },
+    {
+      "call_type": "mod",
+      "metric": "spectrum",
+      "family": "logit4",
+      "anchor": "dprime2",
+      "dprime": 2.0,
+      "sd_z": 0.23286997970042134,
+      "r_threshold": 0.4347508649113928,
+      "distance_m": 121.78172188814754,
+      "status": "ok",
+      "in_range": true
+    },
+    {
+      "call_type": "mod",
+      "metric": "envelope",
+      "family": "logit4",
+      "anchor": "dprime1",
+      "dprime": 1.0,
+      "sd_z": 0.16059809598690938,
+      "r_threshold": 0.15923149121101265,
+      "distance_m": null,
+      "status": "threshold_below_asymptote",
+      "in_range": false
+    },
+    {
+      "call_type": "mod",
+      "metric": "envelope",
+      "family": "logit4",
+      "anchor": "dprime2",
+      "dprime": 2.0,
+      "sd_z": 0.16059809598690938,
+      "r_threshold": 0.31058812372445277,
+      "distance_m": null,
+      "status": "inversion_out_of_domain",
+      "in_range": false
+    },
+    {
+      "call_type": "tv",
+      "metric": "spectrogram",
+      "family": "logit4",
+      "anchor": "dprime1",
+      "dprime": 1.0,
+      "sd_z": 0.15632715948947742,
+      "r_threshold": 0.15506603542536093,
+      "distance_m": null,
+      "status": "threshold_below_asymptote",
+      "in_range": false
+    },
+    {
+      "call_type": "tv",
+      "metric": "spectrogram",
+      "family": "logit4",
+      "anchor": "dprime2",
+      "dprime": 2.0,
+      "sd_z": 0.15632715948947742,
+      "r_threshold": 0.30284990102317855,
+      "distance_m": null,
+      "status": "threshold_below_asymptote",
+      "in_range": false
+    },
+    {
+      "call_type": "tv",
+      "metric": "spectrum",
+      "family": "logit4",
+      "anchor": "dprime1",
+      "dprime": 1.0,
+      "sd_z": 0.17208356601886107,
+      "r_threshold": 0.17040482532069143,
+      "distance_m": null,
+      "status": "threshold_below_asymptote",
+      "in_range": false
+    },
+    {
+      "call_type": "tv",
+      "metric": "spectrum",
+      "family": "logit4",
+      "anchor": "dprime2",
+      "dprime": 2.0,
+      "sd_z": 0.17208356601886107,
+      "r_threshold": 0.3311925462344293,
+      "distance_m": null,
+      "status": "threshold_below_asymptote",
+      "in_range": false
+    },
+    {
+      "call_type": "tv",
+      "metric": "envelope",
+      "family": "logit4",
+      "anchor": "dprime1",
+      "dprime": 1.0,
+      "sd_z": 0.1375263735472154,
+      "r_threshold": 0.1366658480036377,
+      "distance_m": 108.66835133997824,
+      "status": "ok",
+      "in_range": true
+    },
+    {
+      "call_type": "tv",
+      "metric": "envelope",
+      "family": "logit4",
+      "anchor": "dprime2",
+      "dprime": 2.0,
+      "sd_z": 0.1375263735472154,
+      "r_threshold": 0.26832013224514784,
+      "distance_m": 168.9861038001642,
+      "status": "ok",
+      "in_range": true
+    }
+  ],
+  "channel_contrast": {
+    "flat": {
+      "spectrogram": 197.5054861408646,
+      "spectrum": null,
+      "envelope": 100.8384909571053
+    },
+    "mod": {
+      "spectrogram": null,
+      "spectrum": null,
+      "envelope": null
+    },
+    "tv": {
+      "spectrogram": null,
+      "spectrum": null,
+      "envelope": 108.66835133997824
+    }
+  },
+  "composite_sigma": [
+    {
+      "call_type": "flat",
+      "distance": 4,
+      "n": 300,
+      "mean_F": 0.82691667,
+      "sd_F": 0.09338451,
+      "sd_z": 0.33688705
+    },
+    {
+      "call_type": "flat",
+      "distance": 8,
+      "n": 300,
+      "mean_F": 0.78497444,
+      "sd_F": 0.10791655,
+      "sd_z": 0.2854835
+    },
+    {
+      "call_type": "flat",
+      "distance": 16,
+      "n": 300,
+      "mean_F": 0.82656667,
+      "sd_F": 0.05986087,
+      "sd_z": 0.18574952
+    },
+    {
+      "call_type": "flat",
+      "distance": 32,
+      "n": 290,
+      "mean_F": 0.71763333,
+      "sd_F": 0.12711671,
+      "sd_z": 0.28137979
+    },
+    {
+      "call_type": "flat",
+      "distance": 64,
+      "n": 250,
+      "mean_F": 0.59599333,
+      "sd_F": 0.07066344,
+      "sd_z": 0.10950417
+    },
+    {
+      "call_type": "flat",
+      "distance": 128,
+      "n": 230,
+      "mean_F": 0.35877101,
+      "sd_F": 0.06367834,
+      "sd_z": 0.07507338
+    },
+    {
+      "call_type": "flat",
+      "distance": 256,
+      "n": 290,
+      "mean_F": 0.17591724,
+      "sd_F": 0.052351,
+      "sd_z": 0.05442109
+    },
+    {
+      "call_type": "mod",
+      "distance": 4,
+      "n": 300,
+      "mean_F": 0.80788222,
+      "sd_F": 0.05489923,
+      "sd_z": 0.16744051
+    },
+    {
+      "call_type": "mod",
+      "distance": 8,
+      "n": 300,
+      "mean_F": 0.86157111,
+      "sd_F": 0.05774353,
+      "sd_z": 0.20141826
+    },
+    {
+      "call_type": "mod",
+      "distance": 16,
+      "n": 300,
+      "mean_F": 0.78042667,
+      "sd_F": 0.08981769,
+      "sd_z": 0.26133249
+    },
+    {
+      "call_type": "mod",
+      "distance": 32,
+      "n": 300,
+      "mean_F": 0.74718444,
+      "sd_F": 0.05440988,
+      "sd_z": 0.12712919
+    },
+    {
+      "call_type": "mod",
+      "distance": 64,
+      "n": 300,
+      "mean_F": 0.76696,
+      "sd_F": 0.05806001,
+      "sd_z": 0.14137274
+    },
+    {
+      "call_type": "mod",
+      "distance": 128,
+      "n": 230,
+      "mean_F": 0.55316667,
+      "sd_F": 0.10364265,
+      "sd_z": 0.15824827
+    },
+    {
+      "call_type": "mod",
+      "distance": 256,
+      "n": 300,
+      "mean_F": 0.25031778,
+      "sd_F": 0.04484292,
+      "sd_z": 0.04834264
+    },
+    {
+      "call_type": "tv",
+      "distance": 4,
+      "n": 300,
+      "mean_F": 0.75847778,
+      "sd_F": 0.07309279,
+      "sd_z": 0.18459073
+    },
+    {
+      "call_type": "tv",
+      "distance": 8,
+      "n": 300,
+      "mean_F": 0.79781111,
+      "sd_F": 0.05911444,
+      "sd_z": 0.17052928
+    },
+    {
+      "call_type": "tv",
+      "distance": 16,
+      "n": 300,
+      "mean_F": 0.69785444,
+      "sd_F": 0.08095395,
+      "sd_z": 0.16273668
+    },
+    {
+      "call_type": "tv",
+      "distance": 32,
+      "n": 270,
+      "mean_F": 0.7119,
+      "sd_F": 0.06249278,
+      "sd_z": 0.12743753
+    },
+    {
+      "call_type": "tv",
+      "distance": 64,
+      "n": 290,
+      "mean_F": 0.75206437,
+      "sd_F": 0.04227645,
+      "sd_z": 0.10316848
+    },
+    {
+      "call_type": "tv",
+      "distance": 128,
+      "n": 190,
+      "mean_F": 0.65385263,
+      "sd_F": 0.03459956,
+      "sd_z": 0.06079005
+    },
+    {
+      "call_type": "tv",
+      "distance": 256,
+      "n": 210,
+      "mean_F": 0.27589048,
+      "sd_F": 0.04067515,
+      "sd_z": 0.04458751
+    }
+  ],
+  "meta": {
+    "n_data01": 108,
+    "n_corr_cells": 18900,
+    "n_reps_per_cell": 300,
+    "distances": [
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "seed": 20261126,
+    "note": "sigma_z is the across-replicate sd of atanh(r); it upper-bounds the pure sampling sd, so the derived r thresholds are conservative."
+  }
+}

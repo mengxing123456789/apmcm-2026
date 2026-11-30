@@ -1,0 +1,44 @@
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity of the reported ranges (m) and the resulting decision table. Top
+block: multiplier $q$ on the response probability ($E=0.2$ radius). Middle block: uniform
+loss of fidelity at every distance ($E=0.2$ radius). Lower block: distance at which
+fidelity crosses the stated threshold. Bottom block: the objective-specific recommendation,
+which differs because the strict-threshold and integrated-radius rankings differ.}
+\label{tab:sens}
+\label{tab:decision}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Scenario & Flat & Mod & Tv \\
+\midrule
+$q=0.5$ & 50.8 & 95.0 & 129.9 \\
+$q=0.6$ & 69.9 & 122.4 & 134.0 \\
+$q=0.7$ & 85.3 & 143.0 & 136.8 \\
+$q=0.8$ & 98.6 & 159.8 & 139.3 \\
+$q=0.9$ & 110.5 & 174.1 & 141.9 \\
+$q=1.0$ & 121.5 & 186.6 & 145.0 \\
+\midrule
+loss 5\% & 116.1 & 180.5 & 143.3 \\
+loss 10\% & 110.5 & 174.1 & 141.9 \\
+loss 15\% & 104.7 & 167.2 & 140.6 \\
+loss 20\% & 98.6 & 159.8 & 139.3 \\
+\midrule
+$F=0.5$ & 85.5 & 148.0 & 134.8 \\
+$F=0.6$ & 63.4 & 115.8 & 130.7 \\
+$F=0.7$ & 42.9 & 82.2 & 124.6 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{lll}
+\toprule
+Objective & Recommended & Evidence \\
+\midrule
+Maximise integrated radius at $E=0.2$ & mod & 186.6~m, versus 145.0~m (tv) and 121.5~m (flat) \\
+Maximise strict fidelity at $F=0.7$ & tv & 124.5~m, versus 82.2~m (mod) and 42.8~m (flat) \\
+Maximise recruits from one 50~m playback & tv & 4.45 birds, versus 3.95 (mod) and 3.13 (flat) \\
+\bottomrule
+\end{tabular}
+\end{table}

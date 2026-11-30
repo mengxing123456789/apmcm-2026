@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\caption{Data dictionary. The three attachments are deliberately kept separate: they are sampled at different scales and are never pooled row-wise.}
+\label{tab:cdata}
+\small
+\begin{tabular}{p{0.25\linewidth}p{0.38\linewidth}p{0.28\linewidth}}
+\toprule
+Layer & Content & Used in \\
+\midrule
+Data01, acoustic recordings & 108 recordings: flat 44, mod 40, two-voice 24. Duration, F01, peak frequency and three band energies per call. & P1 detectability, P2 curve fitting \\
+Data02, playback trials & 139 natural and 139 control trials with paired design; outcome recorded as heads-up, approach, vocalisation or none; context as commuting, searching or after. & P3 response, P4 effectiveness \\
+Data03, propagation tables & Nine tables, one per call type and site; seven nominal distances from 4 to 256~m; 18{,}900 tabulated values including missing cells. & P2 effective range \\
+Exemplar waveforms & One waveform per call type, used only to interpret the missing-data signature; not used for fitting. & P1 mechanism check \\
+\bottomrule
+\end{tabular}
+\end{table}

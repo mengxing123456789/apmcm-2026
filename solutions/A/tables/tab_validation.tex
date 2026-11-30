@@ -1,0 +1,32 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{What each problem reports and what independently checks it (part A). The check column names the evidence a reader can rerun from the package.}
+\label{tab:validation}
+\begin{tabular}{@{}p{0.08\linewidth}p{0.30\linewidth}p{0.47\linewidth}p{0.09\linewidth}@{}}
+\toprule
+Problem & Main model & Independent check & Sect. \\
+\midrule
+P1 & Dual-branch segmentation with an explicit water index; six-member equal-weight ensemble & 261 withheld patches, per-patch IoU and area error, sparse-water detection frontier, three loss arms with three seeds each & \ref{sec:p1} \\
+P2 & Four-grade cost-optimal partition by dynamic programming over 800 equal-frequency bins & Quantile-grading comparison (2.4 per cent of flood pixels change grade), seed and threshold sweeps, Monte Carlo uncertainty & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{What each problem reports and what independently checks it (part B). The check column names the evidence a reader can rerun from the package.}
+\label{tab:validationb}
+\begin{tabular}{@{}p{0.08\linewidth}p{0.30\linewidth}p{0.47\linewidth}p{0.09\linewidth}@{}}
+\toprule
+Problem & Main model & Independent check & Sect. \\
+\midrule
+P3 & Threshold transfer to the Hengzhou flood with an OSM-water calibration & Five baselines (6.51--19.59 km$^2$), leave-one-scene-out stability, decomposition of the new mask & 7 \\
+P4 & Grid-level exposure with GHSL built-up surface and WorldPop population & Twenty-scenario envelope (5 thresholds $\times$ 4 baselines), robust-core area, four demand-weight variants & 8 \\
+P5 & Bi-objective $p$-median with a fairness-weighted second objective & Exact $p$-median against greedy, Pareto front, parameter sweeps, rebuilt-DEM rerun (10/10 sites unchanged) & \ref{sec:p5} \\
+\bottomrule
+\end{tabular}
+\end{table}

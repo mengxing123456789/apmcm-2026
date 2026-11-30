@@ -1,0 +1,134 @@
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.40\linewidth}r>{\raggedright\arraybackslash}p{0.32\linewidth}}
+\caption{Key numerical claims and their source files. Every value is produced by the script named in the source file and re-checked by \texttt{numbers\_check.py}.}
+\label{tab:ledger}\\
+\toprule
+Claim & Value & Source \\
+\midrule
+\endfirsthead
+\toprule
+Claim & Value & Source \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+P1 dual-cross seed 2026 aggregate IoU & 0.8285 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}cross\_\allowbreak{}s2026.json} \\
+P1 dual-cross seed 2026 mean image IoU & 0.5536 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}cross\_\allowbreak{}s2026.json} \\
+P1 dual-cross seed 2026 Brier score & 0.0203 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}cross\_\allowbreak{}s2026.json} \\
+P1 dual-concat seed 2028 aggregate IoU & 0.8305 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}concat\_\allowbreak{}s2028.json} \\
+P1 dual-concat seed 2028 mean area error & 2.286 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}concat\_\allowbreak{}s2028.json} \\
+P1 dual-concat seed 2028 total bias & 0.0082 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}dual\_\allowbreak{}concat\_\allowbreak{}s2028.json} \\
+P1 early-fusion seed 2026 aggregate IoU & 0.8266 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}early7\_\allowbreak{}s2026.json} \\
+P1 SAR-only aggregate IoU & 0.5681 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}sar1\_\allowbreak{}s2026.json} \\
+P1 optical-only aggregate IoU & 0.3642 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}opt6\_\allowbreak{}s2026.json} \\
+P2 general area (km2) & 59.82 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 relatively strong area (km2) & 29.06 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 strong area (km2) & 17.77 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 extremely strong area (km2) & 15.77 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 extremely strong area CV & 1.048 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 extremely strong disappearance probability & 0.30 & \texttt{p2\_\allowbreak{}grading.json} \\
+P2 mean flip rate inside reference flood & 0.3321 & \texttt{p2\_\allowbreak{}grading.json} \\
+P3 new inundation area (km2) & 15.64 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 new inundation share of scene (percent) & 0.4808 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 baseline water area 2026-07-04 (km2) & 84.6 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 water area 2026-07-16 (km2) & 98.67 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 OSM water calibration precision & 0.8137 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 OSM water calibration recall & 0.6631 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 OSM water calibration F1 & 0.7307 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 OSM water area in scene (km2) & 125.51 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 clean=0 sensitivity area (km2) & 20.62 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 clean=20 sensitivity area (km2) & 10.54 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 new area before normalization (km2) & 16.79 & \texttt{p3\_\allowbreak{}stats.json} \\
+P3 share of new mask inside OSM perennial water (percent) & 76.0 & \texttt{p3\_\allowbreak{}decompose.json} \\
+P3 share of new mask outside mapped water (percent) & 23.9600 & \texttt{p3\_\allowbreak{}decompose.json} \\
+P1 water-fraction KS statistic between train and held-out & 0.097 & \texttt{p1\_\allowbreak{}split\_\allowbreak{}balance.json} \\
+P1 water-fraction KS p-value & 0.050 & \texttt{p1\_\allowbreak{}split\_\allowbreak{}balance.json} \\
+P1 zero-water share in training patches (percent) & 1.1 & \texttt{p1\_\allowbreak{}split\_\allowbreak{}balance.json} \\
+P1 zero-water share in held-out patches (percent) & 7.7 & \texttt{p1\_\allowbreak{}split\_\allowbreak{}balance.json} \\
+P4 exposed population & 1906 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 exposed built-up area (m2) & 17780 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 exposed built-up share (percent) & 0.033 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 exposed road length (km) & 0.05 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 population density in flood (per km2) & 121.9 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 scene population density (per km2) & 315.2 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 flood-to-scene density ratio & 0.387 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 total scene population & 1024802 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 total built-up area (m2) & 53765096 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P4 total road length (km) & 2052.79 & \texttt{p4\_\allowbreak{}exposure.json} \\
+P5 exact p-median total distance & 7748905.8 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 exact p-median worst-zone distance & 8.038 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 exact p-median coverage & 0.7318 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 exact p-median worst-zone coverage & 0.6415 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended total distance & 7798640.6 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended worst-zone distance & 7.896 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended coverage & 0.7293 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended worst-zone coverage & 0.6415 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended mean distance per person & 7.56 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended CVaR90 & 7981775.6 & \texttt{p5\_\allowbreak{}opt.json} \\
+P5 recommended maximum regret & 0.0104 & \texttt{p5\_\allowbreak{}opt.json} \\
+P1 six-member ensemble aggregate IoU & 0.8413 & \texttt{p1\_\allowbreak{}ensemble.json} \\
+P1 six-member ensemble Brier score & 0.0186 & \texttt{p1\_\allowbreak{}ensemble.json} \\
+P1 best single-model aggregate IoU (adopted objective) & 0.8272 & \texttt{p1\_\allowbreak{}metrics\_\allowbreak{}early7\_\allowbreak{}s2028\_\allowbreak{}v3.json} \\
+P1 hysteresis 0.5/0.8 aggregate IoU & 0.8438 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 hysteresis mean area error (percent) & 1.93 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 best uncertainty-adaptive aggregate IoU & 0.8422 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 best global threshold & 0.55 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 best global-threshold aggregate IoU & 0.8422 & \texttt{p1\_\allowbreak{}adaptive.json} \\
+P1 per-image posterior std coefficient of variation & 0.209 & \texttt{p1\_\allowbreak{}std.json} \\
+P1 per-image posterior std max-to-min ratio & 3.29 & \texttt{p1\_\allowbreak{}std.json} \\
+P1 calibrated soft-sum mean area error (percent) & 42.4 & \texttt{p1\_\allowbreak{}area\_\allowbreak{}estimator.json} \\
+P1 calibrated soft-sum 90th-percentile area error (percent) & 1.17 & \texttt{p1\_\allowbreak{}area\_\allowbreak{}estimator.json} \\
+P1 ensemble weighted MAPE & 0.0794 & \texttt{p1\_\allowbreak{}area\_\allowbreak{}metrics.json} \\
+P1 ensemble median absolute percentage error & 0.1341 & \texttt{p1\_\allowbreak{}area\_\allowbreak{}metrics.json} \\
+P1 TTA ensemble Brier score & 0.0258 & \texttt{p1\_\allowbreak{}tta.json} \\
+P1 per-patch IoU crossing point (true water pixels) & 1600 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 validation patches below the crossing point & 95 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 IoU for patches under 50 true water pixels & 0.0104 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 area bias for patches under 50 true water pixels & 43.97 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 IoU for patches above 6400 true water pixels & 0.9177 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 coverage retained at a four percent water floor (fraction) & 0.8084 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 median absolute area error at a four percent floor (fraction) & 0.1170 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P5 mean absolute slope difference after DEM rebuild (degrees) & 1.18 & \texttt{p5\_\allowbreak{}dem\_\allowbreak{}sens.json} \\
+P5 95th percentile slope difference after DEM rebuild (degrees) & 3.84 & \texttt{p5\_\allowbreak{}dem\_\allowbreak{}sens.json} \\
+P5 share of cells crossing the 15-degree cut after DEM rebuild (percent) & 3.87 & \texttt{p5\_\allowbreak{}dem\_\allowbreak{}sens.json} \\
+P1 sparse-bucket IoU before component refinement & 0.1732 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 sparse-bucket IoU after component refinement & 0.1823 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 sparse-bucket area bias before component refinement & 4.59 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 sparse-bucket area bias after component refinement & 4.26 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 component classifier cross-validated AUC & 0.789 & \texttt{p1\_\allowbreak{}sparse.json} \\
+P1 ensemble aggregate IoU in the independent rerun & 0.8429 & \texttt{p1\_\allowbreak{}ensemble\_\allowbreak{}repro.json} \\
+P1 ensemble Brier score in the independent rerun & 0.01795 & \texttt{p1\_\allowbreak{}ensemble\_\allowbreak{}repro.json} \\
+P1 mean per-patch IoU in the independent rerun & 0.5652 & \texttt{p1\_\allowbreak{}ensemble\_\allowbreak{}repro.json} \\
+P1 ensemble aggregate IoU in the submitted run & 0.8413 & \texttt{p1\_\allowbreak{}ensemble\_\allowbreak{}repro.json} \\
+P1 ensemble Brier score in the submitted run & 0.01863 & \texttt{p1\_\allowbreak{}ensemble\_\allowbreak{}repro.json} \\
+P1 mean per-patch IoU in the submitted run & 0.5678 & \texttt{p1\_\allowbreak{}ensemble\_\allowbreak{}repro.json} \\
+P1 net area bias (percent of true water area) & 2.71 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P1 commission error (percent of true water area) & 10.09 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P1 omission error (percent of true water area) & 7.38 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P1 commission share of gross area error (percent) & 57.8 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P1 commission share in the sparsest bucket (percent) & 92.3 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P1 missed water within two pixels of a boundary (percent) & 87.3 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P1 false positives within two pixels of a boundary (percent) & 42.4 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P1 Spearman of water fraction against per-patch IoU & 0.910 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P1 Spearman of perimeter against relative area error & -0.539 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P1 over-prediction in water-dominant patches (percent) & 31.5 & \texttt{p1\_\allowbreak{}attrib.json} \\
+P3 censored-mixture threshold on 27 June (display anchor) & 0.285 & \texttt{p3\_\allowbreak{}censored.json} \\
+P3 censored-mixture threshold on 27 June (dB) & -14.29 & \texttt{p3\_\allowbreak{}censored.json} \\
+P3 censored-mixture F1 against OSM water on 27 June & 0.675 & \texttt{p3\_\allowbreak{}censored.json} \\
+P3 censored-mixture IoU against OSM water on 27 June & 0.510 & \texttt{p3\_\allowbreak{}censored.json} \\
+P3 Otsu precision against OSM water on 27 June & 0.084 & \texttt{p3\_\allowbreak{}censored.json} \\
+P3 Otsu IoU against OSM water on 27 June & 0.083 & \texttt{p3\_\allowbreak{}censored.json} \\
+P3 new inundation from the censored-mixture threshold (km2) & 8.13 & \texttt{p3\_\allowbreak{}censored.json} \\
+P3 new inundation from the OSM-calibrated threshold (km2) & 14.55 & \texttt{p3\_\allowbreak{}censored.json} \\
+P3 gap between the two thresholds on new inundation (percent) & 44.1 & \texttt{p3\_\allowbreak{}censored.json} \\
+P2 fusion variants: SAR-only graded area (km2) & 150.99 & \texttt{p2\_\allowbreak{}fusion\_\allowbreak{}variants.json} \\
+P2 fusion variants: optical-only graded area (km2) & 97.92 & \texttt{p2\_\allowbreak{}fusion\_\allowbreak{}variants.json} \\
+P2 fusion variants: fused graded area (km2) & 122.43 & \texttt{p2\_\allowbreak{}fusion\_\allowbreak{}variants.json} \\
+P2 fusion variants: SAR-only flood-pixel flip rate (percent) & 69.1 & \texttt{p2\_\allowbreak{}fusion\_\allowbreak{}variants.json} \\
+P2 fusion variants: optical-only flood-pixel flip rate (percent) & 68.1 & \texttt{p2\_\allowbreak{}fusion\_\allowbreak{}variants.json} \\
+P5 population-weighted plan total distance (million person-km) & 7.799 & \texttt{p5\_\allowbreak{}exposure\_\allowbreak{}compare.json} \\
+P5 exposure-weighted plan total distance (million person-km) & 2.176 & \texttt{p5\_\allowbreak{}exposure\_\allowbreak{}compare.json} \\
+P5 population-weighted plan 10-km coverage & 0.729 & \texttt{p5\_\allowbreak{}exposure\_\allowbreak{}compare.json} \\
+P5 exposure-weighted plan 10-km coverage & 0.775 & \texttt{p5\_\allowbreak{}exposure\_\allowbreak{}compare.json} \\
+\end{longtable}
+}

@@ -1,0 +1,46 @@
+\begin{table}[htbp]
+\centering
+\caption{Model comparison for the three call types. AIC and BIC use the Gaussian
+likelihood with known distance-specific standard errors, LODO-RMSE is the
+leave-one-distance-out prediction error, and the selected column follows LODO-RMSE.}
+\label{tab:p2fit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\toprule
+Type  &  Model  &  AIC  &  BIC  &  $R^2$  &  LODO-RMSE  &  Selected \\
+\midrule
+flat  &  exp2  &  185.70  &  185.59  &  0.991  &  0.0398  &   \\
+flat  &  power2  &  6195.06  &  6194.95  &  0.775  &  0.2247  &   \\
+flat  &  logit4  &  69.84  &  69.63  &  0.996  &  0.0761  &   \\
+flat  &  hill4  &  36.03  &  35.82  &  0.9968  &  0.0348  &  yes \\
+mod  &  exp2  &  1535.17  &  1535.07  &  0.952  &  0.1017  &   \\
+mod  &  power2  &  11921.89  &  11921.78  &  0.641  &  0.2327  &   \\
+mod  &  logit4  &  435.05  &  434.83  &  0.985  &  0.0717  &   \\
+mod  &  hill4  &  502.64  &  502.42  &  0.983  &  0.0629  &  yes \\
+tv  &  exp2  &  4165.95  &  4165.85  &  0.811  &  0.1394  &   \\
+tv  &  power2  &  12514.63  &  12514.52  &  0.437  &  0.1887  &   \\
+tv  &  logit4  &  366.746  &  366.53  &  0.981  &  0.0911  &  yes \\
+tv  &  hill4  &  366.768  &  366.55  &  0.981  &  0.1164  &   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Distance (m) at fidelity thresholds $F=0.30,0.50,0.60,0.70$ with
+500-resample block-bootstrap 95\% intervals, and the change in threshold distance
+per 0.01 increase in $F$.}
+\label{tab:thresholds}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccccc}
+\toprule
+Type  &  $d_{30}$ (m)  &  $d_{50}$ (m)  &  $d_{60}$ (m)  &  $d_{70}$ (m)  &  Slope  \\
+\midrule
+flat  &  152.5  &  85.3  &  63.3  &  42.8  &  -2.74  \\
+mod  &  227.8  &  147.6  &  115.6  &  82.0  &  -3.65  \\
+tv  &  147.7  &  134.8  &  130.8  &  124.4  &  -0.57  \\
+\bottomrule
+\end{tabular}
+\end{table}

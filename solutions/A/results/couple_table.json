@@ -1,0 +1,201 @@
+{
+  "question": "what does each link of the P1 -> P2 -> P4 -> P5 chain buy, and what does dropping it cost?",
+  "links": {
+    "L1_grade_calibration": {
+      "link": "P1 probability field -> P2 four-level grade",
+      "do_nothing": "cut the raw probability with quantile thresholds instead of the DP-calibrated score S = p(0.4+0.6T)exp(-0.5 sigma)",
+      "metric": "share of flood pixels whose grade changes",
+      "with_link": 0.0,
+      "without_link": 0.02380014470710608,
+      "unit": "fraction of flood pixels",
+      "source": "p2_grading.json",
+      "reading": "threshold choice alone re-grades 2.38% of flood pixels; the score construction itself is what makes the four levels cost-optimal, not the cut points"
+    },
+    "L2_p4_severity": {
+      "link": "P2 grade -> P4 severity-weighted exposure",
+      "do_nothing": "keep the VV backscatter drop as the intensity term (status quo)",
+      "metric": "severity-weighted exposed population (person-units)",
+      "with_link": 702.4,
+      "without_link": 1559.0,
+      "unit": "person-units",
+      "source": "p4_grade.json",
+      "reading": "graded severity cuts severity-weighted exposure by half; the exposed-population headline itself does not move"
+    },
+    "L3_p4_ranking": {
+      "link": "P2 grade -> P4 priority ranking",
+      "do_nothing": "rank cells by backscatter drop instead of by grade",
+      "metric": "top-10 cell overlap with the status-quo ranking",
+      "with_link": "8/10",
+      "without_link": "10/10",
+      "unit": "cells out of 10",
+      "source": "p4_grade.json",
+      "reading": "two of the ten priority cells change and the worst displacement is 28 places, so the shortlist a responder would act on is not the same list"
+    },
+    "L4_p5_siting": {
+      "link": "P2 grade -> P5 station siting",
+      "do_nothing": "weight demand by the binary flood extent instead of by grade",
+      "metric": "stations that move (coordinate match, 0.02 deg)",
+      "with_link": 0,
+      "without_link": 0,
+      "unit": "stations out of 10",
+      "source": "p5_grade.json",
+      "reading": "no station moves; total distance changes by -0.516% and 10-km coverage by -0.027%"
+    },
+    "L5_mask_base": {
+      "link": "P3 flood mask -> P4 exposure (the base the chain stands on)",
+      "do_nothing": "switch the water baseline from 2026-07-04 to the inter-scene intersection",
+      "metric": "new-flood area (km2)",
+      "with_link": 15.64,
+      "without_link": 19.59,
+      "unit": "km2",
+      "source": "p3_stats.json",
+      "reading": "the mask alone spans 6.51-19.59 km2 across five baselines (x3.01) and 11.78-22.99 km2 across the threshold sweep (x1.95); this dwarfs every severity effect measured downstream"
+    },
+    "L6_p1_quality": {
+      "link": "P1 segmentation quality -> P2 grade",
+      "do_nothing": "swap the chosen P1 member for the weakest member in the ensemble table",
+      "metric": "aggregate IoU spread across the 16 members",
+      "with_link": 0.8385,
+      "without_link": 0.3642,
+      "unit": "aggregate IoU",
+      "source": "p1_ensemble.json",
+      "reading": "the member set spans 0.3642-0.8385 IoU (x2.3), but the three reported seeds of the chosen architecture sit in a 0.0098 band, so the seed-level effect on P2 is NOT-RUN: propagating it needs a full P2+P4+P5 re-run per seed, which is outside this task; the exposure layer would move with the mask, not with the grade"
+    }
+  },
+  "p4_table": [
+    {
+      "variant": "A_vv_drop (status quo)",
+      "flooded_cells": 616,
+      "flood_km2": 15.634,
+      "exposed_pop": 1906.0,
+      "exposed_built_m2": 17779.0,
+      "exposed_road_km": 0.047,
+      "mean_intensity": 0.7401,
+      "severity_weighted_pop": 1559.0,
+      "top10_overlap": 10,
+      "top10_jaccard": 1.0,
+      "spearman_vs_A": 1.0,
+      "max_rank_shift": 0
+    },
+    {
+      "variant": "B_grade_harmonised (coupled)",
+      "flooded_cells": 616,
+      "flood_km2": 15.634,
+      "exposed_pop": 1906.0,
+      "exposed_built_m2": 17779.0,
+      "exposed_road_km": 0.047,
+      "mean_intensity": 0.3402,
+      "severity_weighted_pop": 702.4,
+      "top10_overlap": 8,
+      "top10_jaccard": 0.6667,
+      "spearman_vs_A": 0.9746,
+      "max_rank_shift": 28
+    },
+    {
+      "variant": "C_binary (severity dropped)",
+      "flooded_cells": 616,
+      "flood_km2": 15.634,
+      "exposed_pop": 1906.0,
+      "exposed_built_m2": 17779.0,
+      "exposed_road_km": 0.047,
+      "mean_intensity": 1.0,
+      "severity_weighted_pop": 1906.0,
+      "top10_overlap": 7,
+      "top10_jaccard": 0.5385,
+      "spearman_vs_A": 0.9644,
+      "max_rank_shift": 26
+    },
+    {
+      "variant": "D_grade_absolute (naive transfer)",
+      "flooded_cells": 616,
+      "flood_km2": 15.634,
+      "exposed_pop": 1906.0,
+      "exposed_built_m2": 17779.0,
+      "exposed_road_km": 0.047,
+      "mean_intensity": 0.0,
+      "severity_weighted_pop": 0.0,
+      "top10_overlap": 7,
+      "top10_jaccard": 0.5385,
+      "spearman_vs_A": 0.9644,
+      "max_rank_shift": 26
+    }
+  ],
+  "p5_table": [
+    {
+      "weights": "W0_none",
+      "demand_total": 1023218.6,
+      "total_dist": 7684044.712,
+      "mean_dist_km": 7.50968,
+      "coverage": 0.7316,
+      "min_zone_cov": 0.6409,
+      "max_zone_dist": 8.0542,
+      "sites_moved_vs_W1": 0
+    },
+    {
+      "weights": "W1_binary",
+      "demand_total": 1031736.6,
+      "total_dist": 7748905.768,
+      "mean_dist_km": 7.510547,
+      "coverage": 0.7318,
+      "min_zone_cov": 0.6415,
+      "max_zone_dist": 8.038,
+      "sites_moved_vs_W1": null
+    },
+    {
+      "weights": "W2_grade",
+      "demand_total": 1026433.0,
+      "total_dist": 7708947.517,
+      "mean_dist_km": 7.510424,
+      "coverage": 0.7316,
+      "min_zone_cov": 0.6411,
+      "max_zone_dist": 8.048,
+      "sites_moved_vs_W1": 0
+    },
+    {
+      "weights": "W3_grade_area_blind",
+      "demand_total": 1145412.9,
+      "total_dist": 8491715.174,
+      "mean_dist_km": 7.413671,
+      "coverage": 0.7409,
+      "min_zone_cov": 0.6321,
+      "max_zone_dist": 8.0545,
+      "sites_moved_vs_W1": 0
+    }
+  ],
+  "flood_fraction": {
+    "n": 616,
+    "median": 0.0086,
+    "max": 0.4195,
+    "mean": 0.025381,
+    "below_0p05": 530,
+    "source": "work/p4_grid.csv"
+  },
+  "headline": {
+    "p4_exposed_pop_invariant": [
+      1906.0,
+      1906.0,
+      1906.0,
+      1906.0
+    ],
+    "p4_swe_ratio": 0.4505,
+    "p4_top10_overlap": 8,
+    "p5_sites_moved": 0,
+    "p5_total_dist_pct": -0.516,
+    "p5_area_blind_demand_inflation_pct": 11.939999999999998,
+    "grade_vs_drop_pearson": 0.4421,
+    "grade_mix_harmonised": {
+      "none": 0.0,
+      "general": 0.4855,
+      "relatively strong": 0.2443,
+      "strong": 0.2702,
+      "extremely strong": 0.0
+    },
+    "grade_mix_p1": {
+      "none": 0.0,
+      "general": 0.4865,
+      "relatively strong": 0.2432,
+      "strong": 0.1436,
+      "extremely strong": 0.1267
+    }
+  }
+}

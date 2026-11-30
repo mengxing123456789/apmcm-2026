@@ -1,0 +1,196 @@
+{
+  "data": {
+    "ghsl": "GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R7_C29.tif",
+    "worldpop": "chn_ppp_2020_UNadj_constrained.tif",
+    "growth_rate": 0.003,
+    "osm_roads": "gis_osm_roads_free_1.shp",
+    "osm_pois": "gis_osm_pois_*.shp"
+  },
+  "scene": {
+    "km2": 3251.7,
+    "grid": [
+      59,
+      56
+    ],
+    "cell_km2": 1.0
+  },
+  "flood": {
+    "area_km2": 15.64,
+    "flooded_cells": 616,
+    "share_pct": 0.4808
+  },
+  "totals": {
+    "population": 1024802.0,
+    "built_m2": 53765096.0,
+    "road_km": 2052.79,
+    "pop_density_km2": 315.2
+  },
+  "exposure": {
+    "population": 1906.0,
+    "built_m2": 17780.0,
+    "built_share_pct": 0.033,
+    "road_km": 0.05,
+    "road_share_pct": 0.002,
+    "mean_intensity": 0.74,
+    "mean_flood_fraction": 0.0254,
+    "mean_index": 0.4525,
+    "pop_density_flood": 121.9,
+    "pop_density_scene": 315.2,
+    "density_ratio": 0.387
+  },
+  "poi_counts": {
+    "hospital": 2,
+    "clinic": 0,
+    "doctors": 0,
+    "shelter": 0,
+    "school": 8
+  },
+  "poi_in_flood": {
+    "hospital": 0,
+    "clinic": 0,
+    "doctors": 0,
+    "shelter": 0,
+    "school": 0
+  },
+  "poi_detail": {
+    "hospital": [
+      {
+        "name": "灵山县骨科医院",
+        "lon": 109.29987,
+        "lat": 22.41043,
+        "in_flood": false
+      },
+      {
+        "name": "灵山县人民医院",
+        "lon": 109.28349,
+        "lat": 22.42499,
+        "in_flood": false
+      }
+    ],
+    "clinic": [],
+    "doctors": [],
+    "shelter": []
+  },
+  "top_cells": [
+    {
+      "cell": 161,
+      "lon": 109.40736,
+      "lat": 22.47387,
+      "flood_km2": 0.07,
+      "pop": 15.1,
+      "built_m2": 1036.0,
+      "road_km": 0.0,
+      "intensity": 0.889,
+      "flood_fraction": 0.0697,
+      "score": 0.863
+    },
+    {
+      "cell": 3097,
+      "lon": 109.26566,
+      "lat": 22.92395,
+      "flood_km2": 0.028,
+      "pop": 37.1,
+      "built_m2": 348.0,
+      "road_km": 0.0,
+      "intensity": 0.907,
+      "flood_fraction": 0.0275,
+      "score": 0.86
+    },
+    {
+      "cell": 2705,
+      "lon": 109.47108,
+      "lat": 22.86284,
+      "flood_km2": 0.09,
+      "pop": 24.1,
+      "built_m2": 336.0,
+      "road_km": 0.0,
+      "intensity": 0.929,
+      "flood_fraction": 0.0896,
+      "score": 0.845
+    },
+    {
+      "cell": 339,
+      "lon": 109.41677,
+      "lat": 22.50106,
+      "flood_km2": 0.084,
+      "pop": 9.6,
+      "built_m2": 82.0,
+      "road_km": 0.0,
+      "intensity": 0.861,
+      "flood_fraction": 0.0842,
+      "score": 0.822
+    },
+    {
+      "cell": 2931,
+      "lon": 109.37321,
+      "lat": 22.898,
+      "flood_km2": 0.013,
+      "pop": 19.9,
+      "built_m2": 251.0,
+      "road_km": 0.0,
+      "intensity": 0.813,
+      "flood_fraction": 0.013,
+      "score": 0.807
+    },
+    {
+      "cell": 3156,
+      "lon": 109.26554,
+      "lat": 22.93298,
+      "flood_km2": 0.017,
+      "pop": 10.7,
+      "built_m2": 72.0,
+      "road_km": 0.0,
+      "intensity": 0.846,
+      "flood_fraction": 0.0173,
+      "score": 0.804
+    },
+    {
+      "cell": 2957,
+      "lon": 109.05148,
+      "lat": 22.90341,
+      "flood_km2": 0.035,
+      "pop": 16.9,
+      "built_m2": 143.0,
+      "road_km": 0.0,
+      "intensity": 0.795,
+      "flood_fraction": 0.0351,
+      "score": 0.796
+    },
+    {
+      "cell": 2509,
+      "lon": 109.28629,
+      "lat": 22.83387,
+      "flood_km2": 0.074,
+      "pop": 1.7,
+      "built_m2": 641.0,
+      "road_km": 0.0,
+      "intensity": 0.956,
+      "flood_fraction": 0.074,
+      "score": 0.796
+    },
+    {
+      "cell": 2622,
+      "lon": 109.23735,
+      "lat": 22.8514,
+      "flood_km2": 0.019,
+      "pop": 31.8,
+      "built_m2": 233.0,
+      "road_km": 0.0,
+      "intensity": 0.828,
+      "flood_fraction": 0.0194,
+      "score": 0.792
+    },
+    {
+      "cell": 1611,
+      "lon": 109.16147,
+      "lat": 22.69702,
+      "flood_km2": 0.26,
+      "pop": 131.4,
+      "built_m2": 91.0,
+      "road_km": 0.0,
+      "intensity": 0.907,
+      "flood_fraction": 0.2597,
+      "score": 0.79
+    }
+  ]
+}

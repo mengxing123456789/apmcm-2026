@@ -1,0 +1,735 @@
+{
+  "files": [
+    {
+      "name": "Code1_AfricanPenguins_playbacks_analyses.R",
+      "bytes": 34899,
+      "sha256": "912044aaff0f76c8971f348031558da29edd87aa76f045ff135d9d2a3d7739db"
+    },
+    {
+      "name": "Code2_AfricanPenguins_signal_degradation.R",
+      "bytes": 21651,
+      "sha256": "6f975791bff47d8326099d137fca807ccf6eba16e0bf6c80a8d3c041d626e620"
+    },
+    {
+      "name": "Data01_AfricanPenguins_seasurface_calls_acoustics.csv",
+      "bytes": 7743,
+      "sha256": "1328f92601a84d81dbf8e1404fa0eeabc36cdf17a7626d9746aa62794827d02e"
+    },
+    {
+      "name": "Data02_AfricanPenguins_playbacks_data.csv",
+      "bytes": 28879,
+      "sha256": "1480671419ace67d8e94d819c758f2954550a7a40cba92ad43fd9ffa392a61a5"
+    },
+    {
+      "name": "Data03_correlation1m_flat_call_spectrogram.csv",
+      "bytes": 12300,
+      "sha256": "a75ab6b2828ed7f7529151c9fb9ba253cf7ab37c7e59f232395adb4d8c43f045"
+    },
+    {
+      "name": "Data04_correlation1m_modulated_call_spectrogram.csv",
+      "bytes": 12496,
+      "sha256": "2934077adf9fc73a292c1598bc8960ed8aac0964f59dc5cf8aa644db504ac0c8"
+    },
+    {
+      "name": "Data05_correlation1m_twovoice_call_spectrogram.csv",
+      "bytes": 11990,
+      "sha256": "7b2caf853e081badf344336204ff1a348a9251185a8fc863597ccf56eeadbd86"
+    },
+    {
+      "name": "Data06_correlation1m_flat_call_amplitude_spectrum.csv",
+      "bytes": 12300,
+      "sha256": "3ad36a05550833806aa8eb9907ad17ef5c2ac2a49ee9360f14c60f4f6013bb64"
+    },
+    {
+      "name": "Data07_correlation1m_modulated_call_amplitude_spectrum.csv",
+      "bytes": 12478,
+      "sha256": "242c542f98a9220e37d4dbbc9919a623adc5313ad5d090d391cdc0822033cc14"
+    },
+    {
+      "name": "Data08_correlation1m_twovoice_call_amplitude_spectrum.csv",
+      "bytes": 12018,
+      "sha256": "0e30187ab35b9951c631b42d783b316e1c2bab8df5880f2a7245cc0b1625fdd5"
+    },
+    {
+      "name": "Data09_correlation1m_flat_call_envelope.csv",
+      "bytes": 12293,
+      "sha256": "99fcc427448d7abac15dcf097b73095a25942ab2094fbe2a8274b51da1293ed4"
+    },
+    {
+      "name": "Data10_correlation1m_modulated_call_envelope.csv",
+      "bytes": 12518,
+      "sha256": "100aac915d008ccc6775cd7b4b5ccbb3e65769c760b0dbacb42f617b6e09e771"
+    },
+    {
+      "name": "Data11_correlation1m_twovoice_call_envelope.csv",
+      "bytes": 11988,
+      "sha256": "7644f11053056cfc3e86db0ebce98001ee9e7d7ee428602101cf18acd083157c"
+    },
+    {
+      "name": "Supplementary1_Distribution_of_African_penguin_group_sizes.pdf",
+      "bytes": 41298,
+      "sha256": "0f8d818089424067405ebb003011718603a81c1309ebe068ca538d79912b87ae"
+    },
+    {
+      "name": "Supplementary2_Video_recordings_of_a_playback_experiment.mp4",
+      "bytes": 62493953,
+      "sha256": "77a3450fa8070503035f50002913716270526de7c309bb4b486c166609192586"
+    },
+    {
+      "name": "Supplementary3_Modelling_analyses_on_playback_experiments.pdf",
+      "bytes": 507413,
+      "sha256": "a8a6f767f134cf8ebdd5e905b10e8293df7e9a5d773b90770ec4fe7426b840db"
+    },
+    {
+      "name": "Supplementary4_Signal_degradation_estimation.pdf",
+      "bytes": 126923,
+      "sha256": "39db8f9f271e387ffa44f0a7e043c6341b37c3affb8c5b413882404845f178f6"
+    },
+    {
+      "name": "Supplementary5_Audio_recordings_of_African_penguins’_sea-surfacecalls_flat.wav",
+      "bytes": 30118,
+      "sha256": "e3d58553ca5ba6e6d50790b7e9b1e0d0287329b5f3bd7ee320d7e8d515f3f948"
+    },
+    {
+      "name": "Supplementary5_Audio_recordings_of_African_penguins’_sea-surfacecalls_modulated.wav",
+      "bytes": 25048,
+      "sha256": "0ec277a41bd35a93f7a6f6cb1cf3bad0f9dfc087d3a9e4f35215fba640fb995d"
+    },
+    {
+      "name": "Supplementary5_Audio_recordings_of_African_penguins’_sea-surfacecalls_two-voice.wav",
+      "bytes": 24910,
+      "sha256": "4147ddbeb3dfaddd65e1e564580892dafae7c61b78c15d750ba17350823ab141"
+    }
+  ],
+  "data01_shape": [
+    108,
+    11
+  ],
+  "data01_n_by_calltype": {
+    "flat": 44,
+    "mod": 40,
+    "tv": 24
+  },
+  "data01_locations": {
+    "FalseBay": 105,
+    "Seapoint": 3
+  },
+  "data01_dates": [
+    "2021-07-11",
+    "2022-06-28"
+  ],
+  "data01_n_dates": 16,
+  "data01_missing_overall": [
+    {
+      "column": "Duration",
+      "missing": 0,
+      "total": 108,
+      "pct": 0.0,
+      "nunique": 106,
+      "min": 0.183499999999981,
+      "max": 0.650599999999997,
+      "median": 0.3875000000000045
+    },
+    {
+      "column": "F01",
+      "missing": 0,
+      "total": 108,
+      "pct": 0.0,
+      "nunique": 60,
+      "min": 221.0,
+      "max": 334.0,
+      "median": 282.0
+    },
+    {
+      "column": "F02",
+      "missing": 84,
+      "total": 108,
+      "pct": 77.77777777777779,
+      "nunique": 20,
+      "min": 259.0,
+      "max": 330.0,
+      "median": 303.5
+    },
+    {
+      "column": "Fpeak",
+      "missing": 0,
+      "total": 108,
+      "pct": 0.0,
+      "nunique": 93,
+      "min": 205.0,
+      "max": 1271.0,
+      "median": 882.0
+    },
+    {
+      "column": "Q25",
+      "missing": 0,
+      "total": 108,
+      "pct": 0.0,
+      "nunique": 85,
+      "min": 322.0,
+      "max": 909.0,
+      "median": 516.5
+    },
+    {
+      "column": "Q50",
+      "missing": 0,
+      "total": 108,
+      "pct": 0.0,
+      "nunique": 77,
+      "min": 533.0,
+      "max": 1107.0,
+      "median": 876.0
+    },
+    {
+      "column": "Q75",
+      "missing": 0,
+      "total": 108,
+      "pct": 0.0,
+      "nunique": 83,
+      "min": 834.0,
+      "max": 1318.0,
+      "median": 1091.5
+    },
+    {
+      "column": "PulseRate",
+      "missing": 54,
+      "total": 108,
+      "pct": 50.0,
+      "nunique": 54,
+      "min": 7.268,
+      "max": 60.0,
+      "median": 30.434
+    }
+  ],
+  "data01_missing_by_calltype": [
+    {
+      "call_type": "flat",
+      "n": 44,
+      "miss_Duration": 0,
+      "med_Duration": 0.3671500000000235,
+      "miss_F01": 0,
+      "med_F01": 298.0,
+      "miss_F02": 44,
+      "med_F02": null,
+      "miss_Fpeak": 0,
+      "med_Fpeak": 916.0,
+      "miss_Q25": 0,
+      "med_Q25": 537.5,
+      "miss_Q50": 0,
+      "med_Q50": 908.0,
+      "miss_Q75": 0,
+      "med_Q75": 1099.0,
+      "miss_PulseRate": 44,
+      "med_PulseRate": null
+    },
+    {
+      "call_type": "mod",
+      "n": 40,
+      "miss_Duration": 0,
+      "med_Duration": 0.3938499999999985,
+      "miss_F01": 0,
+      "med_F01": 287.0,
+      "miss_F02": 40,
+      "med_F02": null,
+      "miss_Fpeak": 0,
+      "med_Fpeak": 831.0,
+      "miss_Q25": 0,
+      "med_Q25": 501.0,
+      "miss_Q50": 0,
+      "med_Q50": 864.5,
+      "miss_Q75": 0,
+      "med_Q75": 1097.5,
+      "miss_PulseRate": 6,
+      "med_PulseRate": 28.358
+    },
+    {
+      "call_type": "tv",
+      "n": 24,
+      "miss_Duration": 0,
+      "med_Duration": 0.38325000000001797,
+      "miss_F01": 0,
+      "med_F01": 274.5,
+      "miss_F02": 0,
+      "med_F02": 303.5,
+      "miss_Fpeak": 0,
+      "med_Fpeak": 829.5,
+      "miss_Q25": 0,
+      "med_Q25": 495.0,
+      "miss_Q50": 0,
+      "med_Q50": 844.5,
+      "miss_Q75": 0,
+      "med_Q75": 1083.0,
+      "miss_PulseRate": 4,
+      "med_PulseRate": 31.072000000000003
+    }
+  ],
+  "data01_missing_patterns": [
+    {
+      "pattern": "00",
+      "CallType": "tv",
+      "n": 20
+    },
+    {
+      "pattern": "01",
+      "CallType": "tv",
+      "n": 4
+    },
+    {
+      "pattern": "10",
+      "CallType": "mod",
+      "n": 34
+    },
+    {
+      "pattern": "11",
+      "CallType": "flat",
+      "n": 44
+    },
+    {
+      "pattern": "11",
+      "CallType": "mod",
+      "n": 6
+    }
+  ],
+  "data01_pattern_counts": {
+    "11": 50,
+    "10": 34,
+    "00": 20,
+    "01": 4
+  },
+  "data01_missing_test_F02": {
+    "chi2": 108.00000000000003,
+    "df": 2,
+    "p": 3.532628572200763e-24,
+    "cramers_v": 1.0,
+    "table": {
+      "false": {
+        "flat": 0,
+        "mod": 0,
+        "tv": 24
+      },
+      "true": {
+        "flat": 44,
+        "mod": 40,
+        "tv": 0
+      }
+    }
+  },
+  "data01_missing_test_PulseRate": {
+    "chi2": 74.26666666666665,
+    "df": 2,
+    "p": 7.467895612174046e-17,
+    "cramers_v": 0.8292492514242351,
+    "table": {
+      "false": {
+        "flat": 0,
+        "mod": 34,
+        "tv": 20
+      },
+      "true": {
+        "flat": 44,
+        "mod": 6,
+        "tv": 4
+      }
+    }
+  },
+  "data01_missing_phi": 0.356348322549899,
+  "data01_both_missing": 50,
+  "data01_f02_missing_pulse_observed": 34,
+  "data01_derived_ranges": {
+    "B": {
+      "min": 284.0,
+      "max": 881.0,
+      "median": 545.0
+    },
+    "Bowley": {
+      "min": -0.9539007092198581,
+      "max": 0.7821782178217822,
+      "median": -0.20686037759973963
+    },
+    "Centroid": {
+      "min": 641.0,
+      "max": 1073.6666666666667,
+      "median": 816.1666666666667
+    }
+  },
+  "data01_negative_B": 0,
+  "data01_bowley_extreme": 0,
+  "data02_shape": [
+    278,
+    40
+  ],
+  "data02_n_exp": 139,
+  "data02_type_counts": {
+    "call": 139,
+    "control": 139
+  },
+  "data02_calltype_counts": {
+    "control": 139,
+    "tv": 58,
+    "flat": 48,
+    "mod": 33
+  },
+  "data02_context_counts": {
+    "commuting": 130,
+    "searching": 76,
+    "after": 72
+  },
+  "data02_distance_counts": {
+    "5": 6,
+    "10": 3,
+    "20": 7,
+    "30": 7,
+    "40": 19,
+    "50": 40,
+    "60": 39,
+    "70": 6,
+    "80": 63,
+    "100": 52,
+    "120": 3,
+    "150": 16,
+    "200": 17
+  },
+  "data02_ntrack": 29,
+  "data02_dates": [
+    "2022-06-06",
+    "2022-06-28"
+  ],
+  "data02_ndates": 12,
+  "group_size_distribution": {
+    "1": 15,
+    "2": 15,
+    "3": 10,
+    "4": 15,
+    "5": 2,
+    "6": 8,
+    "7": 4,
+    "8": 4,
+    "9": 2,
+    "10": 11,
+    "12": 4,
+    "14": 3,
+    "15": 12,
+    "16": 2,
+    "18": 1,
+    "20": 16,
+    "22": 1,
+    "25": 1,
+    "26": 1,
+    "28": 1,
+    "30": 7,
+    "40": 4
+  },
+  "group_size_summary": {
+    "n": 139,
+    "mean": 10.733812949640289,
+    "sd": 9.635062434135348,
+    "median": 8.0,
+    "q25": 3.0,
+    "q75": 15.0,
+    "min": 1,
+    "max": 40,
+    "total": 1492
+  },
+  "data02_pair_check": {
+    "all_two": true,
+    "all_one_each": true,
+    "all_same_np": false,
+    "all_same_ctx": true
+  },
+  "data02_pair_distance": {
+    "n_pairs": 139,
+    "n_mismatch": 90,
+    "pct_mismatch": 64.74820143884892,
+    "median_abs_diff": 20.0,
+    "max_abs_diff": 150.0,
+    "diff_counts": {
+      "-150": 1,
+      "-120": 1,
+      "-100": 6,
+      "-95": 1,
+      "-90": 1,
+      "-80": 2,
+      "-70": 2,
+      "-60": 1,
+      "-50": 6,
+      "-40": 2,
+      "-30": 11,
+      "-20": 8,
+      "-15": 1,
+      "-10": 9,
+      "0": 49,
+      "10": 2,
+      "15": 1,
+      "20": 14,
+      "30": 4,
+      "40": 6,
+      "50": 3,
+      "60": 2,
+      "70": 1,
+      "75": 1,
+      "90": 2,
+      "100": 1,
+      "120": 1
+    }
+  },
+  "data02_pair_np_mismatch": 2,
+  "data02_missing": [
+    {
+      "column": "ResponseYesNo",
+      "missing": 0,
+      "total": 278,
+      "pct": 0.0
+    },
+    {
+      "column": "HeadsUpYesNo",
+      "missing": 0,
+      "total": 278,
+      "pct": 0.0
+    },
+    {
+      "column": "ApproachYesNo",
+      "missing": 0,
+      "total": 278,
+      "pct": 0.0
+    },
+    {
+      "column": "VocalYesNo",
+      "missing": 0,
+      "total": 278,
+      "pct": 0.0
+    },
+    {
+      "column": "HeadsUpLatency",
+      "missing": 210,
+      "total": 278,
+      "pct": 75.53956834532374
+    },
+    {
+      "column": "HeadsUpDuration",
+      "missing": 0,
+      "total": 278,
+      "pct": 0.0
+    },
+    {
+      "column": "ApproachLatency",
+      "missing": 250,
+      "total": 278,
+      "pct": 89.92805755395683
+    },
+    {
+      "column": "ApproachDuration",
+      "missing": 0,
+      "total": 278,
+      "pct": 0.0
+    },
+    {
+      "column": "ApproachRelDist",
+      "missing": 0,
+      "total": 278,
+      "pct": 0.0
+    },
+    {
+      "column": "VocalLatency",
+      "missing": 193,
+      "total": 278,
+      "pct": 69.42446043165468
+    },
+    {
+      "column": "VocalNcalls",
+      "missing": 0,
+      "total": 278,
+      "pct": 0.0
+    },
+    {
+      "column": "VocalRelNCalls",
+      "missing": 0,
+      "total": 278,
+      "pct": 0.0
+    }
+  ],
+  "data02_response_by_type": {
+    "call": {
+      "n": 139,
+      "yes": 90,
+      "rate": 0.6474820143884892
+    },
+    "control": {
+      "n": 139,
+      "yes": 18,
+      "rate": 0.12949640287769784
+    }
+  },
+  "data02_response_by_calltype": {
+    "control": {
+      "n": 139,
+      "yes": 18,
+      "rate": 0.12949640287769784
+    },
+    "flat": {
+      "n": 48,
+      "yes": 29,
+      "rate": 0.6041666666666666
+    },
+    "mod": {
+      "n": 33,
+      "yes": 21,
+      "rate": 0.6363636363636364
+    },
+    "tv": {
+      "n": 58,
+      "yes": 40,
+      "rate": 0.6896551724137931
+    }
+  },
+  "data02_corr_distance_np": -0.11590274837175198,
+  "data02_distance_median": 80.0,
+  "data02_distance_iqr": [
+    50.0,
+    100.0
+  ],
+  "data02_share_le100": 0.8705035971223022,
+  "data02_track_counts": {
+    "count": 29.0,
+    "mean": 9.586206896551724,
+    "std": 24.98359067379357,
+    "min": 1.0,
+    "25%": 3.0,
+    "50%": 5.0,
+    "75%": 6.0,
+    "max": 139.0
+  },
+  "data02_track_calltypes": {
+    "flat": 11,
+    "tv": 10,
+    "mod": 7,
+    "control": 1
+  },
+  "corr_shape": [
+    18900,
+    5
+  ],
+  "corr_missing_total": 1350,
+  "corr_missing_by_metric": {
+    "envelope": 450,
+    "spectrogram": 450,
+    "spectrum": 450
+  },
+  "corr_missing_by_calltype": {
+    "flat": 420,
+    "mod": 210,
+    "tv": 720
+  },
+  "corr_missing_by_distance": {
+    "4": 0,
+    "8": 0,
+    "16": 0,
+    "32": 120,
+    "64": 180,
+    "128": 750,
+    "256": 300
+  },
+  "corr_range": [
+    0.051,
+    0.995
+  ],
+  "corr_structure": [
+    {
+      "call_type": "flat",
+      "metric": "envelope",
+      "r_4_8": 0.7886658695219966,
+      "r_4_256": 0.07163612473589442,
+      "lag1_rowmean": 0.9055032439565461
+    },
+    {
+      "call_type": "flat",
+      "metric": "spectrogram",
+      "r_4_8": 0.5905766471382186,
+      "r_4_256": -0.5266780961808798,
+      "lag1_rowmean": 0.8222447741147831
+    },
+    {
+      "call_type": "flat",
+      "metric": "spectrum",
+      "r_4_8": 0.4464882233436238,
+      "r_4_256": -0.32243455198313203,
+      "lag1_rowmean": 0.9112177593584863
+    },
+    {
+      "call_type": "mod",
+      "metric": "envelope",
+      "r_4_8": 0.6445191863388288,
+      "r_4_256": 0.3977476363897182,
+      "lag1_rowmean": 0.8310874706414612
+    },
+    {
+      "call_type": "mod",
+      "metric": "spectrogram",
+      "r_4_8": 0.47045517542475085,
+      "r_4_256": -0.19250396315039356,
+      "lag1_rowmean": 0.8313899752066601
+    },
+    {
+      "call_type": "mod",
+      "metric": "spectrum",
+      "r_4_8": 0.5574359566348284,
+      "r_4_256": -0.26230126351800825,
+      "lag1_rowmean": 0.8094675408109154
+    },
+    {
+      "call_type": "tv",
+      "metric": "envelope",
+      "r_4_8": 0.871839681252564,
+      "r_4_256": -0.21305574719659548,
+      "lag1_rowmean": 0.6871985720766449
+    },
+    {
+      "call_type": "tv",
+      "metric": "spectrogram",
+      "r_4_8": 0.7260094939842371,
+      "r_4_256": -0.29272336754046363,
+      "lag1_rowmean": 0.8454932896595294
+    },
+    {
+      "call_type": "tv",
+      "metric": "spectrum",
+      "r_4_8": 0.7305683935933583,
+      "r_4_256": -0.1972328298501224,
+      "lag1_rowmean": 0.7805137976813696
+    }
+  ],
+  "corr_n_per_cell": [
+    190,
+    210,
+    230,
+    250,
+    270,
+    290,
+    300
+  ],
+  "data01_derived_by_calltype": [
+    {
+      "call_type": "flat",
+      "n": 44,
+      "B_median": 533.0,
+      "B_iqr": 234.75,
+      "bowley_median": -0.20384047799013785,
+      "centroid_median": 847.8333333333333
+    },
+    {
+      "call_type": "mod",
+      "n": 40,
+      "B_median": 554.5,
+      "B_iqr": 121.5,
+      "bowley_median": -0.20146132754828408,
+      "centroid_median": 812.1666666666667
+    },
+    {
+      "call_type": "tv",
+      "n": 24,
+      "B_median": 535.0,
+      "B_iqr": 193.0,
+      "bowley_median": -0.21158745606585627,
+      "centroid_median": 788.5
+    }
+  ]
+}

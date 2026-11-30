@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Map-robustness stress test for P5. The three plans are solved on union, calibrated and intersection flood masks with the same 180-candidate pool and 300 demand points; the last column counts sites shared with the recommended plan. This is a stress test, not a replacement.}
+\label{tab:maprobust}
+\footnotesize
+\setlength{\tabcolsep}{4pt}\begin{tabular}{p{0.29\linewidth}rrrr}
+\toprule
+Flood map & Total distance (10$^6$ person-km) & Coverage & Min-zone coverage & Shared sites \\
+\midrule
+flood baseline union (0.416x) & 8.21 & 0.713 & 0.525 & 1/10 \\
+flood baseline calibrated (1.0x) & 8.26 & 0.713 & 0.540 & 3/10 \\
+flood baseline intersection (1.253x) & 8.29 & 0.715 & 0.545 & 1/10 \\
+\bottomrule
+\end{tabular}
+\end{table}

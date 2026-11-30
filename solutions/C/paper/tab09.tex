@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\caption{Response-model odds ratios (95\% confidence intervals) and the group-size gradient.
+GEE is population-averaged with playback track as the cluster; GLMM is a Bayesian mixed
+model with random intercepts for track and experiment; Firth is a penalised likelihood
+check on natural-call trials (coefficient and $p$). The middle block repeats the group-size
+coefficient for each behaviour separately; the lower block gives the observed response rate
+by group-size bin among natural-call trials, with the Cochran--Armitage trend test
+$z=-4.979$, $p=6.40\times10^{-7}$.}
+\label{tab:models}
+\label{tab:group}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccc}
+\toprule
+Term  &  GEE OR  &  GLMM OR  &  Firth coef ($p$) \\
+\midrule
+Natural call vs control  &  14.72  &  10.39  &  -- \\
+Group size (+1 SD)  &  0.576  &  0.35  &  -0.546 (0.0139) \\
+Distance (+1 SD)  &  0.88  &  0.83  &  -0.136 (0.552) \\
+Searching vs commuting  &  2.17  &  2.38  &  1.821 (0.0145) \\
+tv vs flat  &  18.13  &  --  &  0.381 (0.4025) \\
+\midrule
+\multicolumn{4}{l}{\emph{Group-size OR by behaviour (GEE)}} \\
+Head up  &  0.439  &  --  &  $p=0.0015$ \\
+Approach  &  0.70  &  --  &  $p=0.41166$ \\
+Vocal  &  0.63  &  --  &  $p=0.0373$ \\
+\midrule
+Group size  &  Trials  &  Responses  &  Rate (\%)\ \ \\
+\midrule
+1--4  &  54  &  47  &  87.0 \\
+5--9  &  21  &  12  &  57.1 \\
+10--19  &  33  &  22  &  66.7 \\
+20+  &  31  &  9  &  29.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

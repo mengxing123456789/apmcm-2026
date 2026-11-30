@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\caption{Missing-value audit and discrimination. Top block: cells are missing/total for the
+two incompletely recorded measures. Bottom block: three-class balanced accuracy under
+repeated stratified cross-validation (50 folds); arm A uses six acoustic features with
+training-fold median imputation, arm B adds the two missing-value indicators, arm C uses
+only the indicators.}
+\label{tab:audit}
+\label{tab:classifier}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Measure  &  flat ($n=44$)  &  mod ($n=40$)  &  tv ($n=24$)  &  Total ($n=108$)  &  $\chi^2$  &  $p$  &  Cram\'er's $V$ \\
+\midrule
+F02 (Hz)  &  44/44  &  40/40  &  0/24  &  84/108  &  108.0  &  $3.53\times10^{-24}$  &  1.000 \\
+Pulse rate (Hz)  &  44/44  &  6/40  &  4/24  &  54/108  &  74.27  &  $7.47\times10^{-17}$  &  0.829 \\
+\midrule
+\multicolumn{8}{l}{\emph{Feature set, model, balanced accuracy, interval and mod recall}}\\
+Feature set  &  Model  &  $k$  &  Balanced accuracy  &  95\% CI  &  mod recall  &   &  \\
+\midrule
+A core 6  &  RF  &  6  &  0.456  &  --  &  0.468  &   &  \\
+A core 6  &  SVM  &  6  &  0.452  &  --  &  0.468  &   &  \\
+A core 6  &  LOGIT  &  6  &  0.383  &  --  &  0.250  &   &  \\
+B core 6 + indicators  &  RF  &  8  &  0.941  &  --  &  0.848  &   &  \\
+B core 6 + indicators  &  SVM  &  8  &  0.915  &  --  &  0.845  &   &  \\
+B core 6 + indicators  &  LOGIT  &  8  &  0.934  &  --  &  0.85  &   &  \\
+C indicators only  &  RF  &  2  &  0.950  &  --  &  0.85  &   &  \\
+C indicators only  &  SVM  &  2  &  0.950  &  --  &  0.85  &   &  \\
+C indicators only  &  LOGIT  &  2  &  0.950  &  --  &  0.85  &   &  \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

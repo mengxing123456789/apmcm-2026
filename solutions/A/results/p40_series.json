@@ -1,0 +1,464 @@
+{
+  "task": "P40-1 时序一致性检验",
+  "data": {
+    "source": "official APMCM public data / A data / 公开数据",
+    "dirs": {
+      "2026-06-27": "Browser_images",
+      "2026-07-04": "Browser_images (1)",
+      "2026-07-16": "Browser_images (2)"
+    },
+    "shape": [
+      2409,
+      2500
+    ],
+    "pixel_area_m2": 539.92522,
+    "pixel_area_km2": 0.0005399252,
+    "crs": "EPSG:32649",
+    "unit": "linear sigma0 (NOT dB); 0 = fill value"
+  },
+  "distributions": {
+    "2026-06-27": {
+      "vv_db_on_allvalid": {
+        "n": 5868918,
+        "mean_db": -2.0533,
+        "std_db": 1.514,
+        "p1_db": -7.1232,
+        "p5_db": -4.3235,
+        "p10_db": -3.5602,
+        "p25_db": -2.6327,
+        "p50_db": -1.8638,
+        "p75_db": -1.1958,
+        "p90_db": -0.5983,
+        "p95_db": -0.2567,
+        "p99_db": 0.4016
+      },
+      "vv_db_on_own_valid": {
+        "n": 5935719,
+        "mean_db": -2.1527,
+        "std_db": 1.8614,
+        "p1_db": -9.9855,
+        "p5_db": -4.5887,
+        "p10_db": -3.6619,
+        "p25_db": -2.6654,
+        "p50_db": -1.8777,
+        "p75_db": -1.2041,
+        "p90_db": -0.6042,
+        "p95_db": -0.2614,
+        "p99_db": 0.3977
+      },
+      "vh_db_on_allvalid": {
+        "n": 5679873,
+        "mean_db": -5.1946,
+        "std_db": 2.687,
+        "p1_db": -15.2048,
+        "p5_db": -9.904,
+        "p10_db": -8.1476,
+        "p25_db": -6.1433,
+        "p50_db": -4.6805,
+        "p75_db": -3.5444,
+        "p90_db": -2.6418,
+        "p95_db": -2.1667,
+        "p99_db": -1.4043
+      },
+      "vv_linear_on_own_valid": {
+        "n": 5935719,
+        "mean": 0.647593,
+        "std": 0.185909,
+        "p1": 0.100335,
+        "p50": 0.648984,
+        "p99": 1.095895,
+        "max": 2.563691
+      },
+      "vh_linear_on_own_valid": {
+        "n": 5687144,
+        "mean": 0.345951,
+        "std": 0.151298,
+        "p1": 0.029802,
+        "p50": 0.340243,
+        "p99": 0.723696,
+        "max": 1.860442
+      }
+    },
+    "2026-07-04": {
+      "vv_db_on_allvalid": {
+        "n": 5868918,
+        "mean_db": -1.9997,
+        "std_db": 1.4626,
+        "p1_db": -6.8828,
+        "p5_db": -4.2634,
+        "p10_db": -3.5099,
+        "p25_db": -2.5853,
+        "p50_db": -1.822,
+        "p75_db": -1.1551,
+        "p90_db": -0.5534,
+        "p95_db": -0.2106,
+        "p99_db": 0.4666
+      },
+      "vv_db_on_own_valid": {
+        "n": 5971510,
+        "mean_db": -2.1412,
+        "std_db": 1.9083,
+        "p1_db": -10.2811,
+        "p5_db": -4.7133,
+        "p10_db": -3.6786,
+        "p25_db": -2.6377,
+        "p50_db": -1.8439,
+        "p75_db": -1.1682,
+        "p90_db": -0.5627,
+        "p95_db": -0.218,
+        "p99_db": 0.4597
+      },
+      "vh_db_on_allvalid": {
+        "n": 5717692,
+        "mean_db": -5.0142,
+        "std_db": 2.5647,
+        "p1_db": -14.5465,
+        "p5_db": -9.4678,
+        "p10_db": -7.8019,
+        "p25_db": -5.9188,
+        "p50_db": -4.5381,
+        "p75_db": -3.4521,
+        "p90_db": -2.5745,
+        "p95_db": -2.1089,
+        "p99_db": -1.3655
+      },
+      "vv_linear_on_own_valid": {
+        "n": 5971510,
+        "mean": 0.651494,
+        "std": 0.191061,
+        "p1": 0.093732,
+        "p50": 0.654051,
+        "p99": 1.111649,
+        "max": 2.83798
+      },
+      "vh_linear_on_own_valid": {
+        "n": 5724083,
+        "mean": 0.35673,
+        "std": 0.150164,
+        "p1": 0.034751,
+        "p50": 0.351617,
+        "p99": 0.730163,
+        "max": 1.87812
+      }
+    },
+    "2026-07-16": {
+      "vv_db_on_allvalid": {
+        "n": 5868918,
+        "mean_db": -2.1489,
+        "std_db": 1.6585,
+        "p1_db": -7.964,
+        "p5_db": -4.5618,
+        "p10_db": -3.7164,
+        "p25_db": -2.7307,
+        "p50_db": -1.9304,
+        "p75_db": -1.2354,
+        "p90_db": -0.6183,
+        "p95_db": -0.2673,
+        "p99_db": 0.4181
+      },
+      "vv_db_on_own_valid": {
+        "n": 5906681,
+        "mean_db": -2.2098,
+        "std_db": 1.8741,
+        "p1_db": -9.813,
+        "p5_db": -4.718,
+        "p10_db": -3.7779,
+        "p25_db": -2.7505,
+        "p50_db": -1.9387,
+        "p75_db": -1.2404,
+        "p90_db": -0.6217,
+        "p95_db": -0.2701,
+        "p99_db": 0.4157
+      },
+      "vh_db_on_allvalid": {
+        "n": 5654483,
+        "mean_db": -5.2418,
+        "std_db": 2.7586,
+        "p1_db": -15.5527,
+        "p5_db": -10.1428,
+        "p10_db": -8.2908,
+        "p25_db": -6.2298,
+        "p50_db": -4.7054,
+        "p75_db": -3.5319,
+        "p90_db": -2.618,
+        "p95_db": -2.1461,
+        "p99_db": -1.3942
+      },
+      "vv_linear_on_own_valid": {
+        "n": 5906681,
+        "mean": 0.640047,
+        "std": 0.187924,
+        "p1": 0.104399,
+        "p50": 0.639922,
+        "p99": 1.100458,
+        "max": 2.915318
+      },
+      "vh_linear_on_own_valid": {
+        "n": 5657950,
+        "mean": 0.344589,
+        "std": 0.153739,
+        "p1": 0.027682,
+        "p50": 0.338325,
+        "p99": 0.725398,
+        "max": 2.036823
+      }
+    }
+  },
+  "pairwise_correlation": {
+    "0627|0704": {
+      "vv": {
+        "n": 5868918,
+        "pearson": 0.731721,
+        "spearman": 0.704761,
+        "mean_diff_db": -0.0536,
+        "std_diff_db": 1.0912,
+        "mad_db": 0.5436
+      },
+      "vh": {
+        "n": 5612317,
+        "pearson": 0.521601,
+        "spearman": 0.613042,
+        "mean_diff_db": -0.2082,
+        "std_diff_db": 2.4539,
+        "mad_db": 1.064
+      }
+    },
+    "0627|0716": {
+      "vv": {
+        "n": 5868918,
+        "pearson": 0.647123,
+        "spearman": 0.625955,
+        "mean_diff_db": 0.0956,
+        "std_diff_db": 1.339,
+        "mad_db": 0.6358
+      },
+      "vh": {
+        "n": 5547806,
+        "pearson": 0.442364,
+        "spearman": 0.547255,
+        "mean_diff_db": 0.0522,
+        "std_diff_db": 2.7609,
+        "mad_db": 1.2038
+      }
+    },
+    "0704|0716": {
+      "vv": {
+        "n": 5868918,
+        "pearson": 0.670058,
+        "spearman": 0.651382,
+        "mean_diff_db": 0.1492,
+        "std_diff_db": 1.2802,
+        "mad_db": 0.6133
+      },
+      "vh": {
+        "n": 5583202,
+        "pearson": 0.475547,
+        "spearman": 0.570453,
+        "mean_diff_db": 0.2593,
+        "std_diff_db": 2.6205,
+        "mad_db": 1.1514
+      }
+    }
+  },
+  "stability": {
+    "criterion": "all three dates finite and max-min of VV(dB) <= 0.5 dB",
+    "n_all_valid": 5868918,
+    "frac_all_valid_of_scene": 0.974499,
+    "n_stable_0p5db": 1024697,
+    "frac_stable_of_all_valid": 0.174597,
+    "frac_stable_of_scene": 0.170145,
+    "n_stable_1p0db": 2969395,
+    "frac_stable_1p0db_of_all_valid": 0.505953,
+    "spread_db_quantiles": {
+      "p10": 0.3677,
+      "p50": 0.9904,
+      "p90": 2.1309,
+      "p99": 5.2235
+    },
+    "pairwise_stable_0p5db": {
+      "0627|0704": {
+        "n_common": 5913287,
+        "n_stable_0p5db": 2742449,
+        "frac_stable_of_common": 0.463777,
+        "frac_stable_of_allvalid": 0.467284
+      },
+      "0627|0716": {
+        "n_common": 5877685,
+        "n_stable_0p5db": 2390238,
+        "frac_stable_of_common": 0.406663,
+        "frac_stable_of_allvalid": 0.407271
+      },
+      "0704|0716": {
+        "n_common": 5890529,
+        "n_stable_0p5db": 2466757,
+        "frac_stable_of_common": 0.418767,
+        "frac_stable_of_allvalid": 0.420309
+      }
+    },
+    "stable_fraction_grid_8x8_percent": [
+      [
+        17.6,
+        14.94,
+        16.73,
+        18.09,
+        15.22,
+        14.8,
+        17.41,
+        17.02
+      ],
+      [
+        17.68,
+        16.17,
+        18.57,
+        18.75,
+        19.77,
+        16.79,
+        16.81,
+        16.43
+      ],
+      [
+        17.98,
+        18.17,
+        18.03,
+        17.56,
+        18.3,
+        19.43,
+        15.57,
+        15.02
+      ],
+      [
+        17.86,
+        15.57,
+        16.98,
+        17.69,
+        19.67,
+        17.12,
+        17.47,
+        15.89
+      ],
+      [
+        14.42,
+        14.82,
+        13.19,
+        16.26,
+        18.82,
+        17.38,
+        17.58,
+        16.8
+      ],
+      [
+        14.51,
+        14.97,
+        15.18,
+        18.53,
+        17.66,
+        17.79,
+        16.52,
+        16.72
+      ],
+      [
+        16.22,
+        17.12,
+        17.15,
+        17.91,
+        17.43,
+        18.03,
+        17.46,
+        16.76
+      ],
+      [
+        16.9,
+        18.09,
+        18.14,
+        17.86,
+        18.29,
+        16.05,
+        17.41,
+        15.9
+      ]
+    ]
+  },
+  "radiometric_normalization": {
+    "method": "percentile mapping to 2026-06-27, stable=(V_ref>0.40)&(V_dt>0.40)",
+    "per_date": {
+      "2026-06-27": {
+        "gain": 1.0,
+        "offset": 0.0,
+        "stable_px": 5935719
+      },
+      "2026-07-04": {
+        "gain": 0.988323,
+        "offset": 0.001845,
+        "stable_px": 5299156
+      },
+      "2026-07-16": {
+        "gain": 0.988167,
+        "offset": 0.016581,
+        "stable_px": 5198418
+      }
+    },
+    "gain_close_to_one": true,
+    "verdict": "三期已做过辐射归一化：分位数映射的 gain 与 1 的偏差 < 2%，offset < 0.02，说明数据本身已基本辐射一致；论文所述「相对归一化」复核成立。",
+    "residual_shift_db_at_median": {
+      "0704": -0.0386,
+      "0716": 0.059
+    }
+  },
+  "fill_value_diagnosis": {
+    "2026-06-27": {
+      "n_zero": 86781,
+      "frac_zero": 0.014409,
+      "min_positive": 1.67369069e-06,
+      "p0p01_positive": 0.0009736436768,
+      "n_between_0_and_1e-4": 43,
+      "gap_ratio_minpos_over_next_bin": 0.016737,
+      "n_connected_components": 10889,
+      "n_zero_on_osm_water": 80670,
+      "frac_zero_on_osm_water": 0.929581,
+      "frac_osm_water_zeroed": 0.347042
+    },
+    "2026-07-04": {
+      "n_zero": 50990,
+      "frac_zero": 0.008467,
+      "min_positive": 1.309671802e-06,
+      "p0p01_positive": 0.0009209353011,
+      "n_between_0_and_1e-4": 59,
+      "gap_ratio_minpos_over_next_bin": 0.013097,
+      "n_connected_components": 11759,
+      "n_zero_on_osm_water": 45862,
+      "frac_zero_on_osm_water": 0.899431,
+      "frac_osm_water_zeroed": 0.197298
+    },
+    "2026-07-16": {
+      "n_zero": 115819,
+      "frac_zero": 0.019231,
+      "min_positive": 1.855699907e-06,
+      "p0p01_positive": 0.0006787500461,
+      "n_between_0_and_1e-4": 67,
+      "gap_ratio_minpos_over_next_bin": 0.018557,
+      "n_connected_components": 9232,
+      "n_zero_on_osm_water": 103783,
+      "frac_zero_on_osm_water": 0.896079,
+      "frac_osm_water_zeroed": 0.446475
+    },
+    "osm_water_km2": 125.50561728774046,
+    "zero_any_date_px": 153582,
+    "all_valid_px": 5868918,
+    "all_valid_km2": 3168.7768397553505,
+    "scene_km2": 3251.699634826487
+  },
+  "verdict": {
+    "series_usable": true,
+    "usable_criteria": {
+      "common_valid_fraction_of_scene": 0.974499,
+      "common_valid_threshold": 0.95,
+      "min_vv_pearson": 0.647123,
+      "min_pearson_threshold": 0.5,
+      "note": "可用性看覆盖率与相关性。±0.5 dB 严格不变率只有 17.46% 并不否定可用性：三期跨越 19 天，真实地表（植被、土壤湿度、水面风浪）本来就会变，严格不变率低是物理预期，不是数据缺陷。"
+    },
+    "strict_invariance_fraction": 0.174597,
+    "summary": "三期可用：共同有效像元占全景 97.45%（阈值 95%），VV 两两 Pearson 0.6471~0.7317（阈值 0.5），已做过相对辐射归一化（gain 0.9882~0.9883，offset < 0.017）。三期 ±0.5 dB 内严格不变像元仅占共同有效像元 17.46%，这是 19 天间隔下真实地表变化的物理预期，不是数据缺陷；±1.0 dB 内为 50.60%。",
+    "fill_value_is_problem": true,
+    "fill_value_note": "0 值不是「极暗水体」而是填充/无效值：正最小值约 1.7e-06，与 0 之间是断崖（0 与 1e-4 之间的像元每期仅 43~67 个），且各期 0 值像元 89.6%~93.0% 落在 OSM 常年水体面上。04_p3_hengzhou.py 的 x[V<=0]=0 把它映射成最暗值，经 t=0.18 阈值后必然判为水，构成系统性假阳性。"
+  }
+}

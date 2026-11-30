@@ -1,0 +1,121 @@
+{
+ "note": "Decomposition of the P3 new-water mask. A is what the paper reports; B-D remove one artefact at a time.",
+ "published": {
+  "published_km2": 15.6358,
+  "published_px": 28959,
+  "on_0716_fill_px": 14306,
+  "on_0716_fill_km2": 7.7242,
+  "on_0716_fill_share": 0.494,
+  "on_any_fill_px": 16777,
+  "on_any_fill_km2": 9.0584,
+  "on_any_fill_share": 0.5793,
+  "on_osm_px": 22021,
+  "on_osm_km2": 11.8898,
+  "on_osm_share": 0.7604,
+  "on_osm_and_0716fill_px": 11599,
+  "on_osm_and_0716fill_share": 0.4005,
+  "pure_land_px": 4049,
+  "pure_land_km2": 2.1862,
+  "pure_land_share": 0.1398,
+  "on_outside_share": 0.2396,
+  "on_osm_share_pct": 76.04,
+  "on_outside_share_pct": 23.96
+ },
+ "water_area_by_date": {
+  "2026-06-27": {
+   "valid_guard_km2": 45.0345,
+   "fill_share": 0.0144
+  },
+  "2026-07-04": {
+   "valid_guard_km2": 57.8924,
+   "fill_share": 0.0085
+  },
+  "2026-07-16": {
+   "valid_guard_km2": 39.8285,
+   "fill_share": 0.0192
+  }
+ },
+ "water_area_as_published_no_guard": {
+  "2026-06-27": 90.5954,
+  "2026-07-04": 84.5185,
+  "2026-07-16": 100.7828
+ },
+ "conventions": {
+  "A_published_gross": {
+   "km2": 15.6358,
+   "note": "04_p3_hengzhou as written (m3 has no valid guard)"
+  },
+  "B_zero_never_water_raw": {
+   "km2": 19.7982
+  },
+  "B_zero_never_water_clean5": {
+   "km2": 7.4823
+  },
+  "C_valid_only_0716_raw": {
+   "km2": 19.7982
+  },
+  "C_valid_only_0716_clean5": {
+   "km2": 7.4823
+  },
+  "D_valid_and_not_osm_raw": {
+   "km2": 4.9306
+  },
+  "D_valid_and_not_osm_clean5": {
+   "km2": 1.7958
+  },
+  "E_not_osm_raw": {
+   "km2": 4.9306
+  },
+  "E_not_osm_clean5": {
+   "km2": 1.7958
+  }
+ },
+ "conclusion": {
+  "headline_upper_km2": 15.6358,
+  "land_only_km2": 1.7958,
+  "valid_only_km2": 7.4823,
+  "reading": "The published 15.64 km2 is an upper bound dominated by no-data pixels (49.4%) and mapped perennial water (76.0%). Excluding no-data and mapped water leaves 1.80 km2 of new water on land; excluding only no-data leaves 7.48 km2."
+ },
+ "refutation": {
+  "verdict": "REJECTED — the '0 = no data' premise is false",
+  "evidence": {
+   "zero_enrichment_on_osm_water": {
+    "2026-06-27": {
+     "p_zero_given_osm": 0.347,
+     "p_zero_given_nonosm": 0.001,
+     "enrichment_x": 328.8
+    },
+    "2026-07-04": {
+     "p_zero_given_osm": 0.197,
+     "p_zero_given_nonosm": 0.001,
+     "enrichment_x": 222.8
+    },
+    "2026-07-16": {
+     "p_zero_given_osm": 0.446,
+     "p_zero_given_nonosm": 0.002,
+     "enrichment_x": 214.8
+    }
+   },
+   "zero_components": {
+    "median_component_px": 1,
+    "edge_zero_rate_below_interior": true,
+    "note": "no-data would be large blocks hugging the swath edge; these are single scattered pixels inside the scene"
+   },
+   "water_area_monotonicity": {
+    "with_zero_as_water_km2": {
+     "0627": 90.6,
+     "0704": 84.5,
+     "0716": 100.8
+    },
+    "with_zero_excluded_km2": {
+     "0627": 45.0,
+     "0704": 57.9,
+     "0716": 39.8
+    },
+    "reading": "excluding zero makes the flood date the driest date (39.8 vs 57.9), which is physically impossible in the July monsoon"
+   }
+  },
+  "conclusion": "VV==0 is clipped dark water, not no-data. The published 15.64 km2 headline stands. Do not adopt the 6.5/1.8 km2 alternatives.",
+  "what_still_needs_a_sentence_in_the_paper": "76.0% of the new mask lies inside the OSM perennial-water polygons. This is expected for a riverine flood that expands the existing channel network, but it must be stated and interpreted, not left implicit."
+ }
+}

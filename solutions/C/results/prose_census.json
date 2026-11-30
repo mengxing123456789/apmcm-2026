@@ -1,0 +1,4514 @@
+{
+ "buckets": {
+  "prose_distinct": 562,
+  "claim": 137,
+  "non_claim": 425,
+  "non_claim_in_tab": 145,
+  "non_claim_ci": 1,
+  "non_claim_ci_in_tab": 1,
+  "claim_only_prose": 45,
+  "repeated": 117,
+  "repeated_non_claim": 96,
+  "ceiling_del_tab_dupes": 417,
+  "ceiling_del_ci": 561,
+  "ceiling_del_both": 561
+ },
+ "rows": [
+  {
+   "tok": "1",
+   "n": 30,
+   "claim": false,
+   "in_tab": true,
+   "ci": 3,
+   "fig": true
+  },
+  {
+   "tok": "4",
+   "n": 20,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "2",
+   "n": 16,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "139",
+   "n": 13,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "20",
+   "n": 13,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "108",
+   "n": 10,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "40",
+   "n": 10,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "256",
+   "n": 9,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "5",
+   "n": 9,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "50",
+   "n": 9,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "95",
+   "n": 9,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "10",
+   "n": 8,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "24",
+   "n": 8,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "100",
+   "n": 7,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "3",
+   "n": 7,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.2",
+   "n": 6,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.456",
+   "n": 6,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "150",
+   "n": 6,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "44",
+   "n": 6,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "7",
+   "n": 6,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "8",
+   "n": 6,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.5",
+   "n": 5,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.7",
+   "n": 5,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.70",
+   "n": 5,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.000",
+   "n": 5,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "18",
+   "n": 5,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "47",
+   "n": 5,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "200",
+   "n": 4,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "278",
+   "n": 4,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "33",
+   "n": 4,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0",
+   "n": 3,
+   "claim": true,
+   "in_tab": true,
+   "ci": 2,
+   "fig": true
+  },
+  {
+   "tok": "0.383",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.546",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.548",
+   "n": 3,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.676",
+   "n": 3,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.76",
+   "n": 3,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "01",
+   "n": 3,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "11",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "128",
+   "n": 3,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "16",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "21",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "29",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "45",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "54",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "6.02",
+   "n": 3,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "64",
+   "n": 3,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "80",
+   "n": 3,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "9",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "90",
+   "n": 3,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.002",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0073",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0348",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.040",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.051",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0629",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.133",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.145",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.19",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.222",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.276",
+   "n": 2,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.356",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.394",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.505",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.556",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.566",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.598",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.6",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.60",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.606",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.630",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.646",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.687",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.710",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.719",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.8",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.808",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.881",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.95",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.950",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "04",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.5",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.6",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.76",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.88",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "12.14",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "134.2",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "14",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "14.70",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "16.65",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "17",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "173.8",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "19",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "2.27",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2.52",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2.91",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "20.54",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2002",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "23",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "24.88",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "28",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "300",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "36",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "38",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "39.14",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "42.8",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "48",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "5.0",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "5.82",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "58",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "6",
+   "n": 2,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "60",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "65",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "7.17",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "74",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "8.69",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "84",
+   "n": 2,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "9.84",
+   "n": 2,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0009",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0013",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0015",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0016",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0023",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0029",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0038",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0042",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0049",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.005",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0079",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0088",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.009",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.01",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.010",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0105",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0107",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0130",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0139",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0145",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0159",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0173",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.024",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.026",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0264",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0315",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.036",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.037",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0398",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.047",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.049",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.05",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.0538",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0612",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.063",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0631",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.068",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0717",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.073",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0761",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.077",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.087",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.089",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.091",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.0911",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.098",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.10",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.101",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.106",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.116",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.1164",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.119",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.125",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.126",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.132",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.147",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.1482",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.15",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "0.173",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.176",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.182",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.187",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.189",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.210",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.214",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.2247",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.235",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.240",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.244",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.250",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.252",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.264",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.277",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.28",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.282",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.283",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.299",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.30",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.300",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.306",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.329",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.33",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.333",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.339",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.340",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.344",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.347",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.355",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.367",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.371",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.389",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.390",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.395",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.397",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.400",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.411",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.417",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.426",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.43",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.439",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.452",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.453",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.46",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.467",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.468",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.47",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.478",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.50",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.502",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.527",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.537",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.538",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.539",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.543",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.547",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.552",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.553",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.555",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.558",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.567",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.57",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.573",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.576",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.58",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.591",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.592",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.596",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.597",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.611",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.633",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.645",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.66",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.664",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.670",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.677",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.689",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.698",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.701",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.702",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.704",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.705",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.708",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.730",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.739",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.748",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.75",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.758",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.763",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.771",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.791",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.806",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.812",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.813",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.82",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.826",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.827",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.828",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.829",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.831",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.832",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.838",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.841",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.844",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.85",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.869",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.875",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.884",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.886",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.915",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.934",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.941",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.970",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.974",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.988",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "0.9968",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "000",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "02",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "03",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "05",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.028",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.075",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.094",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.10",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.109",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.134",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.144",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.19",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.23",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.24",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.245",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.26",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.27",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.28",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.283",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.32",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.439",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.456",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.571",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.58",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.63",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.649",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.67",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.7",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.821",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1.848",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "10.18",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "10.2",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "10.39",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "10.73",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "106.2",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "108.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1081",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1083",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1087",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "11.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "11.19",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1108",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "111",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "111.7",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "116.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "12",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "12.08",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "12.28",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "12.9",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "120.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "121",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "121.5",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "124.4",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "124.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "124.9",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "129.9",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "13",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "13.44",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "130",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "130.4",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "134.8",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "137.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "137.9",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "139.3",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "14.12",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "14.4",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "14.72",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "143.3",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "143.7",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "145.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "146.1",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "146.9",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "147.0",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "147.6",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "147.9",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "148.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1492",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "15",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "15.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "15.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "152.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "155.2",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "159.8",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "16.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "16.19",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "17.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "178.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "18.13",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "180.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "181",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "185.70",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "186.6",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "19.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1977",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "1993",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2.10",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2.65",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2.689",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2.74",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2.8",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2.89",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "20.8",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2000",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2005",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2007",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2009",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2010",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2011",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2012",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2015",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2019",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2020",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2024",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "2035",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "205",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "21.7",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "218",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "22",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "22.33",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "23.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "230.3",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "24.5",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "24.50",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "245",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "246",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "259",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "26.42",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "260",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "267",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "27",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "270",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "274.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "287.0",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "29.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "292",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "298.0",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.11",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.13",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.22",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.43",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.53",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.65",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.69",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.72",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.74",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.85",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "3.95",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "30",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "31",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "32",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "328.8",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "343",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "35",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "35.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "350",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "351",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "36.03",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "36.12",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "36.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "366.746",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "366.768",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "37.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "37.71",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "38.8",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "39",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "4.0",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "4.13",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "4.2",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "4.45",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "4.46",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "4.73",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "4.979",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "41.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "42.7",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "435.05",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "44.6",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "45.09",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "46.6",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "47.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "49",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "5.28",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "5.35",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "5.83",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "5.90",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "50.8",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "500",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "502.64",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "52",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "52.8",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "521.71",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "53.8",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "531.19",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "54.8",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "55.97",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "56",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "56.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "56.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "57.1",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "6.19",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "6.40",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "6.43",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "6.67",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "6.89",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "60.4",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "600.6",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "61.6",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "6195.06",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "620",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "63",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "63.6",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "64.7",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "64.75",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "65.0",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "65.9",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "658.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "66.7",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "67.59",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "69.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "69.84",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "7.1",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "7.46",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "7.461",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "7.47",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "7.49",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "7.54",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "7.75",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "70.6",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "72",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "72.2",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "73",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "74.27",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "75.6",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "76",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "78",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "78.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "8.4",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "8.686",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "8.77",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "8.78",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "82.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "82.2",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "829.5",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "83.6",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "831.0",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "85.3",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "855",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "86.7",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "869",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "87",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "87.0",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": true
+  },
+  {
+   "tok": "87.4",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "87.47",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "89.9",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "9.14",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "9.48",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "9.64",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "9.71",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "90.60",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "900",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "91.2",
+   "n": 1,
+   "claim": true,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "91.7",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "916.0",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "93.6",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "94.7",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "95.0",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "95.8",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "97",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "98.6",
+   "n": 1,
+   "claim": false,
+   "in_tab": true,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "98.83",
+   "n": 1,
+   "claim": true,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  },
+  {
+   "tok": "99",
+   "n": 1,
+   "claim": false,
+   "in_tab": false,
+   "ci": 0,
+   "fig": false
+  }
+ ]
+}

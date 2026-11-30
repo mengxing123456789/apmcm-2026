@@ -1,0 +1,204 @@
+{
+  "archives": [
+    {
+      "year": "2015",
+      "archive": "1573542566140214.rar",
+      "bytes": 187353
+    },
+    {
+      "year": "2016",
+      "archive": "1573541917874946.rar",
+      "bytes": 12935587
+    },
+    {
+      "year": "2017",
+      "archive": "1573541692659529.rar",
+      "bytes": 1650032
+    },
+    {
+      "year": "2018",
+      "archive": "1573540974838506.rar",
+      "bytes": 9795041
+    },
+    {
+      "year": "2019",
+      "archive": "2019 APMCM Problems.zip",
+      "bytes": 135057960
+    },
+    {
+      "year": "2020",
+      "archive": "2020 APMCM Problems.zip",
+      "bytes": 1612253
+    },
+    {
+      "year": "2021",
+      "archive": "1637791388386652.zip",
+      "bytes": 10394173
+    },
+    {
+      "year": "2022",
+      "archive": "2022 APMCM Problems.zip",
+      "bytes": 6979454
+    },
+    {
+      "year": "2022.1",
+      "archive": "2022.1 APMCM Problems.zip",
+      "bytes": 3710629
+    },
+    {
+      "year": "2023",
+      "archive": "1700689829899184.zip",
+      "bytes": 12037882
+    },
+    {
+      "year": "2023.5",
+      "archive": "1701857067649008.zip",
+      "bytes": 13817849
+    },
+    {
+      "year": "2024",
+      "archive": "1720084668476898.zip",
+      "bytes": 39690070
+    },
+    {
+      "year": "2024.1",
+      "archive": "1732111242440930.zip",
+      "bytes": 14956630
+    },
+    {
+      "year": "2026",
+      "archive": "1781249646426268.zip",
+      "bytes": 3033548
+    }
+  ],
+  "problems": [
+    {
+      "file": "2015/Problem A.pdf",
+      "bytes": 54444
+    },
+    {
+      "file": "2015/Problem B.pdf",
+      "bytes": 58836
+    },
+    {
+      "file": "2015/Problem C.pdf",
+      "bytes": 79554
+    },
+    {
+      "file": "2017/Problem A.pdf",
+      "bytes": 65255
+    },
+    {
+      "file": "2017/Problem B.pdf",
+      "bytes": 324993
+    },
+    {
+      "file": "2018/2018 APMCM Problem A.pdf",
+      "bytes": 225344
+    },
+    {
+      "file": "2018/2018 APMCM Problem B.pdf",
+      "bytes": 13505
+    },
+    {
+      "file": "2019/2019 APMCM Problem A.pdf",
+      "bytes": 811204
+    },
+    {
+      "file": "2019/2019 APMCM Problem B.pdf",
+      "bytes": 112111
+    },
+    {
+      "file": "2020/2020 APMCM Problem A.pdf",
+      "bytes": 228594
+    },
+    {
+      "file": "2020/2020 APMCM Problem B.pdf",
+      "bytes": 92241
+    },
+    {
+      "file": "2021/2021 APMCM Problem A.pdf",
+      "bytes": 517626
+    },
+    {
+      "file": "2021/2021 APMCM Problem B.pdf",
+      "bytes": 500907
+    },
+    {
+      "file": "2021/2021 APMCM Problem C.pdf",
+      "bytes": 84348
+    },
+    {
+      "file": "2022/2022 APMCM Problem A.pdf",
+      "bytes": 1458479
+    },
+    {
+      "file": "2022/2022 APMCM Problem B.pdf",
+      "bytes": 841927
+    },
+    {
+      "file": "2022/2022 APMCM Problem C.pdf",
+      "bytes": 728309
+    },
+    {
+      "file": "2022-1/2022 APMCM Problem D.pdf",
+      "bytes": 670867
+    },
+    {
+      "file": "2022-1/2022 APMCM Problem E.pdf",
+      "bytes": 671199
+    },
+    {
+      "file": "2023/2023 APMCM Problem A.pdf",
+      "bytes": 8435211
+    },
+    {
+      "file": "2023/2023 APMCM Problem B.pdf",
+      "bytes": 1292035
+    },
+    {
+      "file": "2023/2023 APMCM Problem C.pdf",
+      "bytes": 108070
+    },
+    {
+      "file": "2024/2024 APMCM Problem A.pdf",
+      "bytes": 408186
+    },
+    {
+      "file": "2024/2024 APMCM Problem B.pdf",
+      "bytes": 209000
+    },
+    {
+      "file": "2024/2024 APMCM Problem C.pdf",
+      "bytes": 1177091
+    },
+    {
+      "file": "2024-1/2024 APMCM Problem A.pdf",
+      "bytes": 1308686
+    },
+    {
+      "file": "2024-1/2024 APMCM Problem B.pdf",
+      "bytes": 961787
+    },
+    {
+      "file": "2024-1/2024 APMCM Problem C.pdf",
+      "bytes": 2506185
+    },
+    {
+      "file": "2024-1/2024 APMCM Problem D.pdf",
+      "bytes": 330763
+    },
+    {
+      "file": "2026/2026 APMCM Problem A.pdf",
+      "bytes": 286213
+    },
+    {
+      "file": "2026/2026 APMCM Problem B.pdf",
+      "bytes": 237132
+    },
+    {
+      "file": "2026/2026 APMCM Problem C.pdf",
+      "bytes": 1200375
+    }
+  ]
+}

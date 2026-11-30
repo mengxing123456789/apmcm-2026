@@ -1,0 +1,13 @@
+{
+  "population": {
+    "total_dist_million": 7.799,
+    "coverage": 0.729,
+    "min_zone_cov": 0.641
+  },
+  "exposure_weighted": {
+    "total_dist_million": 2.176,
+    "coverage": 0.775,
+    "min_zone_cov": 0.651,
+    "shared_sites": 6
+  }
+}

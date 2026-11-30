@@ -1,0 +1,678 @@
+{
+ "n_docs": 19,
+ "docs": [
+  {
+   "txt": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2017\\2017 APMCM Problems\\2017 APMCM Essay format and submission specifications.pdf",
+   "chars": 4569,
+   "sha256": "be7cb6e27d2f77bff2f887eafcd9d5940e7abbc4015969c6677f7e1c82e3f49b"
+  },
+  {
+   "txt": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2018\\2018 APMCM Problems\\2018 APMCM Essay format and submission specifications.pdf",
+   "chars": 4337,
+   "sha256": "872d5e6ef88099561d72a7fe1db21434c64c3c9754907e6bbf0adbd22be849f0"
+  },
+  {
+   "txt": "2018_APMCM_Notice.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2018\\2018 APMCM Problems\\2018 APMCM Notice.pdf",
+   "chars": 3436,
+   "sha256": "1bbea3308ae783f94062dd0b8572a2444efe5aad8fd6e0feb9cb1c30332551c7"
+  },
+  {
+   "txt": "2019_APMCM_Essay_format_and_submission_specifications.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2019\\2019 APMCM Problems\\2019 APMCM Essay format and submission specifications.pdf",
+   "chars": 4543,
+   "sha256": "ffb101a368181b97cf57841394aeac3f3a2aaeed421e88846aeac9403d4941a8"
+  },
+  {
+   "txt": "2019_APMCM_Notice.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2019\\2019 APMCM Problems\\2019 APMCM Notice.pdf",
+   "chars": 3607,
+   "sha256": "13d60ac23c730bb88c9676c2e2e1eef2fe95a52973acbbfaeca70142a6f9ce55"
+  },
+  {
+   "txt": "2020_APMCM_Essay_format_and_submission_specifications.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2020\\2020 APMCM Problems\\2020 APMCM Paper template and format\\2020 APMCM Essay format and submission specifications.pdf",
+   "chars": 4632,
+   "sha256": "41a057ac1a40d9ce3b6fa40e946f1ebde405796d4edf530b606248a2b719f189"
+  },
+  {
+   "txt": "2021_APMCM_Essay_format_and_submission_specifications.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2021\\2021 APMCM Problems\\2021 APMCM Paper template and format\\2021 APMCM Essay format and submission specifications.pdf",
+   "chars": 4430,
+   "sha256": "aadb2fb99661bde98e33f415934ec0c1f5a877f77a94ba88c9ec6f15e6249984"
+  },
+  {
+   "txt": "2021年第十一届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2021\\2021 APMCM Problems\\2021年第十一届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.pdf",
+   "chars": 1338,
+   "sha256": "24cda567947d5391388c6421b07106c93c1e3ea0b476bcc27a48236d3e9dabc2"
+  },
+  {
+   "txt": "2022_APMCM_Essay_format_and_submission_specifications.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2022\\2022 APMCM Problems\\2022 APMCM Paper template and format\\2022 APMCM Essay format and submission specifications.pdf",
+   "chars": 4431,
+   "sha256": "96d497ad7ab3b26e1374a8651e67b5e918b277ca00a53fe0633cf02032f33f81"
+  },
+  {
+   "txt": "2022年APMCM参赛纪律和论文提交方式说明.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2022\\2022 APMCM Problems\\2022年APMCM参赛纪律和论文提交方式说明.pdf",
+   "chars": 1745,
+   "sha256": "de0a97e0832d171a936a43e62955e7b077b560cbdf397866e033a8c404f5275d"
+  },
+  {
+   "txt": "2022_APMCM_Essay_format_and_submission_specifications.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2022.1\\202201 APMCM Problems\\2022 APMCM Paper template and format\\2022 APMCM Essay format and submission specifications.pdf",
+   "chars": 4417,
+   "sha256": "8b157b22bef0d1e1eb6eddf8ad334269e7fba0689734119b5b2c3a8917b56c68"
+  },
+  {
+   "txt": "2022年APMCM参赛纪律和论文提交方式说明.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2022.1\\202201 APMCM Problems\\2022年APMCM参赛纪律和论文提交方式说明.pdf",
+   "chars": 1723,
+   "sha256": "1309b92e99df97019df4e0e799c1d3b723c5ebf395b4c7932aa694e06db06b61"
+  },
+  {
+   "txt": "2023_APMCM_Essay_format_and_submission_specifications.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2023\\2023 APMCM Problems\\APMCM2023 论文提交规范、论文模板、承诺书\\2023 APMCM Essay format and submission specifications.pdf",
+   "chars": 4431,
+   "sha256": "b5874bd097d73acc9a5e7e702efb903ac88b3e73cf7c01a67af0f67ada836ea0"
+  },
+  {
+   "txt": "2023年第十三届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2023\\2023 APMCM Problems\\APMCM2023 论文提交规范、论文模板、承诺书\\2023年第十三届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.pdf",
+   "chars": 1821,
+   "sha256": "03b36cd793730398cf96edf93850973575b0ad32bde4240ad8beffa2f2844f6d"
+  },
+  {
+   "txt": "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2023.5\\2023 APMCM  Wuyue Cup Problems\\APMCM2023 论文提交规范、论文模板、承诺书\\2023 APMCM Wuyue Cup Essay format and submission specifications.pdf",
+   "chars": 4112,
+   "sha256": "21eeb3aac522120a4140e6a3926d272544e68ff9558a324cac4d35a9b6aa1f1c"
+  },
+  {
+   "txt": "2023年APMCM量子计算数学建模挑战赛参赛纪律和论文提交方式说明.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2023.5\\2023 APMCM  Wuyue Cup Problems\\APMCM2023 论文提交规范、论文模板、承诺书\\2023年APMCM量子计算数学建模挑战赛参赛纪律和论文提交方式说明.pdf",
+   "chars": 1813,
+   "sha256": "0bac0a54a30cc8061a88d5c6dc2b58af677f0baa1a65dd186083a07d910009b5"
+  },
+  {
+   "txt": "2024年第十四届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2024\\2024年第十四届APMCM亚太地区大学生数学建模竞赛_ver2\\参赛纪律、论文提交方式、承诺书及论文模板\\2024年第十四届APMCM亚太地区大学生数学建模竞赛（中文赛项）参赛纪律和论文提交方式说明.pdf",
+   "chars": 1758,
+   "sha256": "62302afe86c446e6f43b2e0f638c56bd345ed420d72d7df990746117861dbfd7"
+  },
+  {
+   "txt": "2026年第十六届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt",
+   "src": "<workspace>\\APMCM-PROBLEMS\\_extracted\\2026\\2026年第十六届APMCM 亚太地区大学生数学建模竞赛（中文赛项）赛题发布\\参赛纪律、论文提交方式、承诺书及论文模板\\2026年第十六届APMCM亚太地区大学生数学建模竞赛（中文赛项）参赛纪律和论文提交方式说明.pdf",
+   "chars": 1603,
+   "sha256": "01c1949044dfdfdb977f5ba6010e31c8fe414991b0f4fcd94c13b86ced3be45d"
+  },
+  {
+   "txt": null,
+   "src": "<workspace>\\APMCM2026\\refs\\apmcm2026_rules.pdf",
+   "chars": 0,
+   "sha256": null,
+   "note": "6-page scanned PDF, text layer empty; read as rendered PNG images (pdftoppm -r 110) and transcribed by the assistant"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "C1-cycle",
+   "name": "竞赛时长与提交时点",
+   "why": "时间预算是所有后续决策的上游；题面拿到的时间点决定还能不能跑训练。",
+   "pattern": "begins at .*?ends at|竞赛时间|比赛时间|时长|4 days|lasts for|北京时间",
+   "n_hits": 4,
+   "files": [
+    "2018_APMCM_Notice.txt",
+    "2019_APMCM_Notice.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2018_APMCM_Notice.txt",
+     "line": 17,
+     "quote": "1. The contest of 2018 begins at 6AM on Thursday November 22 and ends at 9AM on Monday"
+    },
+    {
+     "file": "2018_APMCM_Notice.txt",
+     "line": 21,
+     "quote": "2. The contest lasts for 4 days. A team may consist of two or three students and is open to all"
+    },
+    {
+     "file": "2019_APMCM_Notice.txt",
+     "line": 17,
+     "quote": "1.The contest of 2019 begins at 6AM on Thursday November 28 and ends at 9AM on Monday"
+    },
+    {
+     "file": "2019_APMCM_Notice.txt",
+     "line": 21,
+     "quote": "2.The contest lasts for 4 days. A team may consist of two or three students and is open to all"
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p3",
+     "transcription": "竞赛题目将在北京时间2026年11月26日（星期四）上午6点公布"
+    }
+   ]
+  },
+  {
+   "id": "C2-choice",
+   "name": "题目选择与错选后果",
+   "why": "选错题号=直接取消资格，这不是内容问题而是流程问题。",
+   "pattern": "choose one from Problem|select the correct number|disqualified|题目号|选择",
+   "n_hits": 28,
+   "files": [
+    "2017_APMCM_Essay_format_and_submission_specifications.txt",
+    "2018_APMCM_Essay_format_and_submission_specifications.txt",
+    "2019_APMCM_Essay_format_and_submission_specifications.txt",
+    "2020_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021年第十一届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2022_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 13,
+     "quote": "number. If the number do not match with your content, you will be disqualified."
+    },
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 142,
+     "quote": "breaking the competition rules and will be disqualified. NO EXCEPTIONS WILL BE"
+    },
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 7,
+     "quote": " The team can choose one from Problem A and Problem B. When you submit the"
+    },
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 11,
+     "quote": "sure to select the correct number. If the number does not match your content, you"
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p3",
+     "transcription": "每个参赛队可以从发布题目中任选一个题目作答"
+    }
+   ]
+  },
+  {
+   "id": "C3-naming",
+   "name": "文件命名与提交物清单",
+   "why": "官方逐字给了命名规则；格式合规手要按这条逐字比。",
+   "pattern": "name of paper is|#\\*\\*\\*|cns\\.pdf|fj\\.(rar|zip)|Support Materials|提交方式|命名",
+   "n_hits": 72,
+   "files": [
+    "2017_APMCM_Essay_format_and_submission_specifications.txt",
+    "2018_APMCM_Essay_format_and_submission_specifications.txt",
+    "2019_APMCM_Essay_format_and_submission_specifications.txt",
+    "2020_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021年第十一届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2022_APMCM_Essay_format_and_submission_specifications.txt",
+    "2022年APMCM参赛纪律和论文提交方式说明.txt",
+    "2023_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt",
+    "2023年APMCM量子计算数学建模挑战赛参赛纪律和论文提交方式说明.txt",
+    "2023年第十三届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2024年第十四届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt",
+    "2026年第十六届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 27,
+     "quote": "image. The name of the signed Control Sheet is \"# *** cns.pdf\" or \"# *** cns.jpg\","
+    },
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 37,
+     "quote": "The name of the supporting materials is \"# *** fj.rar\", or \"# *** fj.zip\", where"
+    },
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 43,
+     "quote": "Sheet is \"A0001cns.pdf\" or \"A0001cns.jpg\", and the supporting material is"
+    },
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 45,
+     "quote": "\"A0001fj.rar\" or \"A0001fj.zip \".You must submit your electronic copy of solution"
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p4",
+     "transcription": "论文的命名格式为：题号+参赛编号。例：Apmcm2600001；承诺书命名：题号+参赛编号+cns；支撑材料：题号+参赛编号+fj，格式 rar/zip"
+    }
+   ]
+  },
+  {
+   "id": "C4-frontmatter",
+   "name": "第一页摘要、第二页目录",
+   "why": "官方明写页序，是 R-W11 的依据；错序在评审第一条就掉分。",
+   "pattern": "first page of the solution paper is the summary|second page is the directory|摘要|目录页",
+   "n_hits": 26,
+   "files": [
+    "2018_APMCM_Essay_format_and_submission_specifications.txt",
+    "2019_APMCM_Essay_format_and_submission_specifications.txt",
+    "2020_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021年第十一届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2022_APMCM_Essay_format_and_submission_specifications.txt",
+    "2022年APMCM参赛纪律和论文提交方式说明.txt",
+    "2023_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt",
+    "2023年APMCM量子计算数学建模挑战赛参赛纪律和论文提交方式说明.txt",
+    "2023年第十三届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2024年第十四届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt",
+    "2026年第十六届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 57,
+     "quote": " The first page of the solution paper is the summary page (usually one page), and"
+    },
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 59,
+     "quote": "the second page is the directory page, and the content page starts after the"
+    },
+    {
+     "file": "2019_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 57,
+     "quote": "l   The first page of the solution paper is the summary page (usually one page), and"
+    },
+    {
+     "file": "2019_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 59,
+     "quote": "the second page is the directory page, and the content page starts after the directory"
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p3",
+     "transcription": "摘要页要作为论文的第一页"
+    },
+    {
+     "page": "p4",
+     "transcription": "除了摘要页以外每篇论文还需要包括以下的部分：问题重述、模型假设、符号说明、模型评价、模型分析、参考文献、附录等"
+    }
+   ]
+  },
+  {
+   "id": "C5-header",
+   "name": "页眉只能有队号与页码",
+   "why": "泄露学校/姓名=违反匿名；这条是硬性的，不是风格问题。",
+   "pattern": "header of the solution paper should only contain team number|Team Aapmcm|页眉",
+   "n_hits": 9,
+   "files": [
+    "2018_APMCM_Essay_format_and_submission_specifications.txt",
+    "2019_APMCM_Essay_format_and_submission_specifications.txt",
+    "2020_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021_APMCM_Essay_format_and_submission_specifications.txt",
+    "2022_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 65,
+     "quote": " The header of the solution paper should only contain team number and page"
+    },
+    {
+     "file": "2019_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 65,
+     "quote": "l   The header of the solution paper should only contain team number and page"
+    },
+    {
+     "file": "2020_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 65,
+     "quote": "l   The header of the solution paper should only contain team number and page"
+    },
+    {
+     "file": "2021_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 57,
+     "quote": "l   The header of the solution paper should only contain team number and page"
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p4",
+     "transcription": "解决方案的每一页的顶部都需要有参赛队的参赛编号以及页码……Team#apmcm2600001Page10of20；成员名单、指导教师名单以及学校名称均不能出现在解决方案的任何一页上"
+    }
+   ]
+  },
+  {
+   "id": "C6-pagelimit",
+   "name": "正文页数与字号",
+   "why": "超页或字号不合规=不符合规范=取消资格（官方原话 unconditionally disqualified）。",
+   "pattern": "size of font|controlled within \\d+ pages|appendix is no limit|页数|字号|正文",
+   "n_hits": 29,
+   "files": [
+    "2018_APMCM_Essay_format_and_submission_specifications.txt",
+    "2019_APMCM_Essay_format_and_submission_specifications.txt",
+    "2020_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021年第十一届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2022_APMCM_Essay_format_and_submission_specifications.txt",
+    "2022年APMCM参赛纪律和论文提交方式说明.txt",
+    "2023_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt",
+    "2023年APMCM量子计算数学建模挑战赛参赛纪律和论文提交方式说明.txt",
+    "2023年第十三届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2024年第十四届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt",
+    "2026年第十六届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 77,
+     "quote": "in fonts, the size of font is usually 11 or 12. The solution paper must be written in"
+    },
+    {
+     "file": "2019_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 77,
+     "quote": "in fonts, the size of font is usually 11 or 12. The solution paper must be written in"
+    },
+    {
+     "file": "2019_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 83,
+     "quote": "within 30 pages, the appendix is no limit)."
+    },
+    {
+     "file": "2020_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 77,
+     "quote": "in fonts, the size of font is usually 11 or 12. The solution paper must be written in"
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p4",
+     "transcription": "字号一般为11或12"
+    }
+   ]
+  },
+  {
+   "id": "C7-english",
+   "name": "全英文、正文不得出现中文",
+   "why": "官方对中文字符的禁令精确到图表；R-V03 的 zero-CJK 硬检查由此而来。",
+   "pattern": "must be written in English|no Chinese word|英文",
+   "n_hits": 14,
+   "files": [
+    "2017_APMCM_Essay_format_and_submission_specifications.txt",
+    "2018_APMCM_Essay_format_and_submission_specifications.txt",
+    "2018_APMCM_Notice.txt",
+    "2019_APMCM_Essay_format_and_submission_specifications.txt",
+    "2019_APMCM_Notice.txt",
+    "2020_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021年第十一届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2022_APMCM_Essay_format_and_submission_specifications.txt",
+    "2022年APMCM参赛纪律和论文提交方式说明.txt",
+    "2023_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt",
+    "2023年APMCM量子计算数学建模挑战赛参赛纪律和论文提交方式说明.txt",
+    "2023年第十三届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 75,
+     "quote": "and no Chinese word should be found in the main body of the solution paper, the"
+    },
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 79,
+     "quote": "English, and no Chinese word should be found in the main body of the solution"
+    },
+    {
+     "file": "2018_APMCM_Notice.txt",
+     "line": 65,
+     "quote": "Solution Paper. And the Solution Paper must be written in English."
+    },
+    {
+     "file": "2019_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 79,
+     "quote": "English, and no Chinese word should be found in the main body of the solution"
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p4",
+     "transcription": "论文需按规范的格式用英文书写"
+    }
+   ]
+  },
+  {
+   "id": "C8-refs",
+   "name": "参考文献格式与方括号编号",
+   "why": "官方给了 [M]/[J] 与访问日期的格式范例，照抄即可满分，不照抄即扣分。",
+   "pattern": "square brackets reference number|\\[ID\\]|references in the form|参考文献|引用",
+   "n_hits": 32,
+   "files": [
+    "2017_APMCM_Essay_format_and_submission_specifications.txt",
+    "2018_APMCM_Essay_format_and_submission_specifications.txt",
+    "2019_APMCM_Essay_format_and_submission_specifications.txt",
+    "2020_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021_APMCM_Essay_format_and_submission_specifications.txt",
+    "2022_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 89,
+     "quote": "should be in square brackets reference number, such as [1] [3], etc .; cited books"
+    },
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 100,
+     "quote": "i. [ID] Author, Title, Place of Publication: Press, Year of publication."
+    },
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 108,
+     "quote": "i. [ID] author, paper name, magazine name, volume number: starting and ending"
+    },
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 118,
+     "quote": "i. [ID] author, resource title, web site, visit time (year, month, day)."
+    }
+   ],
+   "status": "verified",
+   "note": null
+  },
+  {
+   "id": "C9-appendix",
+   "name": "附录须列出软件名与全部源码",
+   "why": "这是评审会翻的地方；附录无源码=无法复核结果，一等奖论文普遍给齐。",
+   "pattern": "name of the software|all computer source code|source code for|codes? used|附录|源代码",
+   "n_hits": 16,
+   "files": [
+    "2017_APMCM_Essay_format_and_submission_specifications.txt",
+    "2018_APMCM_Essay_format_and_submission_specifications.txt",
+    "2019_APMCM_Essay_format_and_submission_specifications.txt",
+    "2020_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021_APMCM_Essay_format_and_submission_specifications.txt",
+    "2022_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 122,
+     "quote": "     In the appendices, you should provide the name of the software which you use"
+    },
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 124,
+     "quote": "and all computer source code (if you have). At the same time, the team should"
+    },
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 126,
+     "quote": " In the appendix, you should provide the name of the software which you use and"
+    },
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 128,
+     "quote": "all computer source code (if you have). At the same time, the team should reserve"
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p5",
+     "transcription": "如果有自己编写的程序，虽然按照论文格式要求，程序必须放入正文附录，但源程序仍然要以支撑材料的形式提供"
+    }
+   ]
+  },
+  {
+   "id": "C10-award-ratio",
+   "name": "奖项比例",
+   "why": "决定策略：一等奖 5% 意味着'没硬伤'并不够，必须有一处超出平均水平的东西。",
+   "pattern": "about 5%, 15%, 25%|first, second, third prize|一等奖|获奖比例",
+   "n_hits": 4,
+   "files": [
+    "2018_APMCM_Notice.txt",
+    "2019_APMCM_Notice.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2018_APMCM_Notice.txt",
+     "line": 50,
+     "quote": "education. The Organizing Committee will determine the number of first, second, third prize based"
+    },
+    {
+     "file": "2018_APMCM_Notice.txt",
+     "line": 52,
+     "quote": "on the registration condition (about 5%, 15%, 25% of the total number of successful participating"
+    },
+    {
+     "file": "2019_APMCM_Notice.txt",
+     "line": 45,
+     "quote": "education. The Organizing Committee will determine the number of first, second, third prize based"
+    },
+    {
+     "file": "2019_APMCM_Notice.txt",
+     "line": 47,
+     "quote": "on the registration condition (about 5%, 15%, 25% of the total number of successful participating"
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p5",
+     "transcription": "论文将被评定为 Successful Participant / Third Prize / Second Prize / First Prize / Innovation Prize 几个等级"
+    },
+    {
+     "page": "p6",
+     "transcription": "表1：创新奖 1000元/队 每题2队；一等奖 5%；二等奖 15%；三等奖 25%；成功参赛奖 比例留空"
+    }
+   ]
+  },
+  {
+   "id": "C11-disqualify",
+   "name": "违规即无条件取消资格",
+   "why": "把格式项从'建议'升级为'红线'的唯一依据；也是评审小队每条 FAIL 的定性依据。",
+   "pattern": "unconditionally disqualified|breaking the competition rules|取消|违规",
+   "n_hits": 20,
+   "files": [
+    "2017_APMCM_Essay_format_and_submission_specifications.txt",
+    "2018_APMCM_Essay_format_and_submission_specifications.txt",
+    "2019_APMCM_Essay_format_and_submission_specifications.txt",
+    "2020_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021_APMCM_Essay_format_and_submission_specifications.txt",
+    "2021年第十一届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2022_APMCM_Essay_format_and_submission_specifications.txt",
+    "2022年APMCM参赛纪律和论文提交方式说明.txt",
+    "2023_APMCM_Essay_format_and_submission_specifications.txt",
+    "2023_APMCM_Wuyue_Cup_Essay_format_and_submission_specificati.txt",
+    "2023年APMCM量子计算数学建模挑战赛参赛纪律和论文提交方式说明.txt",
+    "2023年第十三届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.txt",
+    "2024年第十四届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt",
+    "2026年第十六届APMCM亚太地区大学生数学建模竞赛_中文赛项_参赛纪律和论文提交方式说明.txt"
+   ],
+   "evidence": [
+    {
+     "file": "2017_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 142,
+     "quote": "breaking the competition rules and will be disqualified. NO EXCEPTIONS WILL BE"
+    },
+    {
+     "file": "2018_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 146,
+     "quote": "breaking the competition rules and unconditionally disqualified."
+    },
+    {
+     "file": "2019_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 148,
+     "quote": "breaking the competition rules and unconditionally disqualified."
+    },
+    {
+     "file": "2020_APMCM_Essay_format_and_submission_specifications.txt",
+     "line": 148,
+     "quote": "breaking the competition rules and unconditionally disqualified."
+    }
+   ],
+   "status": "verified",
+   "note": "2026 条款以扫描件转录形式引用（该 PDF 无文本层），转录内容可打开 _e2e/rule_pg-*.png 逐字核对",
+   "evidence_2026_scanned": [
+    {
+     "page": "p4",
+     "transcription": "任何不遵守以上规则的参赛队将被取消参赛资格"
+    },
+    {
+     "page": "p5",
+     "transcription": "论文必须在2026年11月30日上午9点之前提交，否则取消参评资格"
+    }
+   ]
+  },
+  {
+   "id": "C12-ai",
+   "name": "AI 工具使用声明（2026 起）",
+   "why": "CORRECTED: the workspace's earlier claim that APMCM2026 requires an AI-use declaration is NOT supported by the 2026 rules PDF. Pages 3-6 were rendered to PNG and read page by page: no clause mentions AI / 人工智能 / 大模型. The obligation to cite every source exists (p3: 所有引用的资料必须注明出处，如有参赛队未注明引用的内容的出处，将被取消参赛资格), which is the real, citable basis for a declaration sheet — but it is not an AI-specific clause.",
+   "pattern": "\\bA\\.?I\\.?\\b|artificial intelligence|人工智能|ChatGPT|\\bGPT\\b|large language model|大模型|AI\\s*(工具|使用)|\\bAI\\b",
+   "n_hits": 0,
+   "files": [],
+   "evidence": [],
+   "status": "不在官方规则内（2026 版扫描件 p3–p6 逐页读图后未发现 AI 条款）",
+   "note": "2026 扫描件 p3-p6 已逐页读图核对；转录内容可打开 _e2e/rule_pg-3..6.png 逐字复核",
+   "evidence_2026_scanned": [
+    {
+     "page": "p3",
+     "transcription": "（1）参赛队可以利用任何非生命提供的数据和资料——包括计算机，软件，参考书目，网站，书籍等，但是所有引用的资料必须注明出处，如有参赛队未注明引用的内容的出处，将被取消参赛资格。"
+    }
+   ]
+  }
+ ]
+}

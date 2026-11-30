@@ -1,0 +1,38 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Training and solver settings (part A). Values are the ones actually written to the released result files.}
+\label{tab:hyper}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.44\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Setting & Value & Applies to \\
+\midrule
+Patch geometry & $256\times256$ pixels, no overlap; 739 training and 261 validation patches from ten spatial blocks & P1 \\
+Optimiser & AdamW, learning rate $6\times10^{-4}$, weight decay $1\times10^{-4}$, cosine decay to 1\% of the initial rate & P1 \\
+Batch and schedule & Batch 8; at most 40 epochs, early stopping on validation IoU (best epoch between 6 and 38) & P1 \\
+Loss, third arm & Tversky loss with $\alpha=0.7$ on false positives and $\beta=0.3$ on false negatives & P1 \\
+Seeds and architectures & Seeds 2026, 2027, 2028; early-fusion 7-channel model (2,563,833 parameters) and dual-branch cross-attention model (5,382,265 parameters) & P1 \\
+Ensemble & Six checkpoints, equal weights, decision threshold 0.5 & P1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Training and solver settings (part B). Values are the ones actually written to the released result files.}
+\label{tab:hyperb}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.44\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Setting & Value & Applies to \\
+\midrule
+Training cost & 4{,}108~s in total (1.14 GPU-hours) on one RTX 4060 Laptop GPU with 8~GB & P1 \\
+Grade search & Four contiguous grades over 800 equal-frequency score bins; under-estimation penalised four times the over-estimation cost & P2 \\
+Monte Carlo & 100 draws over probability, terrain and threshold uncertainty & P2 \\
+Scene and resampling & 3{,}251.7~km$^2$ common footprint in UTM 49N; area-weighted mean for continuous layers, majority for classes & P3, P4 \\
+Siting solver & Exact $p$-median with $P=10$, circuity factor 1.3, 10~km coverage radius, 30 lognormal demand scenarios ($\sigma=0.15$, clipped to $[0.7,1.4]$) & P5 \\
+\bottomrule
+\end{tabular}
+\end{table}

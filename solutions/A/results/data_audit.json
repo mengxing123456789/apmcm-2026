@@ -1,0 +1,49 @@
+{
+  "n_patches": 1000,
+  "patch_size": 256,
+  "n_channels_sar": 1,
+  "n_channels_optical": 4,
+  "ids": [
+    1001,
+    2000
+  ],
+  "positive_rate": {
+    "mean": 0.18992630004882813,
+    "median": 0.0375518798828125,
+    "p95": 0.972943878173828,
+    "min": 0.0,
+    "max": 0.99993896484375
+  },
+  "all_negative": 15,
+  "above_99": 38,
+  "sar_saturated": {
+    "overall_pct": 7.49078369140625,
+    "flood_pct": 0.0752871573172995,
+    "nonflood_pct": 9.229388240386566
+  },
+  "sar_zero_pct": 0.0460968017578125,
+  "optical_zero_pct": 2.9242675781250003,
+  "label_values": [
+    0,
+    1
+  ],
+  "split": {
+    "val_blocks": 2,
+    "train_idx": 739,
+    "n_train": 739,
+    "n_val": 261,
+    "block_sizes": {
+      "0": 196,
+      "1": 130,
+      "2": 144,
+      "3": 102,
+      "4": 121,
+      "5": 22,
+      "6": 117,
+      "7": 16,
+      "8": 68,
+      "9": 84
+    },
+    "method": "AgglomerativeClustering(ward) on patch-centre lon/lat, 10 blocks, 2 held out"
+  }
+}

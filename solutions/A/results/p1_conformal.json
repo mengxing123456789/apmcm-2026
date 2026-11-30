@@ -1,0 +1,443 @@
+{
+  "n_train": 739,
+  "n_val": 261,
+  "val_blocks": [
+    2,
+    6
+  ],
+  "members_used": [
+    "p1_probs_dual_concat_s2026.npz",
+    "p1_probs_dual_concat_s2027.npz",
+    "p1_probs_dual_concat_s2028.npz",
+    "p1_probs_dual_cross_s2026.npz",
+    "p1_probs_dual_cross_s2027.npz",
+    "p1_probs_dual_cross_s2028.npz",
+    "p1_probs_early7_s2026.npz",
+    "p1_probs_early7_s2027.npz",
+    "p1_probs_early7_s2028.npz"
+  ],
+  "calibration": {
+    "a": -1938.5823,
+    "b": 1.093077,
+    "formula": "true_px = a + b * soft_px",
+    "fitted_on": "739 train blocks"
+  },
+  "levels": [
+    0.8,
+    0.9,
+    0.95
+  ],
+  "predictors": {
+    "soft": {
+      "80": {
+        "level": 0.8,
+        "q": 1.486485,
+        "coverage": 0.7931,
+        "coverage_gap": -0.0069,
+        "mean_width_px": 43836.55,
+        "mean_rel_width": 4.1964,
+        "n": 261
+      },
+      "90": {
+        "level": 0.9,
+        "q": 1.963289,
+        "coverage": 0.8506,
+        "coverage_gap": -0.0494,
+        "mean_width_px": 72956.95,
+        "mean_rel_width": 6.984,
+        "n": 261
+      },
+      "95": {
+        "level": 0.95,
+        "q": 2.40588,
+        "coverage": 0.8697,
+        "coverage_gap": -0.0803,
+        "mean_width_px": 114915.97,
+        "mean_rel_width": 11.0006,
+        "n": 261
+      },
+      "normal_approx_90": {
+        "z": 1.645,
+        "sigma_log": 1.0383,
+        "coverage": 0.8276,
+        "mean_rel_width": 5.3376,
+        "note": "Gaussian 90% on the same score; not distribution-free"
+      }
+    },
+    "calibrated": {
+      "80": {
+        "level": 0.8,
+        "q": 0.970551,
+        "coverage": 0.8161,
+        "coverage_gap": 0.0161,
+        "mean_width_px": 21465.35,
+        "mean_rel_width": 2.3845,
+        "n": 261
+      },
+      "90": {
+        "level": 0.9,
+        "q": 1.556618,
+        "coverage": 0.8621,
+        "coverage_gap": -0.0379,
+        "mean_width_px": 43033.84,
+        "mean_rel_width": 4.7804,
+        "n": 261
+      },
+      "95": {
+        "level": 0.95,
+        "q": 3.941582,
+        "coverage": 0.9272,
+        "coverage_gap": -0.0228,
+        "mean_width_px": 488846.49,
+        "mean_rel_width": 54.3035,
+        "n": 261
+      },
+      "normal_approx_90": {
+        "z": 1.645,
+        "sigma_log": 1.2699,
+        "coverage": 0.8851,
+        "mean_rel_width": 8.3896,
+        "note": "Gaussian 90% on the same score; not distribution-free"
+      }
+    },
+    "count": {
+      "80": {
+        "level": 0.8,
+        "q": 0.510826,
+        "coverage": 0.7701,
+        "coverage_gap": -0.0299,
+        "mean_width_px": 10108.67,
+        "mean_rel_width": 1.0674,
+        "n": 261
+      },
+      "90": {
+        "level": 0.9,
+        "q": 0.828224,
+        "coverage": 0.8238,
+        "coverage_gap": -0.0762,
+        "mean_width_px": 17555.2,
+        "mean_rel_width": 1.8536,
+        "n": 261
+      },
+      "95": {
+        "level": 0.95,
+        "q": 1.263064,
+        "coverage": 0.8544,
+        "coverage_gap": -0.0956,
+        "mean_width_px": 30832.55,
+        "mean_rel_width": 3.2555,
+        "n": 261
+      },
+      "normal_approx_90": {
+        "z": 1.645,
+        "sigma_log": 0.7357,
+        "coverage": 0.8506,
+        "mean_rel_width": 3.0583,
+        "note": "Gaussian 90% on the same score; not distribution-free"
+      }
+    }
+  },
+  "score": "log-ratio: |log((true+1)/(pred+1))|",
+  "why_log_ratio": "The relative score |pred-true|/true exceeds 1 whenever pred > 2*true, which makes the multiplicative interval unbounded; measured q = 1.8235 at 90% for the calibrated predictor, so that variant is reported as failed and the log-ratio score is used instead.",
+  "relative_score_variant": {
+    "rows": {
+      "soft": {
+        "q90": 6.1377,
+        "upper_bounded": false
+      },
+      "calibrated": {
+        "q90": 1.8235,
+        "upper_bounded": false
+      },
+      "count": {
+        "q90": 0.7217,
+        "upper_bounded": true
+      }
+    },
+    "verdict": "degenerate for calibrated (q > 1) -- see why_log_ratio"
+  },
+  "mondrian_calibrated": {
+    "edges_px": [
+      1064.0,
+      8853.0
+    ],
+    "levels": {
+      "80": {
+        "q_by_tertile": {
+          "0": 1.9723,
+          "1": 0.6727,
+          "2": 0.1564
+        },
+        "coverage": 0.8352,
+        "coverage_gap": 0.0352,
+        "mean_rel_width": 3.152
+      },
+      "90": {
+        "q_by_tertile": {
+          "0": 4.987,
+          "1": 0.8953,
+          "2": 0.3164
+        },
+        "coverage": 0.9464,
+        "coverage_gap": 0.0464,
+        "mean_rel_width": 51.1941
+      },
+      "95": {
+        "q_by_tertile": {
+          "0": 5.6222,
+          "1": 1.2027,
+          "2": 0.5621
+        },
+        "coverage": 0.9655,
+        "coverage_gap": 0.0155,
+        "mean_rel_width": 96.2435
+      }
+    },
+    "note": "per-tertile quantiles on the log-ratio score; tests whether one global quantile suffices"
+  },
+  "coverage_by_pos_rate_90": [
+    {
+      "bucket": "[0,0.01)",
+      "n": 58,
+      "coverage": 0.3966,
+      "mean_rel_width": 5.6408,
+      "mean_true_px": 223.7
+    },
+    {
+      "bucket": "[0.01,0.05)",
+      "n": 81,
+      "coverage": 0.9877,
+      "mean_rel_width": 4.5378,
+      "mean_true_px": 1746.2
+    },
+    {
+      "bucket": "[0.05,0.2)",
+      "n": 69,
+      "coverage": 1.0,
+      "mean_rel_width": 4.5327,
+      "mean_true_px": 6484.6
+    },
+    {
+      "bucket": "[0.2,0.5)",
+      "n": 30,
+      "coverage": 1.0,
+      "mean_rel_width": 4.5321,
+      "mean_true_px": 19765.8
+    },
+    {
+      "bucket": "[0.5,1.0)",
+      "n": 23,
+      "coverage": 1.0,
+      "mean_rel_width": 4.532,
+      "mean_true_px": 52322.8
+    }
+  ],
+  "reportable_regime_90": {
+    "rows": {
+      "0.0": {
+        "cut": 0.0,
+        "n": 261,
+        "share": 1.0,
+        "coverage": 0.8621,
+        "mean_rel_width": 4.7804
+      },
+      "0.005": {
+        "cut": 0.005,
+        "n": 222,
+        "share": 0.8506,
+        "coverage": 0.973,
+        "mean_rel_width": 4.6191
+      },
+      "0.01": {
+        "cut": 0.01,
+        "n": 203,
+        "share": 0.7778,
+        "coverage": 0.9951,
+        "mean_rel_width": 4.5346
+      },
+      "0.02": {
+        "cut": 0.02,
+        "n": 176,
+        "share": 0.6743,
+        "coverage": 1.0,
+        "mean_rel_width": 4.5331
+      },
+      "0.05": {
+        "cut": 0.05,
+        "n": 122,
+        "share": 0.4674,
+        "coverage": 1.0,
+        "mean_rel_width": 4.5325
+      }
+    },
+    "note": "Coverage is measured with the same global quantile; only the evaluation set changes. Above a 1% positive rate the interval holds, below it the patches are not exchangeable and no global quantile can cover them."
+  },
+  "aggregate_level": {
+    "rows": {
+      "1": {
+        "k": 1,
+        "n_train_chunks": 739,
+        "n_val_chunks": 261,
+        "mean_chunk_true_px": 13597.8,
+        "coverage_is_weak": false,
+        "80": {
+          "q": 0.9706,
+          "coverage": 0.8161,
+          "coverage_gap": 0.0161,
+          "mean_rel_width": 2.3845,
+          "mean_width_px": 21465.3
+        },
+        "90": {
+          "q": 1.5566,
+          "coverage": 0.8621,
+          "coverage_gap": -0.0379,
+          "mean_rel_width": 4.7804,
+          "mean_width_px": 43033.8
+        }
+      },
+      "5": {
+        "k": 5,
+        "n_train_chunks": 147,
+        "n_val_chunks": 52,
+        "mean_chunk_true_px": 68327.7,
+        "coverage_is_weak": false,
+        "80": {
+          "q": 0.5678,
+          "coverage": 0.9231,
+          "coverage_gap": 0.1231,
+          "mean_rel_width": 1.1977,
+          "mean_width_px": 57025.4
+        },
+        "90": {
+          "q": 0.871,
+          "coverage": 0.9615,
+          "coverage_gap": 0.0615,
+          "mean_rel_width": 1.9708,
+          "mean_width_px": 93830.6
+        }
+      },
+      "10": {
+        "k": 10,
+        "n_train_chunks": 73,
+        "n_val_chunks": 26,
+        "mean_chunk_true_px": 137535.6,
+        "coverage_is_weak": false,
+        "80": {
+          "q": 0.3673,
+          "coverage": 1.0,
+          "coverage_gap": 0.2,
+          "mean_rel_width": 0.7513,
+          "mean_width_px": 71546.1
+        },
+        "90": {
+          "q": 0.6733,
+          "coverage": 1.0,
+          "coverage_gap": 0.1,
+          "mean_rel_width": 1.4506,
+          "mean_width_px": 138135.0
+        }
+      },
+      "30": {
+        "k": 30,
+        "n_train_chunks": 24,
+        "n_val_chunks": 8,
+        "mean_chunk_true_px": 410412.0,
+        "coverage_is_weak": true,
+        "80": {
+          "q": 0.1605,
+          "coverage": 1.0,
+          "coverage_gap": 0.2,
+          "mean_rel_width": 0.3225,
+          "mean_width_px": 96913.6
+        },
+        "90": {
+          "q": 0.4038,
+          "coverage": 1.0,
+          "coverage_gap": 0.1,
+          "mean_rel_width": 0.8297,
+          "mean_width_px": 249369.6
+        }
+      }
+    },
+    "hengzhou_patch_equivalent": 92,
+    "note": "Chunks formed in index order from the train/val blocks. k is the number of 256x256 patches summed; k = 92 is the patch count that matches the Hengzhou scene's pixel area, so that row is the one that speaks to Problem 3."
+  },
+  "aggregate_montecarlo_90": {
+    "rows": {
+      "30": {
+        "k": 30,
+        "q": 0.2516,
+        "draws": 200,
+        "coverage": 1.0,
+        "coverage_gap": 0.1,
+        "n_train_chunks": 102,
+        "train_stride": 7,
+        "mean_rel_width": 0.5086,
+        "method": "strided train chunks; Monte-Carlo val groups without replacement"
+      },
+      "60": {
+        "k": 60,
+        "q": 0.0983,
+        "draws": 200,
+        "coverage": 1.0,
+        "coverage_gap": 0.1,
+        "n_train_chunks": 46,
+        "train_stride": 15,
+        "mean_rel_width": 0.1968,
+        "method": "strided train chunks; Monte-Carlo val groups without replacement"
+      },
+      "92": {
+        "k": 92,
+        "q": 0.0923,
+        "draws": 200,
+        "coverage": 1.0,
+        "coverage_gap": 0.1,
+        "n_train_chunks": 29,
+        "train_stride": 23,
+        "mean_rel_width": 0.1848,
+        "method": "strided train chunks; Monte-Carlo val groups without replacement"
+      }
+    },
+    "hengzhou_k": 92,
+    "note": "Non-overlapping chunks cannot estimate coverage at k = 92 from 261 patches, so random groups are drawn with replacement across draws. Groups overlap, so the draws are correlated; treat the coverage as a point estimate."
+  },
+  "hengzhou_aggregate_90": {
+    "k": 92,
+    "q": 0.0923,
+    "lo_km2": 14.173,
+    "hi_km2": 17.249,
+    "width_km2": 3.076,
+    "ratio": 1.203,
+    "coverage_mc": 1.0
+  },
+  "hengzhou_transfer": {
+    "point_km2": 15.64,
+    "pixel_m2": 539.93,
+    "intervals": {
+      "80": {
+        "q": 0.9706,
+        "lo_km2": 5.304,
+        "hi_km2": 42.92,
+        "width_km2": 37.615
+      },
+      "90": {
+        "q": 1.5566,
+        "lo_km2": 2.509,
+        "hi_km2": 77.919,
+        "width_km2": 75.411
+      },
+      "95": {
+        "q": 3.9416,
+        "lo_km2": -0.677,
+        "hi_km2": 855.96,
+        "width_km2": 856.637
+      }
+    },
+    "caveat": "Coverage was measured on Dongting Lake 256x256 patches at ~10 m; the Hengzhou scene is one contiguous 2409x2500 raster at 23.46 x 23.01 m. The RATIO is the scale-free part and transfers; pixel-level exchangeability does not. So this interval is a defensible band on the ratio, not a guarantee."
+  },
+  "paper_current": {
+    "wmape": 0.07929034891706407,
+    "mdape": 0.12218441226117902,
+    "note": "wMAPE/MdAPE are point-estimate scores and do not bound a single patch. The conformal interval does, and its coverage is measured rather than assumed."
+  }
+}

@@ -1,0 +1,1192 @@
+{
+  "n_rows": 278,
+  "n_pairs": 139,
+  "response_rates": [
+    {
+      "group": "all",
+      "n": 278,
+      "events": 108,
+      "rate": 0.388489,
+      "lo": 0.333086,
+      "hi": 0.446933
+    },
+    {
+      "group": "call",
+      "n": 139,
+      "events": 90,
+      "rate": 0.647482,
+      "lo": 0.565068,
+      "hi": 0.721964
+    },
+    {
+      "group": "control",
+      "n": 139,
+      "events": 18,
+      "rate": 0.129496,
+      "lo": 0.083506,
+      "hi": 0.195415
+    },
+    {
+      "group": "call_flat",
+      "n": 48,
+      "events": 29,
+      "rate": 0.604167,
+      "lo": 0.463104,
+      "hi": 0.729792
+    },
+    {
+      "group": "call_mod",
+      "n": 33,
+      "events": 21,
+      "rate": 0.636364,
+      "lo": 0.466162,
+      "hi": 0.778128
+    },
+    {
+      "group": "call_tv",
+      "n": 58,
+      "events": 40,
+      "rate": 0.689655,
+      "lo": 0.561969,
+      "hi": 0.793779
+    },
+    {
+      "group": "call_context_commuting",
+      "n": 65,
+      "events": 35,
+      "rate": 0.538462,
+      "lo": 0.418534,
+      "hi": 0.654097
+    },
+    {
+      "group": "call_context_after",
+      "n": 36,
+      "events": 19,
+      "rate": 0.527778,
+      "lo": 0.370059,
+      "hi": 0.68014
+    },
+    {
+      "group": "call_context_searching",
+      "n": 38,
+      "events": 36,
+      "rate": 0.947368,
+      "lo": 0.827145,
+      "hi": 0.985446
+    }
+  ],
+  "mcnemar": [
+    {
+      "outcome": "ResponseYesNo",
+      "n_pairs": 139,
+      "both_yes": 16,
+      "call_only": 74,
+      "control_only": 2,
+      "both_no": 47,
+      "p_call": 0.647482,
+      "p_control": 0.129496,
+      "odds_ratio": 37.0,
+      "or_lo": 11.233854,
+      "or_hi": 180.553628,
+      "risk_ratio": 5.0,
+      "odds_ratio_haldane": 29.8,
+      "cohen_h": 1.133987,
+      "p_exact": 0.0,
+      "p_asymptotic": 0.0
+    },
+    {
+      "outcome": "HeadsUpYesNo",
+      "n_pairs": 139,
+      "both_yes": 10,
+      "call_only": 45,
+      "control_only": 3,
+      "both_no": 81,
+      "p_call": 0.395683,
+      "p_control": 0.093525,
+      "odds_ratio": 15.0,
+      "or_lo": 5.349884,
+      "or_hi": 54.817135,
+      "risk_ratio": 4.230769,
+      "odds_ratio_haldane": 13.0,
+      "cohen_h": 0.739022,
+      "p_exact": 0.0,
+      "p_asymptotic": 0.0
+    },
+    {
+      "outcome": "ApproachYesNo",
+      "n_pairs": 139,
+      "both_yes": 0,
+      "call_only": 23,
+      "control_only": 0,
+      "both_no": 116,
+      "p_call": 0.165468,
+      "p_control": 0.0,
+      "odds_ratio": Infinity,
+      "or_lo": 8.766214,
+      "or_hi": 47351.246981,
+      "risk_ratio": Infinity,
+      "odds_ratio_haldane": 47.0,
+      "cohen_h": 0.837847,
+      "p_exact": 0.0,
+      "p_asymptotic": 4e-06
+    },
+    {
+      "outcome": "VocalYesNo",
+      "n_pairs": 139,
+      "both_yes": 3,
+      "call_only": 73,
+      "control_only": 2,
+      "both_no": 61,
+      "p_call": 0.546763,
+      "p_control": 0.035971,
+      "odds_ratio": 36.5,
+      "or_lo": 11.078078,
+      "or_hi": 178.147402,
+      "risk_ratio": 15.2,
+      "odds_ratio_haldane": 29.4,
+      "cohen_h": 1.282825,
+      "p_exact": 0.0,
+      "p_asymptotic": 0.0
+    }
+  ],
+  "gee": [
+    {
+      "model": "all_type",
+      "term": "Intercept",
+      "coef": -2.27151,
+      "se": 0.17928,
+      "z": -12.67021,
+      "p": 0.0,
+      "OR": 0.103156,
+      "OR_lo": 0.072592,
+      "OR_hi": 0.146589,
+      "n": 278
+    },
+    {
+      "model": "all_type",
+      "term": "C(Context)[T.after]",
+      "coef": 0.175884,
+      "se": 0.448914,
+      "z": 0.3918,
+      "p": 0.695206,
+      "OR": 1.1923,
+      "OR_lo": 0.49461,
+      "OR_hi": 2.874144,
+      "n": 278
+    },
+    {
+      "model": "all_type",
+      "term": "C(Context)[T.searching]",
+      "coef": 0.776042,
+      "se": 0.46072,
+      "z": 1.684412,
+      "p": 0.092102,
+      "OR": 2.172855,
+      "OR_lo": 0.880761,
+      "OR_hi": 5.360476,
+      "n": 278
+    },
+    {
+      "model": "all_type",
+      "term": "Type_call",
+      "coef": 2.689395,
+      "se": 0.212497,
+      "z": 12.65618,
+      "p": 0.0,
+      "OR": 14.722764,
+      "OR_lo": 9.707527,
+      "OR_hi": 22.329041,
+      "n": 278
+    },
+    {
+      "model": "all_type",
+      "term": "zDistance",
+      "coef": -0.126341,
+      "se": 0.110259,
+      "z": -1.14586,
+      "p": 0.251853,
+      "OR": 0.881314,
+      "OR_lo": 0.710029,
+      "OR_hi": 1.093919,
+      "n": 278
+    },
+    {
+      "model": "all_type",
+      "term": "zNpenguins",
+      "coef": -0.552374,
+      "se": 0.185203,
+      "z": -2.982529,
+      "p": 0.002859,
+      "OR": 0.575582,
+      "OR_lo": 0.400367,
+      "OR_hi": 0.827475,
+      "n": 278
+    },
+    {
+      "model": "call_only",
+      "term": "Intercept",
+      "coef": 0.131632,
+      "se": 0.44664,
+      "z": 0.294715,
+      "p": 0.768211,
+      "OR": 1.140688,
+      "OR_lo": 0.475313,
+      "OR_hi": 2.7375,
+      "n": 139
+    },
+    {
+      "model": "call_only",
+      "term": "C(CallType, Treatment('flat'))[T.mod]",
+      "coef": 0.172151,
+      "se": 0.543643,
+      "z": 0.316661,
+      "p": 0.751501,
+      "OR": 1.187857,
+      "OR_lo": 0.409266,
+      "OR_hi": 3.447645,
+      "n": 139
+    },
+    {
+      "model": "call_only",
+      "term": "C(CallType, Treatment('flat'))[T.tv]",
+      "coef": 0.51194,
+      "se": 0.549197,
+      "z": 0.93216,
+      "p": 0.351254,
+      "OR": 1.668524,
+      "OR_lo": 0.568652,
+      "OR_hi": 4.895744,
+      "n": 139
+    },
+    {
+      "model": "call_only",
+      "term": "C(Context)[T.after]",
+      "coef": -0.191656,
+      "se": 0.508966,
+      "z": -0.376559,
+      "p": 0.706502,
+      "OR": 0.825591,
+      "OR_lo": 0.304456,
+      "OR_hi": 2.23875,
+      "n": 139
+    },
+    {
+      "model": "call_only",
+      "term": "C(Context)[T.searching]",
+      "coef": 2.009754,
+      "se": 0.606544,
+      "z": 3.313452,
+      "p": 0.000922,
+      "OR": 7.461485,
+      "OR_lo": 2.272608,
+      "OR_hi": 24.497738,
+      "n": 139
+    },
+    {
+      "model": "call_only",
+      "term": "zDistance",
+      "coef": -0.177827,
+      "se": 0.259063,
+      "z": -0.686426,
+      "p": 0.492445,
+      "OR": 0.837087,
+      "OR_lo": 0.503793,
+      "OR_hi": 1.390878,
+      "n": 139
+    },
+    {
+      "model": "call_only",
+      "term": "zNpenguins",
+      "coef": -0.60363,
+      "se": 0.236535,
+      "z": -2.551969,
+      "p": 0.010712,
+      "OR": 0.546823,
+      "OR_lo": 0.343957,
+      "OR_hi": 0.86934,
+      "n": 139
+    },
+    {
+      "model": "all_calltype",
+      "term": "Intercept",
+      "coef": -2.262803,
+      "se": 0.173752,
+      "z": -13.02317,
+      "p": 0.0,
+      "OR": 0.104058,
+      "OR_lo": 0.074025,
+      "OR_hi": 0.146278,
+      "n": 278
+    },
+    {
+      "model": "all_calltype",
+      "term": "C(CallType, Treatment('control'))[T.flat]",
+      "coef": 2.491698,
+      "se": 0.371202,
+      "z": 6.712508,
+      "p": 0.0,
+      "OR": 12.081779,
+      "OR_lo": 5.836562,
+      "OR_hi": 25.00948,
+      "n": 278
+    },
+    {
+      "model": "all_calltype",
+      "term": "C(CallType, Treatment('control'))[T.mod]",
+      "coef": 2.647647,
+      "se": 0.335975,
+      "z": 7.880481,
+      "p": 0.0,
+      "OR": 14.12078,
+      "OR_lo": 7.309214,
+      "OR_hi": 27.280145,
+      "n": 278
+    },
+    {
+      "model": "all_calltype",
+      "term": "C(CallType, Treatment('control'))[T.tv]",
+      "coef": 2.897759,
+      "se": 0.321913,
+      "z": 9.001681,
+      "p": 0.0,
+      "OR": 18.133455,
+      "OR_lo": 9.648563,
+      "OR_hi": 34.079913,
+      "n": 278
+    },
+    {
+      "model": "all_calltype",
+      "term": "C(Context)[T.after]",
+      "coef": 0.161527,
+      "se": 0.444944,
+      "z": 0.363027,
+      "p": 0.716585,
+      "OR": 1.175304,
+      "OR_lo": 0.491367,
+      "OR_hi": 2.811214,
+      "n": 278
+    },
+    {
+      "model": "all_calltype",
+      "term": "C(Context)[T.searching]",
+      "coef": 0.7409,
+      "se": 0.447819,
+      "z": 1.654464,
+      "p": 0.098033,
+      "OR": 2.097823,
+      "OR_lo": 0.872123,
+      "OR_hi": 5.04615,
+      "n": 278
+    },
+    {
+      "model": "all_calltype",
+      "term": "zDistance",
+      "coef": -0.129349,
+      "se": 0.116001,
+      "z": -1.115072,
+      "p": 0.264819,
+      "OR": 0.878667,
+      "OR_lo": 0.699975,
+      "OR_hi": 1.102976,
+      "n": 278
+    },
+    {
+      "model": "all_calltype",
+      "term": "zNpenguins",
+      "coef": -0.569426,
+      "se": 0.184229,
+      "z": -3.090858,
+      "p": 0.001996,
+      "OR": 0.56585,
+      "OR_lo": 0.394351,
+      "OR_hi": 0.811933,
+      "n": 278
+    }
+  ],
+  "glmm": [
+    {
+      "term": "Intercept",
+      "coef": -2.4777,
+      "se": 0.174133,
+      "OR": 0.083936,
+      "OR_lo": 0.059666,
+      "OR_hi": 0.118079
+    },
+    {
+      "term": "C(CallType, Treatment('control'))[T.flat]",
+      "coef": 0.519501,
+      "se": 0.374622,
+      "OR": 1.681189,
+      "OR_lo": 0.806737,
+      "OR_hi": 3.503493
+    },
+    {
+      "term": "C(CallType, Treatment('control'))[T.mod]",
+      "coef": 0.699868,
+      "se": 0.456114,
+      "OR": 2.013487,
+      "OR_lo": 0.823563,
+      "OR_hi": 4.922671
+    },
+    {
+      "term": "C(CallType, Treatment('control'))[T.tv]",
+      "coef": 1.121193,
+      "se": 0.35168,
+      "OR": 3.068514,
+      "OR_lo": 1.540182,
+      "OR_hi": 6.113417
+    },
+    {
+      "term": "C(Context)[T.after]",
+      "coef": 0.107742,
+      "se": 0.343545,
+      "OR": 1.11376,
+      "OR_lo": 0.568016,
+      "OR_hi": 2.183851
+    },
+    {
+      "term": "C(Context)[T.searching]",
+      "coef": 0.865564,
+      "se": 0.329933,
+      "OR": 2.376346,
+      "OR_lo": 1.244701,
+      "OR_hi": 4.536849
+    },
+    {
+      "term": "Type_call",
+      "coef": 2.340563,
+      "se": 0.226353,
+      "OR": 10.387079,
+      "OR_lo": 6.665276,
+      "OR_hi": 16.187089
+    },
+    {
+      "term": "zDistance",
+      "coef": -0.184639,
+      "se": 0.178443,
+      "OR": 0.831405,
+      "OR_lo": 0.586029,
+      "OR_hi": 1.179521
+    },
+    {
+      "term": "zNpenguins",
+      "coef": -1.059146,
+      "se": 0.188292,
+      "OR": 0.346752,
+      "OR_lo": 0.23974,
+      "OR_hi": 0.50153
+    }
+  ],
+  "glmm_info": {
+    "vc_summary": {
+      "n_terms": 197,
+      "median_sd": 0.9624750662563536,
+      "min_sd": 0.361694790983423,
+      "max_sd": 3.8802824988916123
+    },
+    "method": "variational Bayes, BinomialBayesMixedGLM"
+  },
+  "firth_all": [
+    {
+      "term": "Intercept",
+      "coef": -2.271346,
+      "se": 0.336566,
+      "z": -6.748599,
+      "p": 0.0,
+      "lo": -2.931015,
+      "hi": -1.611678,
+      "n": 278,
+      "events": 108,
+      "iters": 8
+    },
+    {
+      "term": "CallType[flat]",
+      "coef": 2.482603,
+      "se": 0.415068,
+      "z": 5.9812,
+      "p": 0.0,
+      "lo": 1.66907,
+      "hi": 3.296135,
+      "n": 278,
+      "events": 108,
+      "iters": 8
+    },
+    {
+      "term": "CallType[mod]",
+      "coef": 2.628653,
+      "se": 0.473581,
+      "z": 5.55059,
+      "p": 0.0,
+      "lo": 1.700435,
+      "hi": 3.556872,
+      "n": 278,
+      "events": 108,
+      "iters": 8
+    },
+    {
+      "term": "CallType[tv]",
+      "coef": 2.883412,
+      "se": 0.41014,
+      "z": 7.030316,
+      "p": 0.0,
+      "lo": 2.079538,
+      "hi": 3.687286,
+      "n": 278,
+      "events": 108,
+      "iters": 8
+    },
+    {
+      "term": "Context[after]",
+      "coef": 0.162381,
+      "se": 0.376486,
+      "z": 0.431306,
+      "p": 0.666246,
+      "lo": -0.575532,
+      "hi": 0.900294,
+      "n": 278,
+      "events": 108,
+      "iters": 8
+    },
+    {
+      "term": "Context[searching]",
+      "coef": 0.72601,
+      "se": 0.431819,
+      "z": 1.681283,
+      "p": 0.092708,
+      "lo": -0.120355,
+      "hi": 1.572375,
+      "n": 278,
+      "events": 108,
+      "iters": 8
+    },
+    {
+      "term": "Distance_z",
+      "coef": -0.125539,
+      "se": 0.159483,
+      "z": -0.787164,
+      "p": 0.431186,
+      "lo": -0.438126,
+      "hi": 0.187047,
+      "n": 278,
+      "events": 108,
+      "iters": 8
+    },
+    {
+      "term": "Npenguins_z",
+      "coef": -0.54307,
+      "se": 0.192918,
+      "z": -2.815025,
+      "p": 0.004877,
+      "lo": -0.92119,
+      "hi": -0.16495,
+      "n": 278,
+      "events": 108,
+      "iters": 8
+    }
+  ],
+  "firth_call": [
+    {
+      "term": "Intercept",
+      "coef": 0.158427,
+      "se": 0.363923,
+      "z": 0.43533,
+      "p": 0.663323,
+      "lo": -0.554863,
+      "hi": 0.871716,
+      "n": 139,
+      "events": 90,
+      "iters": 9
+    },
+    {
+      "term": "CallType[mod]",
+      "coef": 0.15391,
+      "se": 0.51712,
+      "z": 0.29763,
+      "p": 0.765986,
+      "lo": -0.859645,
+      "hi": 1.167466,
+      "n": 139,
+      "events": 90,
+      "iters": 9
+    },
+    {
+      "term": "CallType[tv]",
+      "coef": 0.381012,
+      "se": 0.455095,
+      "z": 0.837215,
+      "p": 0.402472,
+      "lo": -0.510974,
+      "hi": 1.272998,
+      "n": 139,
+      "events": 90,
+      "iters": 9
+    },
+    {
+      "term": "Context[after]",
+      "coef": -0.158027,
+      "se": 0.440065,
+      "z": -0.359099,
+      "p": 0.719521,
+      "lo": -1.020555,
+      "hi": 0.704501,
+      "n": 139,
+      "events": 90,
+      "iters": 9
+    },
+    {
+      "term": "Context[searching]",
+      "coef": 1.821266,
+      "se": 0.74495,
+      "z": 2.444815,
+      "p": 0.014493,
+      "lo": 0.361163,
+      "hi": 3.281369,
+      "n": 139,
+      "events": 90,
+      "iters": 9
+    },
+    {
+      "term": "Distance_z",
+      "coef": -0.13614,
+      "se": 0.228873,
+      "z": -0.594827,
+      "p": 0.551959,
+      "lo": -0.58473,
+      "hi": 0.312451,
+      "n": 139,
+      "events": 90,
+      "iters": 9
+    },
+    {
+      "term": "Npenguins_z",
+      "coef": -0.546412,
+      "se": 0.222248,
+      "z": -2.45857,
+      "p": 0.013949,
+      "lo": -0.982018,
+      "hi": -0.110806,
+      "n": 139,
+      "events": 90,
+      "iters": 9
+    }
+  ],
+  "firth_small": [
+    {
+      "term": "Intercept",
+      "coef": 0.284861,
+      "se": 0.396233,
+      "z": 0.718922,
+      "p": 0.472189,
+      "lo": -0.491757,
+      "hi": 1.061478,
+      "n": 124,
+      "events": 84,
+      "iters": 9
+    },
+    {
+      "term": "CallType[mod]",
+      "coef": -0.109014,
+      "se": 0.555146,
+      "z": -0.19637,
+      "p": 0.844321,
+      "lo": -1.197101,
+      "hi": 0.979073,
+      "n": 124,
+      "events": 84,
+      "iters": 9
+    },
+    {
+      "term": "CallType[tv]",
+      "coef": 0.099374,
+      "se": 0.494576,
+      "z": 0.200928,
+      "p": 0.840755,
+      "lo": -0.869995,
+      "hi": 1.068743,
+      "n": 124,
+      "events": 84,
+      "iters": 9
+    },
+    {
+      "term": "Context[after]",
+      "coef": -0.240779,
+      "se": 0.53858,
+      "z": -0.447062,
+      "p": 0.65483,
+      "lo": -1.296396,
+      "hi": 0.814839,
+      "n": 124,
+      "events": 84,
+      "iters": 9
+    },
+    {
+      "term": "Context[searching]",
+      "coef": 1.52765,
+      "se": 0.797343,
+      "z": 1.915926,
+      "p": 0.055374,
+      "lo": -0.035142,
+      "hi": 3.090441,
+      "n": 124,
+      "events": 84,
+      "iters": 9
+    },
+    {
+      "term": "Distance_z",
+      "coef": -0.112817,
+      "se": 0.236355,
+      "z": -0.477319,
+      "p": 0.633135,
+      "lo": -0.576073,
+      "hi": 0.350439,
+      "n": 124,
+      "events": 84,
+      "iters": 9
+    },
+    {
+      "term": "Npenguins_z",
+      "coef": -0.979045,
+      "se": 0.391688,
+      "z": -2.499552,
+      "p": 0.012435,
+      "lo": -1.746753,
+      "hi": -0.211336,
+      "n": 124,
+      "events": 84,
+      "iters": 9
+    }
+  ],
+  "group_bins": [
+    {
+      "bin": "1-4",
+      "n": 54,
+      "events": 47,
+      "rate": 0.87037,
+      "lo": 0.755783,
+      "hi": 0.935763
+    },
+    {
+      "bin": "5-9",
+      "n": 21,
+      "events": 12,
+      "rate": 0.571429,
+      "lo": 0.365466,
+      "hi": 0.7553
+    },
+    {
+      "bin": "10-19",
+      "n": 33,
+      "events": 22,
+      "rate": 0.666667,
+      "lo": 0.496079,
+      "hi": 0.802498
+    },
+    {
+      "bin": "20+",
+      "n": 31,
+      "events": 9,
+      "rate": 0.290323,
+      "lo": 0.160958,
+      "hi": 0.465923
+    }
+  ],
+  "trend": {
+    "z": -4.978765373595249,
+    "p": 6.399115935988095e-07
+  },
+  "combinations": [
+    {
+      "combo": "HU0_AP0_VO0",
+      "call": 49,
+      "control": 121,
+      "total": 170,
+      "call_share": 0.352518,
+      "control_share": 0.870504
+    },
+    {
+      "combo": "HU0_AP0_VO1",
+      "call": 29,
+      "control": 5,
+      "total": 34,
+      "call_share": 0.208633,
+      "control_share": 0.035971
+    },
+    {
+      "combo": "HU0_AP1_VO0",
+      "call": 1,
+      "control": 0,
+      "total": 1,
+      "call_share": 0.007194,
+      "control_share": 0.0
+    },
+    {
+      "combo": "HU0_AP1_VO1",
+      "call": 5,
+      "control": 0,
+      "total": 5,
+      "call_share": 0.035971,
+      "control_share": 0.0
+    },
+    {
+      "combo": "HU1_AP0_VO0",
+      "call": 10,
+      "control": 13,
+      "total": 23,
+      "call_share": 0.071942,
+      "control_share": 0.093525
+    },
+    {
+      "combo": "HU1_AP0_VO1",
+      "call": 28,
+      "control": 0,
+      "total": 28,
+      "call_share": 0.201439,
+      "control_share": 0.0
+    },
+    {
+      "combo": "HU1_AP1_VO0",
+      "call": 3,
+      "control": 0,
+      "total": 3,
+      "call_share": 0.021583,
+      "control_share": 0.0
+    },
+    {
+      "combo": "HU1_AP1_VO1",
+      "call": 14,
+      "control": 0,
+      "total": 14,
+      "call_share": 0.100719,
+      "control_share": 0.0
+    }
+  ],
+  "combo_chi2": {
+    "chi2": 98.82659846547314,
+    "p": 1.8844550411516543e-18,
+    "dof": 7,
+    "cramers_v": 0.5962309631230116
+  },
+  "ca_inertia": [
+    0.35549136138659404,
+    5.898160454685911e-33
+  ],
+  "latency": [
+    {
+      "model": "lognormal_headsUp",
+      "term": "Intercept",
+      "coef": 0.913078,
+      "se": 0.218608,
+      "p": 0.000156,
+      "n": 47,
+      "sigma": 0.675565
+    },
+    {
+      "model": "lognormal_headsUp",
+      "term": "C(CallType)[T.mod]",
+      "coef": 0.00832,
+      "se": 0.249907,
+      "p": 0.973606,
+      "n": 47,
+      "sigma": 0.675565
+    },
+    {
+      "model": "lognormal_headsUp",
+      "term": "C(CallType)[T.tv]",
+      "coef": 0.130113,
+      "se": 0.250945,
+      "p": 0.606973,
+      "n": 47,
+      "sigma": 0.675565
+    },
+    {
+      "model": "lognormal_headsUp",
+      "term": "C(Context)[T.after]",
+      "coef": -0.149917,
+      "se": 0.301475,
+      "p": 0.621715,
+      "n": 47,
+      "sigma": 0.675565
+    },
+    {
+      "model": "lognormal_headsUp",
+      "term": "C(Context)[T.searching]",
+      "coef": -0.258684,
+      "se": 0.275262,
+      "p": 0.352974,
+      "n": 47,
+      "sigma": 0.675565
+    },
+    {
+      "model": "lognormal_headsUp",
+      "term": "zDistance",
+      "coef": 0.116182,
+      "se": 0.133458,
+      "p": 0.389196,
+      "n": 47,
+      "sigma": 0.675565
+    },
+    {
+      "model": "lognormal_headsUp",
+      "term": "zNpenguins",
+      "coef": -0.035771,
+      "se": 0.17735,
+      "p": 0.841175,
+      "n": 47,
+      "sigma": 0.675565
+    },
+    {
+      "model": "lognormal_approach",
+      "term": "Intercept",
+      "coef": 2.514934,
+      "se": 0.359229,
+      "p": 1e-06,
+      "n": 28,
+      "sigma": 0.590097
+    },
+    {
+      "model": "lognormal_approach",
+      "term": "C(CallType)[T.mod]",
+      "coef": -0.191645,
+      "se": 0.370284,
+      "p": 0.610174,
+      "n": 28,
+      "sigma": 0.590097
+    },
+    {
+      "model": "lognormal_approach",
+      "term": "C(CallType)[T.tv]",
+      "coef": -0.401601,
+      "se": 0.349736,
+      "p": 0.263759,
+      "n": 28,
+      "sigma": 0.590097
+    },
+    {
+      "model": "lognormal_approach",
+      "term": "C(Context)[T.after]",
+      "coef": 0.078067,
+      "se": 0.34141,
+      "p": 0.821344,
+      "n": 28,
+      "sigma": 0.590097
+    },
+    {
+      "model": "lognormal_approach",
+      "term": "C(Context)[T.searching]",
+      "coef": -0.005585,
+      "se": 0.328218,
+      "p": 0.986585,
+      "n": 28,
+      "sigma": 0.590097
+    },
+    {
+      "model": "lognormal_approach",
+      "term": "zDistance",
+      "coef": 0.456133,
+      "se": 0.131676,
+      "p": 0.002321,
+      "n": 28,
+      "sigma": 0.590097
+    },
+    {
+      "model": "lognormal_approach",
+      "term": "zNpenguins",
+      "coef": 0.117722,
+      "se": 0.15844,
+      "p": 0.465711,
+      "n": 28,
+      "sigma": 0.590097
+    },
+    {
+      "model": "lognormal_vocal",
+      "term": "Intercept",
+      "coef": 1.113155,
+      "se": 0.188581,
+      "p": 0.0,
+      "n": 78,
+      "sigma": 0.761036
+    },
+    {
+      "model": "lognormal_vocal",
+      "term": "C(CallType)[T.mod]",
+      "coef": -0.103498,
+      "se": 0.250611,
+      "p": 0.680863,
+      "n": 78,
+      "sigma": 0.761036
+    },
+    {
+      "model": "lognormal_vocal",
+      "term": "C(CallType)[T.tv]",
+      "coef": 0.13601,
+      "se": 0.198164,
+      "p": 0.494727,
+      "n": 78,
+      "sigma": 0.761036
+    },
+    {
+      "model": "lognormal_vocal",
+      "term": "C(Context)[T.after]",
+      "coef": 0.145646,
+      "se": 0.244663,
+      "p": 0.553541,
+      "n": 78,
+      "sigma": 0.761036
+    },
+    {
+      "model": "lognormal_vocal",
+      "term": "C(Context)[T.searching]",
+      "coef": -0.063443,
+      "se": 0.234132,
+      "p": 0.787201,
+      "n": 78,
+      "sigma": 0.761036
+    },
+    {
+      "model": "lognormal_vocal",
+      "term": "zDistance",
+      "coef": 0.213867,
+      "se": 0.086593,
+      "p": 0.015925,
+      "n": 78,
+      "sigma": 0.761036
+    },
+    {
+      "model": "lognormal_vocal",
+      "term": "zNpenguins",
+      "coef": 0.137157,
+      "se": 0.115948,
+      "p": 0.240787,
+      "n": 78,
+      "sigma": 0.761036
+    }
+  ],
+  "count_models": [
+    {
+      "model": "NB",
+      "aic": 531.193756513443,
+      "llf": -259.5968782567215,
+      "alpha": 1.4391358477028537
+    },
+    {
+      "model": "ZINB",
+      "aic": 521.7113377832728,
+      "llf": -249.8556688916364,
+      "alpha": 0.5372334933417038
+    }
+  ],
+  "predicted": [
+    {
+      "call_type": "flat",
+      "distance": 50,
+      "npenguins": 8.0,
+      "p_response": 0.605736,
+      "lognormal_headsUp": 2.321218,
+      "lognormal_approach": 8.68914,
+      "lognormal_vocal": 2.51976
+    },
+    {
+      "call_type": "flat",
+      "distance": 100,
+      "npenguins": 8.0,
+      "p_response": 0.55585,
+      "lognormal_headsUp": 2.654042,
+      "lognormal_approach": 14.704163,
+      "lognormal_vocal": 3.22462
+    },
+    {
+      "call_type": "flat",
+      "distance": 150,
+      "npenguins": 8.0,
+      "p_response": 0.504813,
+      "lognormal_headsUp": 3.034587,
+      "lognormal_approach": 24.883061,
+      "lognormal_vocal": 4.126654
+    },
+    {
+      "call_type": "mod",
+      "distance": 50,
+      "npenguins": 8.0,
+      "p_response": 0.646017,
+      "lognormal_headsUp": 2.340612,
+      "lognormal_approach": 7.173756,
+      "lognormal_vocal": 2.272011
+    },
+    {
+      "call_type": "mod",
+      "distance": 100,
+      "npenguins": 8.0,
+      "p_response": 0.597844,
+      "lognormal_headsUp": 2.676217,
+      "lognormal_approach": 12.13976,
+      "lognormal_vocal": 2.907568
+    },
+    {
+      "call_type": "mod",
+      "distance": 150,
+      "npenguins": 8.0,
+      "p_response": 0.547705,
+      "lognormal_headsUp": 3.059941,
+      "lognormal_approach": 20.543462,
+      "lognormal_vocal": 3.720911
+    },
+    {
+      "call_type": "tv",
+      "distance": 50,
+      "npenguins": 8.0,
+      "p_response": 0.719375,
+      "lognormal_headsUp": 2.643767,
+      "lognormal_approach": 5.815188,
+      "lognormal_vocal": 2.886873
+    },
+    {
+      "call_type": "tv",
+      "distance": 100,
+      "npenguins": 8.0,
+      "p_response": 0.676181,
+      "lognormal_headsUp": 3.022839,
+      "lognormal_approach": 9.840729,
+      "lognormal_vocal": 3.694427
+    },
+    {
+      "call_type": "tv",
+      "distance": 150,
+      "npenguins": 8.0,
+      "p_response": 0.629761,
+      "lognormal_headsUp": 3.456263,
+      "lognormal_approach": 16.652935,
+      "lognormal_vocal": 4.727881
+    }
+  ],
+  "robustness": [
+    {
+      "check": "GEE call-only zNpenguins",
+      "coef": -0.60363,
+      "se": 0.236535,
+      "p": 0.010712
+    },
+    {
+      "check": "cluster bootstrap CI low",
+      "coef": -1.455654,
+      "se": NaN,
+      "p": NaN
+    },
+    {
+      "check": "cluster bootstrap CI high",
+      "coef": -0.210155,
+      "se": NaN,
+      "p": NaN
+    },
+    {
+      "check": "GEE drop Npenguins>20",
+      "coef": -1.075332,
+      "se": 0.371244,
+      "p": 0.003773
+    }
+  ],
+  "bootstrap_zNpenguins": {
+    "n": 246,
+    "lo": -1.4556539334087346,
+    "hi": -0.21015507346107096
+  }
+}

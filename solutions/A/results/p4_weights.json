@@ -1,0 +1,118 @@
+{
+ "n_flooded_cells": 616,
+ "weights": {
+  "pop": 0.35,
+  "built": 0.25,
+  "road": 0.15,
+  "inten": 0.15,
+  "flood": 0.1
+ },
+ "scenarios": {
+  "equal": {
+   "weights": {
+    "pop": 0.2,
+    "built": 0.2,
+    "road": 0.2,
+    "inten": 0.2,
+    "flood": 0.2
+   },
+   "top10_overlap": 8,
+   "top10": [
+    15,
+    469,
+    573,
+    31,
+    527,
+    419,
+    431,
+    515,
+    514,
+    547
+   ],
+   "max_rank_shift": 210,
+   "top10_max_shift": 6,
+   "cells_moving_more_than_20": 390
+  },
+  "pop_only": {
+   "weights": {
+    "pop": 1.0,
+    "built": 0.0,
+    "road": 0.0,
+    "inten": 0.0,
+    "flood": 0.0
+   },
+   "top10_overlap": 0,
+   "top10": [
+    36,
+    220,
+    42,
+    37,
+    23,
+    212,
+    32,
+    22,
+    377,
+    286
+   ],
+   "max_rank_shift": 388,
+   "top10_max_shift": 119,
+   "cells_moving_more_than_20": 482
+  },
+  "pop_built": {
+   "weights": {
+    "pop": 0.5,
+    "built": 0.5,
+    "road": 0.0,
+    "inten": 0.0,
+    "flood": 0.0
+   },
+   "top10_overlap": 3,
+   "top10": [
+    23,
+    136,
+    196,
+    573,
+    377,
+    15,
+    22,
+    32,
+    469,
+    441
+   ],
+   "max_rank_shift": 205,
+   "top10_max_shift": 51,
+   "cells_moving_more_than_20": 467
+  },
+  "people_first": {
+   "weights": {
+    "pop": 0.7,
+    "built": 0.1,
+    "road": 0.1,
+    "inten": 0.1,
+    "flood": 0.0
+   },
+   "top10_overlap": 7,
+   "top10": [
+    573,
+    15,
+    469,
+    541,
+    31,
+    441,
+    587,
+    220,
+    547,
+    377
+   ],
+   "max_rank_shift": 258,
+   "top10_max_shift": 33,
+   "cells_moving_more_than_20": 419
+  }
+ },
+ "growth": {
+  "factor": 1.0739663037754341,
+  "max_abs_score_diff": 0.0,
+  "top10_identical": true,
+  "note": "the growth factor multiplies every cell by the same constant and the composite is a sum of ranks, which is invariant under a common positive rescaling, so no growth rate can change the ranking"
+ }
+}

@@ -1,0 +1,30 @@
+% =====================================================================
+%  Report on Use of AI Tools  --  repetitive-tool use only
+% =====================================================================
+\subsection{Report on Use of AI Tools}
+\label{sec:ai}
+
+A large language model coding assistant (DeepSeek-V4-Pro, GLM-5.3 and Kimi-K3.1-Pro, 2026-11 API versions)~\cite{refai} was used only for repetitive tool work: code scaffolding, debugging, format checking and language polishing. The models, algorithms, experimental design and the writing of this paper were conceived and carried out by the authors. Every number reported here is produced by a script in \texttt{code/} and stored in \texttt{results/}; no value was generated or estimated by a language model.
+
+\begin{table}[htbp]
+\centering
+\caption{Repetitive tool tasks performed with the AI assistant. Each returned artefact was inspected, corrected where necessary, and re-run by the authors.}
+\label{tab:ai}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.05\linewidth}p{0.40\linewidth}X@{}}
+\toprule
+\# & Task given & What was returned, and what we did with it \\
+\midrule
+1 & Scaffold a PyTorch \texttt{Dataset} and training loop for one SAR channel and four optical bands with dihedral augmentation and a spatial block index. &
+    A working scaffold. We fixed the optical tensor layout (the cache stores $N{\times}4{\times}H{\times}W$), added the block split and early stopping, and verified the loss on a 16-patch smoke test. \\
+2 & Diagnose why Monte Carlo dropout evaluation returned exactly zero pixel variance. &
+    The inference helper called \texttt{model.eval()}, which disables \texttt{Dropout2d}. We changed the helper to keep dropout active and confirmed non-zero variance. \\
+3 & Check that twelve references are formatted consistently in bracketed numeric style. &
+    A list of inconsistencies (missing page ranges, inconsistent capitalisation). We fixed each entry against the original source. \\
+4 & Scan the compiled PDF for surviving Chinese characters and for overfull boxes. &
+    A page list. We removed the offending strings and recompiled until the scan was clean. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+No AI tool selected a model, set a threshold, chose a method or wrote a result. Where a number in this paper is wrong, the error is the authors'.

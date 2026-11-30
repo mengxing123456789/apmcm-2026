@@ -1,0 +1,37 @@
+{
+ "labels": {
+  "exists": true,
+  "n_files": 1000,
+  "total_bytes": 66010930,
+  "tree_sha256": "913ee79a26b6361c77f2ef6012455bb6902dc2c7ad55b9420010a47e01242dc3",
+  "example": "label_1001.tif"
+ },
+ "sar": {
+  "exists": true,
+  "n_files": 1000,
+  "total_bytes": 65950000,
+  "tree_sha256": "0e78e320946baaf5ffa5514fa3108b80af3c7dc1e9ce4ffcc1d68832ffa4852b",
+  "example": "after_gf3_hh_1001.TIF"
+ },
+ "optical": {
+  "exists": true,
+  "n_files": 1000,
+  "total_bytes": 262730000,
+  "tree_sha256": "9d33eb0afc9a2c576b27272c7ea9108b3f70ad127acac3620948e75bccbcde33",
+  "example": "before_s2_1001.TIF"
+ },
+ "public": {
+  "exists": true,
+  "n_files": 10,
+  "total_bytes": 906641114,
+  "tree_sha256": "cf82ec6f37a79688f6c004f53bfd50f65703178e09ba2190a51f21cda29802cf",
+  "example": "Browser_images (1)/2026-07-04-00_00_2026-07-04-23_59_Sentinel-1_IW_VV_VH_VH_-_decibel_gamma0.tiff"
+ },
+ "aux": {
+  "exists": true,
+  "n_files": 111,
+  "total_bytes": 519303704,
+  "tree_sha256": "2a7d24de70ccf62564a181329956e1cacca770bfc9b482bd545d9cb9f2cc3bbe",
+  "example": "check_ghsl.py"
+ }
+}

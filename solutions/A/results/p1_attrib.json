@@ -1,0 +1,169 @@
+{
+  "threshold": 0.5,
+  "members": [
+    "early7_s2026_v3",
+    "early7_s2027_v3",
+    "early7_s2028_v3",
+    "dual_cross_s2026_v3",
+    "dual_cross_s2027_v3",
+    "dual_cross_s2028_v3"
+  ],
+  "n_val": 261,
+  "by_class": [
+    {
+      "n": 8,
+      "true": 26431,
+      "fp": 8318,
+      "fn": 1649,
+      "commission_pct": 31.47062161855397,
+      "omission_pct": 6.238886156407249,
+      "net_pct": 25.231735462146723,
+      "commission_share_of_gross": 83.4554028293368,
+      "cls": "water",
+      "omission_share_of_gross": 16.544597170663188,
+      "share_of_all_fp_pct": 3.4,
+      "share_of_all_fn_pct": 0.9
+    },
+    {
+      "n": 68,
+      "true": 816872,
+      "fp": 57980,
+      "fn": 17762,
+      "commission_pct": 7.097807245198759,
+      "omission_pct": 2.174392071218012,
+      "net_pct": 4.923415173980746,
+      "commission_share_of_gross": 76.54933854400464,
+      "cls": "vegetation",
+      "omission_share_of_gross": 23.450661455995352,
+      "share_of_all_fp_pct": 24.0,
+      "share_of_all_fn_pct": 10.0
+    },
+    {
+      "n": 185,
+      "true": 1554946,
+      "fp": 175622,
+      "fn": 157538,
+      "commission_pct": 11.294411510110319,
+      "omission_pct": 10.13141292366423,
+      "net_pct": 1.1629985864460888,
+      "commission_share_of_gross": 52.71401128586865,
+      "cls": "built_bare",
+      "omission_share_of_gross": 47.28598871413135,
+      "share_of_all_fp_pct": 72.6,
+      "share_of_all_fn_pct": 89.0
+    }
+  ],
+  "total": {
+    "n": 261,
+    "true": 2398249,
+    "fp": 241920,
+    "fn": 176949,
+    "commission_pct": 10.087359569419188,
+    "omission_pct": 7.3782580541053076,
+    "net_pct": 2.709101515313881,
+    "commission_share_of_gross": 57.75552738445671
+  },
+  "buckets": [
+    {
+      "n": 58,
+      "true": 12974,
+      "fp": 60429,
+      "fn": 5066,
+      "commission_pct": 465.7700015415446,
+      "omission_pct": 39.04732542007091,
+      "net_pct": 426.72267612147374,
+      "commission_share_of_gross": 92.26505840140469,
+      "lo": 0.0,
+      "hi": 0.01
+    },
+    {
+      "n": 81,
+      "true": 141440,
+      "fp": 64118,
+      "fn": 37539,
+      "commission_pct": 45.3322963800905,
+      "omission_pct": 26.54058257918552,
+      "net_pct": 18.791713800904976,
+      "commission_share_of_gross": 63.072882339632294,
+      "lo": 0.01,
+      "hi": 0.05
+    },
+    {
+      "n": 69,
+      "true": 447438,
+      "fp": 69627,
+      "fn": 78182,
+      "commission_pct": 15.561262118997492,
+      "omission_pct": 17.473258864915362,
+      "net_pct": -1.9119967459178702,
+      "commission_share_of_gross": 47.10606255370106,
+      "lo": 0.05,
+      "hi": 0.2
+    },
+    {
+      "n": 30,
+      "true": 592973,
+      "fp": 35928,
+      "fn": 42227,
+      "commission_pct": 6.058960526027323,
+      "omission_pct": 7.121234862295585,
+      "net_pct": -1.0622743362682618,
+      "commission_share_of_gross": 45.97018744801996,
+      "lo": 0.2,
+      "hi": 0.5
+    },
+    {
+      "n": 23,
+      "true": 1203424,
+      "fp": 11818,
+      "fn": 13935,
+      "commission_pct": 0.982031270774058,
+      "omission_pct": 1.1579459940968437,
+      "net_pct": -0.17591472332278565,
+      "commission_share_of_gross": 45.889799246689705,
+      "lo": 0.5,
+      "hi": 1.01
+    }
+  ],
+  "correlations": [
+    {
+      "pair": "fragmentation vs per-patch IoU",
+      "rho": -0.123,
+      "p": 0.0472,
+      "n": 261
+    },
+    {
+      "pair": "fragmentation vs |relative area error|",
+      "rho": 0.1091,
+      "p": 0.0851,
+      "n": 250
+    },
+    {
+      "pair": "perimeter (px) vs |relative area error|",
+      "rho": -0.5386,
+      "p": 3.31e-20,
+      "n": 250
+    },
+    {
+      "pair": "component count vs per-patch IoU",
+      "rho": -0.048,
+      "p": 0.44,
+      "n": 261
+    },
+    {
+      "pair": "water fraction vs per-patch IoU",
+      "rho": 0.9105,
+      "p": 2.63e-101,
+      "n": 261
+    }
+  ],
+  "boundary": {
+    "fp_total": 221222,
+    "fp_within_2px": 93887,
+    "fp_within_2px_pct": 42.4,
+    "fn_total": 176949,
+    "fn_within_2px": 154458,
+    "fn_within_2px_pct": 87.3,
+    "band_note": "band = true-water boundary dilate(2) minus erode(2)"
+  }
+}

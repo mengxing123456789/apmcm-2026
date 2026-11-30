@@ -1,0 +1,536 @@
+{
+  "meta": {
+    "n_trials": 278,
+    "n_pairs": 139,
+    "n_perm": 2000,
+    "seed": 20261126,
+    "source": "Data02 (Data_AfricanPenguins_playbacks_data.csv) via common.load02"
+  },
+  "A_combinations": [
+    {
+      "combo": "HU0_AP0_VO0",
+      "call": 49,
+      "control": 121
+    },
+    {
+      "combo": "HU0_AP0_VO1",
+      "call": 29,
+      "control": 5
+    },
+    {
+      "combo": "HU0_AP1_VO0",
+      "call": 1,
+      "control": 0
+    },
+    {
+      "combo": "HU0_AP1_VO1",
+      "call": 5,
+      "control": 0
+    },
+    {
+      "combo": "HU1_AP0_VO0",
+      "call": 10,
+      "control": 13
+    },
+    {
+      "combo": "HU1_AP0_VO1",
+      "call": 28,
+      "control": 0
+    },
+    {
+      "combo": "HU1_AP1_VO0",
+      "call": 3,
+      "control": 0
+    },
+    {
+      "combo": "HU1_AP1_VO1",
+      "call": 14,
+      "control": 0
+    }
+  ],
+  "A_structural_zeros": {
+    "n_combos": 8,
+    "control_zero_combos": [
+      "HU0_AP1_VO0",
+      "HU0_AP1_VO1",
+      "HU1_AP0_VO1",
+      "HU1_AP1_VO0",
+      "HU1_AP1_VO1"
+    ],
+    "call_zero_combos": [],
+    "n_control_zero": 5,
+    "note": "four of eight combinations have zero control trials, so the 8-cell chi-square of reviewer J9 rests on structural zeros and is not valid"
+  },
+  "A_expected_counts": {
+    "min_expected": 0.5,
+    "n_cells_expected_lt5": 6,
+    "n_cells_total": 16,
+    "chi2": 98.82659846547314,
+    "df": 7
+  },
+  "B_marginals": [
+    {
+      "arm": "call",
+      "behaviour": "HU",
+      "k": 55,
+      "n": 139,
+      "rate": 0.39568345323741005,
+      "lo": 0.3182485193831638,
+      "hi": 0.4787291911539212
+    },
+    {
+      "arm": "call",
+      "behaviour": "AP",
+      "k": 23,
+      "n": 139,
+      "rate": 0.16546762589928057,
+      "lo": 0.11286421831567167,
+      "hi": 0.23606430168256676
+    },
+    {
+      "arm": "call",
+      "behaviour": "VO",
+      "k": 76,
+      "n": 139,
+      "rate": 0.5467625899280576,
+      "lo": 0.4638590268516676,
+      "hi": 0.6271509649765357
+    },
+    {
+      "arm": "control",
+      "behaviour": "HU",
+      "k": 13,
+      "n": 139,
+      "rate": 0.09352517985611511,
+      "lo": 0.05547239293226588,
+      "hi": 0.153440755022583
+    },
+    {
+      "arm": "control",
+      "behaviour": "AP",
+      "k": 0,
+      "n": 139,
+      "rate": 0.0,
+      "lo": 0.0,
+      "hi": 0.026893164298442428
+    },
+    {
+      "arm": "control",
+      "behaviour": "VO",
+      "k": 5,
+      "n": 139,
+      "rate": 0.03597122302158273,
+      "lo": 0.015460841127593335,
+      "hi": 0.08144000919254388
+    }
+  ],
+  "C_pairs": [
+    {
+      "arm": "call",
+      "pair": "HU-AP",
+      "a1b1": 17,
+      "a1b0": 38,
+      "a0b1": 6,
+      "a0b0": 78,
+      "OR": 5.815789473684211,
+      "fisher_p": 0.000348367934231233,
+      "note": "exact",
+      "n": 139
+    },
+    {
+      "arm": "call",
+      "pair": "HU-VO",
+      "a1b1": 42,
+      "a1b0": 13,
+      "a0b1": 34,
+      "a0b0": 50,
+      "OR": 4.751131221719457,
+      "fisher_p": 5.0416429301023624e-05,
+      "note": "exact",
+      "n": 139
+    },
+    {
+      "arm": "call",
+      "pair": "AP-VO",
+      "a1b1": 19,
+      "a1b0": 4,
+      "a0b1": 57,
+      "a0b0": 59,
+      "OR": 4.916666666666667,
+      "fisher_p": 0.005066909625442635,
+      "note": "exact",
+      "n": 139
+    },
+    {
+      "arm": "control",
+      "pair": "HU-AP",
+      "a1b1": 0,
+      "a1b0": 13,
+      "a0b1": 0,
+      "a0b0": 126,
+      "OR": 9.37037037037037,
+      "fisher_p": 1.0,
+      "note": "Haldane-Anscombe 0.5 correction applied (zero cell)",
+      "n": 139
+    },
+    {
+      "arm": "control",
+      "pair": "HU-VO",
+      "a1b1": 0,
+      "a1b0": 13,
+      "a0b1": 5,
+      "a0b0": 121,
+      "OR": 0.8181818181818182,
+      "fisher_p": 1.0,
+      "note": "Haldane-Anscombe 0.5 correction applied (zero cell)",
+      "n": 139
+    },
+    {
+      "arm": "control",
+      "pair": "AP-VO",
+      "a1b1": 0,
+      "a1b0": 0,
+      "a0b1": 5,
+      "a0b0": 134,
+      "OR": 24.454545454545453,
+      "fisher_p": 1.0,
+      "note": "Haldane-Anscombe 0.5 correction applied (zero cell)",
+      "n": 139
+    }
+  ],
+  "D_independence": [
+    {
+      "arm": "call",
+      "n": 139,
+      "constant_behaviours": [],
+      "G2_independence": 36.94789259046931,
+      "df_independence": 4,
+      "df_effective": 4,
+      "p_independence_asymptotic": 1.846379769077089e-07,
+      "df_note": "full 2x2x2 table, nominal df",
+      "G2_perm_median": 3.477994595633884,
+      "G2_perm_p95": 10.110941860026264,
+      "n_perm_exceed": 0,
+      "p_permutation": 0.0,
+      "p_permutation_resolution": 0.0005,
+      "p_permutation_reported": "p < 0.0005",
+      "perm_note": "permutation null keeps the marginals and destroys only the association, so it is valid with structural zeros",
+      "G2_HUxAP": 23.480177599373345,
+      "df_HUxAP": 3,
+      "G2_HUxVO": 19.006707563724465,
+      "df_HUxVO": 3,
+      "G2_APxVO": 27.499941687112468,
+      "df_APxVO": 3,
+      "best_pair_model": "HUxVO",
+      "G2_best_pair": 19.006707563724465,
+      "df_best_pair": 3,
+      "G2_drop_vs_independence": 17.941185026744844
+    },
+    {
+      "arm": "control",
+      "n": 139,
+      "constant_behaviours": [
+        "AP"
+      ],
+      "G2_independence": 1.0009585026965513,
+      "df_independence": 4,
+      "df_effective": 1,
+      "p_independence_asymptotic": 0.31707868937030526,
+      "df_note": "one or more behaviours are constant within this arm, so the nominal df=4 is not attainable; the effective df collapses to 1 and the asymptotic p is reported on that df. The permutation p is unaffected because it re-uses the same degenerate marginals.",
+      "G2_perm_median": 1.0009585026965513,
+      "G2_perm_p95": 3.5518939320247256,
+      "n_perm_exceed": 1400,
+      "p_permutation": 0.7,
+      "p_permutation_resolution": 0.0005,
+      "p_permutation_reported": "p = 0.7000",
+      "perm_note": "permutation null keeps the marginals and destroys only the association, so it is valid with structural zeros",
+      "G2_HUxAP": 1.0009585022640153,
+      "df_HUxAP": 3,
+      "G2_HUxVO": 5.572418980728616e-09,
+      "df_HUxVO": 3,
+      "G2_APxVO": 1.0009585019063245,
+      "df_APxVO": 3,
+      "best_pair_model": "HUxVO",
+      "G2_best_pair": 5.572418980728616e-09,
+      "df_best_pair": 3,
+      "G2_drop_vs_independence": 1.0009584971241323
+    }
+  ],
+  "E_combo_models": [
+    {
+      "model": "call_vs_control",
+      "combo": "HU0_AP0_VO0",
+      "n": 278,
+      "n_event": 170,
+      "beta": -2.4855207118263865,
+      "se": 0.306935128902905,
+      "OR": 0.08328217720492687,
+      "z": -8.097869803011859,
+      "p": 6.661338147750939e-16,
+      "note": "Firth penalised logistic",
+      "q_bh": 5.329070518200751e-15
+    },
+    {
+      "model": "call_vs_control",
+      "combo": "HU0_AP0_VO1",
+      "n": 278,
+      "n_event": 34,
+      "beta": 1.8761908491914905,
+      "se": 0.4836028506553221,
+      "OR": 6.528589058001184,
+      "z": 3.879610814223067,
+      "p": 0.00010462372920838625,
+      "note": "Firth penalised logistic",
+      "q_bh": 0.000418494916833545
+    },
+    {
+      "model": "call_vs_control",
+      "combo": "HU0_AP1_VO0",
+      "n": 278,
+      "n_event": 1,
+      "beta": 1.1058065643019845,
+      "se": 1.6432721959500973,
+      "OR": 3.0216606498190344,
+      "z": 0.6729296382104463,
+      "p": 0.5009920555456047,
+      "note": "Firth penalised logistic",
+      "q_bh": 0.5725623491949767
+    },
+    {
+      "model": "call_vs_control",
+      "combo": "HU0_AP1_VO1",
+      "n": 278,
+      "n_event": 5,
+      "beta": 2.4343956750177367,
+      "se": 1.4873544227831657,
+      "OR": 11.408921933083672,
+      "z": 1.6367287028080701,
+      "p": 0.10168716882134365,
+      "note": "Firth penalised logistic",
+      "q_bh": 0.16269947011414984
+    },
+    {
+      "model": "call_vs_control",
+      "combo": "HU1_AP0_VO0",
+      "n": 278,
+      "n_event": 23,
+      "beta": -0.27475300125291485,
+      "se": 0.4315898678674728,
+      "OR": 0.7597597597597664,
+      "z": -0.6366066993428181,
+      "p": 0.5243810603415477,
+      "note": "Firth penalised logistic",
+      "q_bh": 0.5243810603415477
+    },
+    {
+      "model": "call_vs_control",
+      "combo": "HU1_AP0_VO1",
+      "n": 278,
+      "n_event": 28,
+      "beta": 4.267091278195637,
+      "se": 1.4373523579163041,
+      "OR": 71.31390134528006,
+      "z": 2.9687162334930446,
+      "p": 0.002990466159139782,
+      "note": "Firth penalised logistic",
+      "q_bh": 0.007974576424372751
+    },
+    {
+      "model": "call_vs_control",
+      "combo": "HU1_AP1_VO0",
+      "n": 278,
+      "n_event": 3,
+      "beta": 1.9676501356915508,
+      "se": 1.5220896873124479,
+      "OR": 7.153846153844949,
+      "z": 1.292729431184721,
+      "p": 0.19610465490160833,
+      "note": "Firth penalised logistic",
+      "q_bh": 0.26147287320214446
+    },
+    {
+      "model": "call_vs_control",
+      "combo": "HU1_AP1_VO1",
+      "n": 278,
+      "n_event": 14,
+      "beta": 3.473054672675904,
+      "se": 1.4488256084931341,
+      "OR": 32.23505976095129,
+      "z": 2.397151632547474,
+      "p": 0.016523084432530366,
+      "note": "Firth penalised logistic",
+      "q_bh": 0.03304616886506073
+    }
+  ],
+  "E_family_size": 8,
+  "F_combo_by_calltype": [
+    {
+      "combo": "HU0_AP0_VO0",
+      "n": 139,
+      "n_event": 49,
+      "beta_mod": -0.1539103454741166,
+      "OR_mod_vs_flat": 0.8573488827735053,
+      "p_mod": 0.7659857156970888,
+      "beta_tv": -0.38101218497968964,
+      "OR_tv_vs_flat": 0.6831695651619071,
+      "p_tv": 0.402471821185618,
+      "note": "Firth logistic, iters=9",
+      "q_mod_bh": 0.8754122465109587,
+      "q_tv_bh": 0.6439549138969888
+    },
+    {
+      "combo": "HU0_AP0_VO1",
+      "n": 139,
+      "n_event": 29,
+      "beta_mod": -0.4935480605782403,
+      "OR_mod_vs_flat": 0.6104566101648281,
+      "p_mod": 0.47841066407634303,
+      "beta_tv": 0.7636353347870448,
+      "OR_tv_vs_flat": 2.146063716927434,
+      "p_tv": 0.12520945235966074,
+      "note": "Firth logistic, iters=8",
+      "q_mod_bh": 0.7654570625221488,
+      "q_tv_bh": 0.500837809438643
+    },
+    {
+      "combo": "HU0_AP1_VO0",
+      "n": 139,
+      "n_event": 1,
+      "beta_mod": -0.0030758159639341447,
+      "OR_mod_vs_flat": 0.9969289095118483,
+      "p_mod": 0.9984771079729515,
+      "beta_tv": 0.7248084853192472,
+      "OR_tv_vs_flat": 2.0643357115115917,
+      "p_tv": 0.5714049055865205,
+      "note": "Firth logistic, iters=79",
+      "q_mod_bh": 0.9984771079729515,
+      "q_tv_bh": 0.6530341778131662
+    },
+    {
+      "combo": "HU0_AP1_VO1",
+      "n": 139,
+      "n_event": 5,
+      "beta_mod": 2.305759495888982,
+      "OR_mod_vs_flat": 10.031794466473613,
+      "p_mod": 0.09180171006170057,
+      "beta_tv": 1.3242085871890228,
+      "OR_tv_vs_flat": 3.7592090911946894,
+      "p_tv": 0.3375795277427822,
+      "note": "Firth logistic, iters=20",
+      "q_mod_bh": 0.7344136804936046,
+      "q_tv_bh": 0.9002120739807525
+    },
+    {
+      "combo": "HU1_AP0_VO0",
+      "n": 139,
+      "n_event": 10,
+      "beta_mod": 1.0282165557948744,
+      "OR_mod_vs_flat": 2.7960747420585528,
+      "p_mod": 0.20718366689079604,
+      "beta_tv": 0.5373947459209693,
+      "OR_tv_vs_flat": 1.7115420468220792,
+      "p_tv": 0.4972156492209818,
+      "note": "Firth logistic, iters=17",
+      "q_mod_bh": 0.8287346675631841,
+      "q_tv_bh": 0.6629541989613091
+    },
+    {
+      "combo": "HU1_AP0_VO1",
+      "n": 139,
+      "n_event": 28,
+      "beta_mod": -0.6774263689892029,
+      "OR_mod_vs_flat": 0.5079225168162409,
+      "p_mod": 0.2188380762236939,
+      "beta_tv": -1.1414194505864257,
+      "OR_tv_vs_flat": 0.31936537655791924,
+      "p_tv": 0.023880959885885344,
+      "note": "Firth logistic, iters=10",
+      "q_mod_bh": 0.5835682032631837,
+      "q_tv_bh": 0.19104767908708276
+    },
+    {
+      "combo": "HU1_AP1_VO0",
+      "n": 139,
+      "n_event": 3,
+      "beta_mod": 0.5507379525123444,
+      "OR_mod_vs_flat": 1.7345325483447576,
+      "p_mod": 0.6318325400897182,
+      "beta_tv": 0.23186566991688803,
+      "OR_tv_vs_flat": 1.2609503338880148,
+      "p_tv": 0.8365835628880562,
+      "note": "Firth logistic, iters=28",
+      "q_mod_bh": 0.8424433867862909,
+      "q_tv_bh": 0.8365835628880562
+    },
+    {
+      "combo": "HU1_AP1_VO1",
+      "n": 139,
+      "n_event": 14,
+      "beta_mod": 0.6039635444889818,
+      "OR_mod_vs_flat": 1.829355180704288,
+      "p_mod": 0.4263177305864452,
+      "beta_tv": 0.6333710331354635,
+      "OR_tv_vs_flat": 1.8839507471965657,
+      "p_tv": 0.34584842511804403,
+      "note": "Firth logistic, iters=16",
+      "q_mod_bh": 0.8526354611728904,
+      "q_tv_bh": 0.6916968502360881
+    }
+  ],
+  "G_model_selection": [
+    {
+      "arm": "call",
+      "model": "indep",
+      "n": 139,
+      "n_params": 3,
+      "loglik": -251.39764306573778,
+      "AIC": 508.79528613147556,
+      "BIC": 517.5987079308676
+    },
+    {
+      "arm": "call",
+      "model": "HUxVO",
+      "n": 139,
+      "n_params": 5,
+      "loglik": -242.42705055236536,
+      "AIC": 494.8541011047307,
+      "BIC": 509.52647077038415
+    },
+    {
+      "arm": "call",
+      "model": "sat",
+      "n": 139,
+      "n_params": 7,
+      "loglik": -232.9236967705031,
+      "AIC": 479.8473935410062,
+      "BIC": 500.38871107292107
+    },
+    {
+      "arm": "control",
+      "model": "indep",
+      "n": 139,
+      "n_params": 3,
+      "loglik": -64.71016874461844,
+      "AIC": 135.42033748923689,
+      "BIC": 144.22375928863974
+    },
+    {
+      "arm": "control",
+      "model": "HUxVO",
+      "n": 139,
+      "n_params": 5,
+      "loglik": -64.20968949605637,
+      "AIC": 138.41937899211274,
+      "BIC": 153.0917486577842
+    },
+    {
+      "arm": "control",
+      "model": "sat",
+      "n": 139,
+      "n_params": 7,
+      "loglik": -64.20968949327016,
+      "AIC": 142.41937898654032,
+      "BIC": 162.96069651848035
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+ "metrics": {
+  "pages": 44,
+  "body_pages": 23,
+  "submitted": 25,
+  "front_pages": 2,
+  "appendix_pages": 0,
+  "body_nos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "abstract_words": 410,
+  "body_words": 8463,
+  "distinct_numbers": 443,
+  "cjk_body": 0,
+  "cjk_all": 0,
+  "figures": 12,
+  "tables": 30,
+  "references": 15,
+  "equations": 15,
+  "listings": 1,
+  "font_sizes": {
+   "10.5": 48836,
+   "9.0": 5691,
+   "12.0": 1256,
+   "7.5": 1140,
+   "8.5": 648,
+   "15.0": 392,
+   "8.0": 291,
+   "7.0": 255,
+   "8.4": 119,
+   "9.5": 88,
+   "7.8": 74,
+   "11.0": 22,
+   "5.0": 12,
+   "5.3": 9,
+   "6.0": 2,
+   "7.4": 2
+  },
+  "page_table": [
+   {
+    "i": 1,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nTeam Number:\napmcm00000000\nProblem Chosen:\nC\n2026 APMCM summary sheet\nAfrican penguins (Spheniscus demersus) are critically endangered, and their survival depends on\nacoustic contact at sea where vision is unreliable. We model the acoustic structure, propagation\nloss, behavioural response and conservation value of three sea-surface call types (flat, modulated\nand two-voice) from 108 call recordings, 139 paired playback trials and nine propagation tables\nspanning 4–256 m.\nFor Problem 1, we audit missingness before modelling it and find that it is not a nuisance but a\nfingerprint of the recording protocol. Two acoustic variables are absent in mutually exclusive subsets\nof the three call types, and a classifier that sees only the two missing-value indicators reaches 0.95",
+    "head_text": "Team Capmcm00000000\nTeam Number:\napmcm00000000\nProblem Chosen:\nC\n2026 APMCM summary sheet\nAfrican penguins (Spheniscus demersus) are critically endangered, and their survival depends on\nacoustic contact at sea where vision is unreliable. We model the acoustic structure, propagation"
+   },
+   {
+    "i": 2,
+    "page_no": null,
+    "page_of": null,
+    "team": false,
+    "first_line": "Contents",
+    "text_head": "Contents\n1\nIntroduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\n2\nData and problem analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\n3\nAssumptions and notation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n2\n4\nProblem 1: acoustic structure and the missingness trap . . . . . . . . . . . . . . . .\n3\n5",
+    "head_text": "Contents\n1\nIntroduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\n2\nData and problem analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\n3"
+   },
+   {
+    "i": 3,
+    "page_no": 1,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 1 of 23\nI. Introduction\n1 . 1 Background and motivation\nThe African penguin is listed as Critically Endangered [2] [3]. The population is declining\nat about 8% per year, and some projections place wild extinction near 2035. The species breeds,\nmoults and rests on land but forages in an open marine environment where individuals are sepa-\nrated by tens to hundreds of metres and where waves, light and visibility make visual signalling\nunreliable. Acoustic signalling is a plausible mechanism for maintaining contact, recognizing com-\npanions and recruiting foraging groups [4] [5] [6] [7]. The calls are loud and donkey-like [8] [9],\nand a chorus of simultaneous calls creates substantial ambient noise [10] [11]. Which call travels\nfarthest, which elicits which behaviour, and how group size changes the probability of a response\nare directly relevant to acoustic monitoring and to playback-based conservation.\nThe provided data contain three complementary views of the same system. Data01 gives 11",
+    "head_text": "Team Capmcm00000000\nPage 1 of 23\nI. Introduction\n1 . 1 Background and motivation\nThe African penguin is listed as Critically Endangered [2] [3]. The population is declining\nat about 8% per year, and some projections place wild extinction near 2035. The species breeds,\nmoults and rests on land but forages in an open marine environment where individuals are sepa-\nrated by tens to hundreds of metres and where waves, light and visibility make visual signalling"
+   },
+   {
+    "i": 4,
+    "page_no": 2,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 2 of 23\nings), mod (40) and tv (24). Duration, F01, peak frequency and the three quartiles are complete. F02\nis missing in 84 of 108 rows and pulse rate in 54 of 108. The missingness is not scattered: F02 is\nmissing for every flat and every mod recording and present for every tv recording, while pulse rate\nis missing for all 44 flat calls but only 6 of 40 mod and 4 of 24 tv calls. This pattern is the subject\nof Section 4.\n2 . 2 Playback experiments (Data02)\nData02 has 278 rows and 40 columns: 139 experiments each contribute one natural-call row\nand one control row. Call-type counts among natural-call rows are flat 48, mod 33 and tv 58, and\ncontext splits into commuting, searching and after. Nominal distances span 5–200 m but the design\nis strongly unbalanced, with the bulk of the rows at 50–100 m and only a handful at the extremes.\nThere are 29 playback tracks. Group size ranges from 1 to 40 with median 8 and a long right tail;\n1492 penguins were observed in total. We also found that 90 of 139 pairs (64.75%) have different",
+    "head_text": "Team Capmcm00000000\nPage 2 of 23\nings), mod (40) and tv (24). Duration, F01, peak frequency and the three quartiles are complete. F02\nis missing in 84 of 108 rows and pulse rate in 54 of 108. The missingness is not scattered: F02 is\nmissing for every flat and every mod recording and present for every tv recording, while pulse rate\nis missing for all 44 flat calls but only 6 of 40 mod and 4 of 24 tv calls. This pattern is the subject\nof Section 4.\n2 . 2 Playback experiments (Data02)"
+   },
+   {
+    "i": 5,
+    "page_no": 3,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 3 of 23\nnoise floor, not a calibrated sound-pressure level. Slope comparisons are meaningful; dB differ-\nences are read as correlation loss. This fails if the four-channel means disagree on the ordering\nof the three call types at 4 m.\n3. The 139 natural-call rows and their 139 control rows share experiment, date, track and group\nsize, and treatment is assigned independently of individual responsiveness. The pairing is im-\nperfect on distance (median absolute mismatch 20 m, maximum 150 m), so distance enters\nas an experiment-level covariate. This fails if the within-pair response correlation is indistin-\nguishable from the between-pair correlation.\n4. Npenguins is a noisy but unbiased count of the animals exposed to the playback (median 8,\nfour bins from 1–4 to 20 or more). This fails if the response rate is non-monotone in the count\nonce distance is held fixed.\n5. Sea state, wind and ambient noise are unobserved; their average effect is absorbed by context",
+    "head_text": "Team Capmcm00000000\nPage 3 of 23\nnoise floor, not a calibrated sound-pressure level. Slope comparisons are meaningful; dB differ-\nences are read as correlation loss. This fails if the four-channel means disagree on the ordering\nof the three call types at 4 m.\n3. The 139 natural-call rows and their 139 control rows share experiment, date, track and group\nsize, and treatment is assigned independently of individual responsiveness. The pairing is im-\nperfect on distance (median absolute mismatch 20 m, maximum 150 m), so distance enters"
+   },
+   {
+    "i": 6,
+    "page_no": 4,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 4 of 23\nPermutation importance confirms the mechanism. In the full arm the F02 indicator has impor-\ntance 0.390 and the pulse-rate indicator 0.276, an order of magnitude above every acoustic feature.\nIn the acoustic-only arm no single feature dominates. We exclude all missing-value indicators from\nevery downstream model and treat 0.456 as the honest measure of call-type separability.\nA protocol field such as “F02 not measured” is metadata, not a property of the sound; using it\nas a predictor answers “which protocol produced this row?” instead of “what does this call sound\nlike?”. A protocol classifier at 95% cannot transfer to a new recording team, because the missing-\nness pattern is not a stable acoustic signature, whereas an acoustic classifier at 45% can in principle\ntransfer to a new sensor and colony. We report the missingness result as a warning about the dataset,\nnot as a deployable model. The same argument explains why the hierarchical mod-versus-tv com-\nparison jumps to AUC 1.000 in the full arm: the indicator is a perfect label copy for those two\nclasses.",
+    "head_text": "Team Capmcm00000000\nPage 4 of 23\nPermutation importance confirms the mechanism. In the full arm the F02 indicator has impor-\ntance 0.390 and the pulse-rate indicator 0.276, an order of magnitude above every acoustic feature.\nIn the acoustic-only arm no single feature dominates. We exclude all missing-value indicators from\nevery downstream model and treat 0.456 as the honest measure of call-type separability.\nA protocol field such as “F02 not measured” is metadata, not a property of the sound; using it\nas a predictor answers “which protocol produced this row?” instead of “what does this call sound"
+   },
+   {
+    "i": 7,
+    "page_no": 5,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 5 of 23\nvalues, carry the class information.\n4 . 3 Nonparametric tests and effect sizes\nTable 13 reports Kruskal–Wallis tests together with a 10,000-permutation ANOVA and the\npairwise Mann–Whitney raw and Holm values. Only two of the nine measures separate the call\ntypes: F01 (H = 9.14, p = 0.010, ε2 = 0.068) and peak frequency (H = 12.28, p = 0.002,\nε2 = 0.098), both with small effects. Duration is not significant, and Q50 is raw-p borderline\n(H = 6.43, p = 0.040) but loses significance under permutation. The remaining five measures —\nQ25, Q75, bandwidth, Bowley skewness and centroid — do not differ.\nPairwise Mann–Whitney tests with Holm correction sharpen the picture. Common-language\neffect sizes lie in the 0.66–0.70 band for every contrast, which is detectable but not enough to support\nthree well-separated acoustic classes. After the family correction only F01 and peak frequency\nretain significance; the mod-versus-tv F01 contrast and the Q50 flat-versus-tv contrast fall below",
+    "head_text": "Team Capmcm00000000\nPage 5 of 23\nvalues, carry the class information.\n4 . 3 Nonparametric tests and effect sizes\nTable 13 reports Kruskal–Wallis tests together with a 10,000-permutation ANOVA and the\npairwise Mann–Whitney raw and Holm values. Only two of the nine measures separate the call\ntypes: F01 (H = 9.14, p = 0.010, ε2 = 0.068) and peak frequency (H = 12.28, p = 0.002,\nε2 = 0.098), both with small effects. Duration is not significant, and Q50 is raw-p borderline"
+   },
+   {
+    "i": 8,
+    "page_no": 6,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 6 of 23\nflat mod\ntv\n0.2\n0.4\n0.6\nDuration (s)\n(a)\nflat mod\ntv\n250\n300\nF01 (Hz)",
+    "head_text": "Team Capmcm00000000\nPage 6 of 23\nflat mod\ntv\n0.2\n0.4\n0.6\nDuration (s)"
+   },
+   {
+    "i": 9,
+    "page_no": 7,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 7 of 23\n4 . 6 Missingness as a measurement signature\nThe missingness is not noise to be imputed; it is a signature of the recording protocol. F02 is\npresent for all 24 two-voice calls and absent for all 44 flat and all 40 modulated calls (χ2 = 108.00,\ndf = 2, p = 3.53×10−24, Cramér’s V = 1.000), so the rule “F02 observed iff two-voice” reproduces\nall 108 rows and no detection-probability model for F02 can be separated from call type. Pulse rate\nis observed for 34 of 40 modulated and 20 of 24 two-voice calls but never for flat (χ2 = 74.27,\np = 7.47 × 10−17, V = 0.829). A Firth-penalised logistic model of pulse-rate observability (n =\n108, 54 observed) retains only call type (modulated odds ratio 357.6, p = 5.4 × 10−5; two-voice\n298.1, p = 1.3 × 10−4), while duration (p = 0.832) and peak frequency (p = 0.429) carry no\nsignal, which rejects a signal-to-noise account of the censoring. Direct analysis of the three supplied\nexemplars identifies the mechanism: only the two-voice call contains two fundamentals (281.25 and\n319.34 Hz, ∆= 38.09 Hz), which F02 requires, and the pulse detector runs in a 5–150 Hz band in",
+    "head_text": "Team Capmcm00000000\nPage 7 of 23\n4 . 6 Missingness as a measurement signature\nThe missingness is not noise to be imputed; it is a signature of the recording protocol. F02 is\npresent for all 24 two-voice calls and absent for all 44 flat and all 40 modulated calls (χ2 = 108.00,\ndf = 2, p = 3.53×10−24, Cramér’s V = 1.000), so the rule “F02 observed iff two-voice” reproduces\nall 108 rows and no detection-probability model for F02 can be separated from call type. Pulse rate\nis observed for 34 of 40 modulated and 20 of 24 two-voice calls but never for flat (χ2 = 74.27,"
+   },
+   {
+    "i": 10,
+    "page_no": 8,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 8 of 23\nwhere k is the number of free parameters [12]. AIC and BIC reward fit but not extrapolation. We add\nleave-one-distance-out cross-validation: each of the seven distances is held out in turn, the model is\nrefitted to the other six, and the predicted value is compared with the observed mean. The reported\nLODO-RMSE is\nLODO-RMSE =\nv\nu\nu\nt1\n7\n7\nX",
+    "head_text": "Team Capmcm00000000\nPage 8 of 23\nwhere k is the number of free parameters [12]. AIC and BIC reward fit but not extrapolation. We add\nleave-one-distance-out cross-validation: each of the seven distances is held out in turn, the model is\nrefitted to the other six, and the predicted value is compared with the observed mean. The reported\nLODO-RMSE is\nLODO-RMSE =\nv"
+   },
+   {
+    "i": 11,
+    "page_no": 9,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 9 of 23\n101\n102\nDistance (m)\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nFidelity F\nflat: hill4\nmod: hill4",
+    "head_text": "Team Capmcm00000000\nPage 9 of 23\n101\n102\nDistance (m)\n0.0\n0.2\n0.4"
+   },
+   {
+    "i": 12,
+    "page_no": 10,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 10 of 23\nFidelity threshold F\n50\n100\n150\n200\n250\nEffective distance (m)\nbands: 95% bootstrap CI at d30-d70\nflat (hill4)\nmod (hill4)\ntv (logit4)\nFigure 5 Effective communication distance as a function of the recognition threshold. Vertical lines mark",
+    "head_text": "Team Capmcm00000000\nPage 10 of 23\nFidelity threshold F\n50\n100\n150\n200\n250"
+   },
+   {
+    "i": 13,
+    "page_no": 11,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 11 of 23\n5 . 6 Physical benchmark\nA spherical wave loses 20 log10(d2/d1) decibels when distance doubles, i.e. 6.02 dB per dou-\nbling. Atmospheric absorption at 1 kHz, 20◦C and 80% relative humidity is about 5 dB/km, and sea-\nsurface roughness adds a path-difference term. Using a grazing angle of 10◦, sound speed 343 m/s\nand roughness height 0.10 m, the roughness loss at the seven distances totals 1.76 dB. The physical\nbenchmark for the 4-to-256 m change is\nLphys(d) = 20 log10\nd\n4 + αatm(d −4) + Lrough(d),\n(10)\nwith αatm = 0.005 dB/m; at 256 m it totals 39.14 dB.\nThe empirical fits tell a different story. The exponential-equivalent decay scale runs from",
+    "head_text": "Team Capmcm00000000\nPage 11 of 23\n5 . 6 Physical benchmark\nA spherical wave loses 20 log10(d2/d1) decibels when distance doubles, i.e. 6.02 dB per dou-\nbling. Atmospheric absorption at 1 kHz, 20◦C and 80% relative humidity is about 5 dB/km, and sea-\nsurface roughness adds a path-difference term. Using a grazing angle of 10◦, sound speed 343 m/s\nand roughness height 0.10 m, the roughness loss at the seven distances totals 1.76 dB. The physical\nbenchmark for the 4-to-256 m change is"
+   },
+   {
+    "i": 14,
+    "page_no": 12,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 12 of 23\n1.12 and 2.25 beyond 64 m. No d′ = 1 or d′ = 2 crossing exists on the fidelity axis for any call\ntype, so the anchor is undefined and we report that instead of imposing one; both statements hold\ninside the 4 to 256 m window we measured.\nThe analysis still yields two positive results. First, a fixed F = 0.5 is not a constant-evidence\ncriterion: it carries 1.63, 3.28 and 2.98 standard units of evidence at 4 m but 10.09, 11.36 and 12.32\nat 256 m, which quantifies why the ladder cannot be defended as a psychophysical boundary and is\nwhy the thresholds are reported as a sensitivity family, not as a law. Second, the fitted decay curves\ntrack the data-derived equal-error criterion to within 0.023, 0.058 and 0.078 fidelity units over 4–\n32 m, which validates the fitted models independently of any threshold choice. Composite fidelity\nis not itself an identification statistic: its AUC falls to 0.019–0.117 for flat calls at 64–256 m, so a\nhigh fidelity score does not guarantee that a receiver could name the call.\n5 . 8 A first-principles propagation model as a falsification test",
+    "head_text": "Team Capmcm00000000\nPage 12 of 23\n1.12 and 2.25 beyond 64 m. No d′ = 1 or d′ = 2 crossing exists on the fidelity axis for any call\ntype, so the anchor is undefined and we report that instead of imposing one; both statements hold\ninside the 4 to 256 m window we measured.\nThe analysis still yields two positive results. First, a fixed F = 0.5 is not a constant-evidence\ncriterion: it carries 1.63, 3.28 and 2.98 standard units of evidence at 4 m but 10.09, 11.36 and 12.32\nat 256 m, which quantifies why the ladder cannot be defended as a psychophysical boundary and is"
+   },
+   {
+    "i": 15,
+    "page_no": 13,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 13 of 23\nrises only mildly from flat to tv, so call type is a weak lever compared with context: commuting and\nafter-context trials sit near 53%, while searching trials reach 94.7% (36/38). Context, not call type,\nis the dominant behavioural modifier.\n6 . 2 Paired tests\nWithin the 139 experiments the natural-call arm responds far more often than its own control.\nThe discordant cells are overwhelmingly call-only, and the exact odds ratio is 37.0 with a risk ratio of\n5.0 and Cohen’s h = 1.134 at p = 7.75×10−20. Head-up and vocalisation show the same direction,\nwith odds ratios of 15.0 and 36.5. Approach is rarer: no control trial produced an approach, so the\nodds ratio is unbounded and the Haldane–Anscombe correction gives 47.0. Cell counts, interval\nestimates and exact p values for all four behaviours are in Table 17. The paired odds ratio is estimated\nfrom the discordant cells as\nc",
+    "head_text": "Team Capmcm00000000\nPage 13 of 23\nrises only mildly from flat to tv, so call type is a weak lever compared with context: commuting and\nafter-context trials sit near 53%, while searching trials reach 94.7% (36/38). Context, not call type,\nis the dominant behavioural modifier.\n6 . 2 Paired tests\nWithin the 139 experiments the natural-call arm responds far more often than its own control.\nThe discordant cells are overwhelmingly call-only, and the exact odds ratio is 37.0 with a risk ratio of"
+   },
+   {
+    "i": 16,
+    "page_no": 14,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 14 of 23\nthe group-size signal, whereas approach is rare enough (n = 23 positives) that its interval is wide.\nThis pattern is ecologically coherent: in a large group a bird is less likely to lift its head or call in\nresponse, but a bird that does decide to approach still does so.\ncontrol\ncall\n0.0\n0.2\n0.4\n0.6\n0.8\nResponse rate\n12.9%",
+    "head_text": "Team Capmcm00000000\nPage 14 of 23\nthe group-size signal, whereas approach is rare enough (n = 23 positives) that its interval is wide.\nThis pattern is ecologically coherent: in a large group a bird is less likely to lift its head or call in\nresponse, but a bird that does decide to approach still does so.\ncontrol\ncall\n0.0"
+   },
+   {
+    "i": 17,
+    "page_no": 15,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 15 of 23\n1-4\n5-9\n10-19\n20+\nGroup size bin\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nCall response rate",
+    "head_text": "Team Capmcm00000000\nPage 15 of 23\n1-4\n5-9\n10-19\n20+\nGroup size bin\n0.0"
+   },
+   {
+    "i": 18,
+    "page_no": 16,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 16 of 23\np = 5.83 × 10−20). Mixed-type trials, containing at least two call types, are far more common\nafter natural calls than after controls (χ2 = 45.09, p = 1.88 × 10−11). Conditional on vocalising,\nhowever, the number of tokens is similar, so the treatment acts mainly on whether a bird joins the\nchorus, not on how much an already-vocal bird says.\nSequence length tracks the group-size effect: Spearman ρ = −0.478 (p = 2.65 × 10−9)\nbetween tokens and group size, with the mean token count falling from 1.848 in groups of 1–4 to\n0.710 in groups of 20 or more. Distance has no detectable effect on token count. Call-type matching\nis weak: the observed number of matches exceeds the random-type expectation by about a tenth, and\nonly flat exceeds its chance level. Among the trials with repeated types the most frequent type takes\nabout two thirds of the tokens and only about a fifth of the sequences are all-same, so sequences\nmix call types rather than repeating one. Per-cell counts, the conditional token comparison and the\nmatching statistics are in Table 25. The vocal channel amplifies the probability of a response and",
+    "head_text": "Team Capmcm00000000\nPage 16 of 23\np = 5.83 × 10−20). Mixed-type trials, containing at least two call types, are far more common\nafter natural calls than after controls (χ2 = 45.09, p = 1.88 × 10−11). Conditional on vocalising,\nhowever, the number of tokens is similar, so the treatment acts mainly on whether a bird joins the\nchorus, not on how much an already-vocal bird says.\nSequence length tracks the group-size effect: Spearman ρ = −0.478 (p = 2.65 × 10−9)\nbetween tokens and group size, with the mean token count falling from 1.848 in groups of 1–4 to"
+   },
+   {
+    "i": 19,
+    "page_no": 17,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 17 of 23\n6 . 8 The response combination as a joint distribution\nThe eight observed behaviour combinations cannot be tested with a contingency χ2: five of\neight cells contain no control trial and six of sixteen cells have expected counts below five (minimum\n0.50), so the asymptotic null is unattainable and a significant statistic would be an artefact of that\ndegeneracy. We instead fit log-linear models to the 2 × 2 × 2 table of heads-up, approach and\nvocalisation, and test mutual independence against a 2000-draw permutation null that preserves the\ndegenerate marginals.\nUnder playback, mutual independence is rejected (G2 = 36.95, df = 4, p = 1.85 × 10−7;\npermutation p < 0.0005). The pairwise model that best explains the departure is heads-up by\nvocalisation, where G2 falls to 19.01, a drop of 17.94, the largest of the three pairs; we report that\nlog-linear criterion instead of the marginal odds ratios, which do not condition on the third behaviour\nand would rank heads-up by approach first (5.82 against 4.75). Under control, independence is not",
+    "head_text": "Team Capmcm00000000\nPage 17 of 23\n6 . 8 The response combination as a joint distribution\nThe eight observed behaviour combinations cannot be tested with a contingency χ2: five of\neight cells contain no control trial and six of sixteen cells have expected counts below five (minimum\n0.50), so the asymptotic null is unattainable and a significant statistic would be an artefact of that\ndegeneracy. We instead fit log-linear models to the 2 × 2 × 2 table of heads-up, approach and\nvocalisation, and test mutual independence against a 2000-draw permutation null that preserves the"
+   },
+   {
+    "i": 20,
+    "page_no": 18,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 18 of 23\nwithin each call type; for mod the distance total index is 0.282, the lowest of the three. The first-\norder indices show the same ordering, and their sum is below 1 in every case, which indicates\ninteractions, especially between distance and context. For conservation planning this means that the\nbehavioural context of a playback is more important than the choice of call type or the exact distance,\na conclusion that would be invisible in a one-factor-at-a-time sensitivity analysis. Formally, with\nmodel output E = f(X1, . . . , Xk) and independent inputs, the first-order and total-order indices\nare\nSi = VarXi[E(E | Xi)]\nVar(E)\n,\nST\ni = 1 −VarX−i[E(E | X−i)]",
+    "head_text": "Team Capmcm00000000\nPage 18 of 23\nwithin each call type; for mod the distance total index is 0.282, the lowest of the three. The first-\norder indices show the same ordering, and their sum is below 1 in every case, which indicates\ninteractions, especially between distance and context. For conservation planning this means that the\nbehavioural context of a playback is more important than the choice of call type or the exact distance,\na conclusion that would be invisible in a one-factor-at-a-time sensitivity analysis. Formally, with\nmodel output E = f(X1, . . . , Xk) and independent inputs, the first-order and total-order indices"
+   },
+   {
+    "i": 21,
+    "page_no": 19,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 19 of 23\nabout 64 m, where flat falls fastest. The wide tv interval reflects the weak identification of its logit\ncurvature. It is not a data error, because the point estimate is stable while the upper tail is uncertain.\nTable 19 integrates the fitted response probability over the empirical group-size distribution.\nFor a group of size n at distance d, the expected number of responding individuals is\nRc(d) =\nX\nn\nn Pc(d, n) bp(n),\n(15)\nwhere Pc(d, n) is the fitted response probability for call type c and bp(n) is the observed relative\nfrequency of group size n. At 50 m a single playback is expected to recruit 3.13 individuals for flat,\n3.95 for mod and 4.45 for tv. At 200 m the expectations fall to 0.75, 1.32 and 1.23. The ordering",
+    "head_text": "Team Capmcm00000000\nPage 19 of 23\nabout 64 m, where flat falls fastest. The wide tv interval reflects the weak identification of its logit\ncurvature. It is not a data error, because the point estimate is stable while the upper tail is uncertain.\nTable 19 integrates the fitted response probability over the empirical group-size distribution.\nFor a group of size n at distance d, the expected number of responding individuals is\nRc(d) =\nX"
+   },
+   {
+    "i": 22,
+    "page_no": 20,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 20 of 23\nTable 2\nThe choice of call type depends on the objective. Each column is a decision objective a manager\ncould hold; the winner is in bold. Reliable and strict identification correspond to fidelity thresholds\nF = 0.5 and F = 0.7 (Section 5), the integrated radius to E = 0.2 (Section 7), and the last row to a\nsingle playback in front of a colony at 50 m. No call type wins every row.\nObjective\nflat\nmod\ntv\nDistance at F = 0.5 (m)\n85.3\n147.6",
+    "head_text": "Team Capmcm00000000\nPage 20 of 23\nTable 2\nThe choice of call type depends on the objective. Each column is a decision objective a manager\ncould hold; the winner is in bold. Reliable and strict identification correspond to fidelity thresholds\nF = 0.5 and F = 0.7 (Section 5), the integrated radius to E = 0.2 (Section 7), and the last row to a\nsingle playback in front of a colony at 50 m. No call type wins every row.\nObjective"
+   },
+   {
+    "i": 23,
+    "page_no": 21,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 21 of 23\nlarge groups cautiously: a low immediate response in a group of 20 or more does not imply that\nthe signal was unheard, because the approach-latency model shows that responders still react, only\nmore slowly. Monitoring should combine response counts with latency and with passive acoustic\ndetection, instead of treating a quiet large group as a failed playback.\nVIII. Sensitivity and robustness\nThe P1 result is robust to the classifier family: random forest, SVM and multinomial logit\nall give acoustic-only balanced accuracy well above chance and all give missing-only accuracy\n0.950. Median imputation is fitted inside each training fold, so no test-fold information leaks into\nthe acoustic arm; the only route to high accuracy is the missing indicators, which we refuse to treat\nas acoustic evidence.\nThe P2 result is robust to the model family for flat (Hill wins AIC, BIC, LODO and bootstrap\nselection) and for tv at the strict threshold. The mod result is the one place where the criterion",
+    "head_text": "Team Capmcm00000000\nPage 21 of 23\nlarge groups cautiously: a low immediate response in a group of 20 or more does not imply that\nthe signal was unheard, because the approach-latency model shows that responders still react, only\nmore slowly. Monitoring should combine response counts with latency and with passive acoustic\ndetection, instead of treating a quiet large group as a failed playback.\nVIII. Sensitivity and robustness\nThe P1 result is robust to the classifier family: random forest, SVM and multinomial logit"
+   },
+   {
+    "i": 24,
+    "page_no": 22,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 22 of 23\n9 . 2 What 108 recordings cannot support\nThe limitations are equally explicit. Data01 has 108 calls and the missingness is not missing at\nrandom, so the acoustic-only interval cannot be narrowed without new recordings. Data02 is unbal-\nanced in distance and group size, and 90 of 139 pairs differ in distance between the call and control\nrows, so the paired design controls the experiment-level contrast but cannot recover a clean dis-\ntance response. The propagation tables are not repeated measures, which makes the row-level block\nbootstrap an approximation. The composite fidelity is a normalized correlation, not a calibrated\nsound level, so dB comparisons are shape comparisons. The two-voice logit curvature is weakly\nidentified. Behaviour is observed at group level, so the audience-effect interpretation remains a\nmechanism hypothesis and not a measured process.\n9 . 3 Future work\nThree extensions would change the conclusions rather than decorate them. A single calibrated",
+    "head_text": "Team Capmcm00000000\nPage 22 of 23\n9 . 2 What 108 recordings cannot support\nThe limitations are equally explicit. Data01 has 108 calls and the missingness is not missing at\nrandom, so the acoustic-only interval cannot be narrowed without new recordings. Data02 is unbal-\nanced in distance and group size, and 90 of 139 pairs differ in distance between the call and control\nrows, so the paired design controls the experiment-level contrast but cannot recover a clean dis-\ntance response. The propagation tables are not repeated measures, which makes the row-level block"
+   },
+   {
+    "i": 25,
+    "page_no": 23,
+    "page_of": 23,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nPage 23 of 23\n[3] R. B. Sherley, R. J. M. Crawford, B. M. Dyer, et al., The conservation status of African penguins[J], Bird\nConserv. Int., 2020, 30: 1–18.\n[4] T. Aubin, P. Jouventin, C. Hildebrand, Penguins use the two-voice system to recognize each other[J], Proc. R.\nSoc. B, 2000, 267: 1081–1087.\n[5] P. Jouventin, T. Aubin, Acoustic systems in birds: a review[J], Behaviour, 2002, 139: 1083–1108.\n[6] L. Favaro, C. Gili, C. Rugna, et al., Vocal individuality and species divergence in contact calls of African\npenguins[J], Bioacoustics, 2015, 24: 245–260.\n[7] A. Searby, P. Jouventin, The role of vocalizations in individual recognition of the African penguin[J], Bird\nBehavior, 2005, 15: 45–56.\n[8] E. S. Morton, On the occurrence and significance of motivation-structural rules in some bird and mammal\nsounds[J], Am. Nat., 1977, 111: 855–869.\n[9] J. W. Bradbury, S. L. Vehrencamp, Principles of Animal Communication, 2nd ed.[M], Sunderland: Sinauer,",
+    "head_text": "Team Capmcm00000000\nPage 23 of 23\n[3] R. B. Sherley, R. J. M. Crawford, B. M. Dyer, et al., The conservation status of African penguins[J], Bird\nConserv. Int., 2020, 30: 1–18.\n[4] T. Aubin, P. Jouventin, C. Hildebrand, Penguins use the two-voice system to recognize each other[J], Proc. R.\nSoc. B, 2000, 267: 1081–1087.\n[5] P. Jouventin, T. Aubin, Acoustic systems in birds: a review[J], Behaviour, 2002, 139: 1083–1108.\n[6] L. Favaro, C. Gili, C. Rugna, et al., Vocal individuality and species divergence in contact calls of African"
+   },
+   {
+    "i": 26,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-1\nXII. Appendix\n12 . 1 Report on Use of AI Tools\nAI tools were used for language editing, code review and LATEX formatting checks. All nu-\nmerical results were produced by the scripts in the appendix and stored in the accompanying results\nfiles; no numerical value was generated by a language model. The authors reviewed every model\nspecification, every diagnostic and every reported number.\n12 . 2 Data Dictionary\nTable 3 lists the three attachments and what each contributes. They are never pooled row-wise:\nthe recordings sample call types, the trials are paired experiments, and the propagation tables are\nrepeated calculations on a fixed distance grid.\nTable 3\nData dictionary. The three attachments are deliberately kept separate: they are sampled at different",
+    "head_text": "Team Capmcm00000000\nA-1\nXII. Appendix\n12 . 1 Report on Use of AI Tools\nAI tools were used for language editing, code review and LATEX formatting checks. All nu-\nmerical results were produced by the scripts in the appendix and stored in the accompanying results\nfiles; no numerical value was generated by a language model. The authors reviewed every model\nspecification, every diagnostic and every reported number."
+   },
+   {
+    "i": 27,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-2\nTable 4\nModel and inference settings that are held fixed across the reported results.\nSetting\nValue\nApplies to\nCurve family\nFour-parameter Hill and logit curves fitted per\ncall type and distance; both reported, the AIC\nwinner is not assumed\nP2\nModel selection\nAIC, BIC and leave-one-distance-out cross-",
+    "head_text": "Team Capmcm00000000\nA-2\nTable 4\nModel and inference settings that are held fixed across the reported results.\nSetting\nValue\nApplies to\nCurve family"
+   },
+   {
+    "i": 28,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-3\n9. python 07_make_tables.py, python 08_number_ledger.py\nRegenerate the tables and the claim ledger.\n12 . 5 Software and Data\nAll computations used Python 3.11.18 with NumPy, pandas, SciPy, scikit-learn, statsmodels\nand SALib; figures used Matplotlib; the paper used XeLaTeX with the apmcmthesis class. The\nanalysis is fully scripted. The main entry points are 01_p1.py (missingness and classification),\n02_p2.py and 02b_p2_post.py (propagation models), 03_p3.py (playback response), 04_p4.py\n(index and sensitivity), and 05_figures.py (figures). All result tables are in results/; all figures\nare in figures/. The data are the files distributed with the problem (Data01–Data11).\n12 . 6 Source Code\nThe listing below is an excerpt from the index and sensitivity solver; the complete source is\nprovided in code/.",
+    "head_text": "Team Capmcm00000000\nA-3\n9. python 07_make_tables.py, python 08_number_ledger.py\nRegenerate the tables and the claim ledger.\n12 . 5 Software and Data\nAll computations used Python 3.11.18 with NumPy, pandas, SciPy, scikit-learn, statsmodels\nand SALib; figures used Matplotlib; the paper used XeLaTeX with the apmcmthesis class. The\nanalysis is fully scripted. The main entry points are 01_p1.py (missingness and classification),"
+   },
+   {
+    "i": 29,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-4\n# ------------------------------------------------------------------ inputs\nparams = pd.read_csv(RES / \"p2_params.csv\")\ncomp = pd.read_csv(RES / \"p2_model_comparison.csv\")\nbootq = pd.read_csv(RES / \"p2_bootstrap.csv\")\ngee = pd.read_csv(RES / \"p3_gee.csv\")\ndf = load02()\ndf[\"Response\"] = df[\"ResponseYesNo\"].astype(int)\nsel = comp[comp.selected_LODO == True][[\"call_type\",\n\"model\"]].set_index(\"call_type\")[\"model\"].to_dict()\nprint(\"selected P2 models (LODO):\", sel)\ndef get_params(ctype):\nrow = params[(params.call_type == ctype) & (params.model == sel[ctype])].iloc[0]",
+    "head_text": "Team Capmcm00000000\nA-4\n# ------------------------------------------------------------------ inputs\nparams = pd.read_csv(RES / \"p2_params.csv\")\ncomp = pd.read_csv(RES / \"p2_model_comparison.csv\")\nbootq = pd.read_csv(RES / \"p2_bootstrap.csv\")\ngee = pd.read_csv(RES / \"p3_gee.csv\")\ndf = load02()"
+   },
+   {
+    "i": 30,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-5\nreturn ct\ndef P_main(ctype, d, n=MED_N):\nreturn 1.0 / (1.0 + np.exp(-eta(ctype, d, n)))\nCTX = {\"commuting\": 0.0, \"after\": g.loc[\"C(Context)[T.after]\", \"coef\"],\n\"searching\": g.loc[\"C(Context)[T.searching]\", \"coef\"]}\nC_MULT = {k: float(np.exp(v)) for k, v in CTX.items()}\nprint(\"context multipliers:\", C_MULT)\n# ------------------------------------------------- bootstrap F curves\ndef curve_from_quantiles(ctype, qrow):\n\"\"\"Monotone PCHIP in log-distance through F=0.3..0.7 thresholds.\"\"\"\npts = []\nfor thr, col in [(0.3, \"d30\"), (0.4, \"d40\"), (0.5, \"d50\"), (0.6, \"d60\"), (0.7,",
+    "head_text": "Team Capmcm00000000\nA-5\nreturn ct\ndef P_main(ctype, d, n=MED_N):\nreturn 1.0 / (1.0 + np.exp(-eta(ctype, d, n)))\nCTX = {\"commuting\": 0.0, \"after\": g.loc[\"C(Context)[T.after]\", \"coef\"],\n\"searching\": g.loc[\"C(Context)[T.searching]\", \"coef\"]}\nC_MULT = {k: float(np.exp(v)) for k, v in CTX.items()}"
+   },
+   {
+    "i": 31,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-6\nif y1 == y0:\nreturn float(grid[i])\nreturn float(np.exp(x0 - y0 * (x1 - x0) / (y1 - y0)))\n# point-estimate radii\nradii = []\nfor c in [\"flat\", \"mod\", \"tv\"]:\nf = lambda x, c=c: F_main(c, x)\npm = lambda x, c=c: P_main(c, x)\nradii.append(dict(call_type=c, model=sel[c],\nradius_E_02=solve_radius(f, pm, 0.2),\nradius_E_half=solve_radius(f, pm, relative_to_4=True),\nF4=float(F_main(c, 4.0)), P4=float(P_main(c, 4.0)),",
+    "head_text": "Team Capmcm00000000\nA-6\nif y1 == y0:\nreturn float(grid[i])\nreturn float(np.exp(x0 - y0 * (x1 - x0) / (y1 - y0)))\n# point-estimate radii\nradii = []\nfor c in [\"flat\", \"mod\", \"tv\"]:"
+   },
+   {
+    "i": 32,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-7\n# ---------------------------------------------------------------- E table\nrows = []\nfor c in [\"flat\", \"mod\", \"tv\"]:\nfor d in DISTANCES:\nf = float(F_main(c, d)); p = float(P_main(c, d))\nrows.append(dict(call_type=c, distance=d, F=f, P=p, C=1.0, E=f * p,\nE_exp2=np.nan))\nE_df = pd.DataFrame(rows)\nE_df.to_csv(RES / \"p4_E_table.csv\", index=False, encoding=\"utf-8-sig\")\nprint(\"\\n=== E(d), median group, commuting ===\")\nprint(E_df.pivot(index=\"distance\", columns=\"call_type\",\nvalues=\"E\").round(3).to_string())",
+    "head_text": "Team Capmcm00000000\nA-7\n# ---------------------------------------------------------------- E table\nrows = []\nfor c in [\"flat\", \"mod\", \"tv\"]:\nfor d in DISTANCES:\nf = float(F_main(c, d)); p = float(P_main(c, d))\nrows.append(dict(call_type=c, distance=d, F=f, P=p, C=1.0, E=f * p,"
+   },
+   {
+    "i": 33,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-8\nlp = np.log(np.clip(P_main(c, lhs[:, 0], lhs[:, 1]), 1e-4, None))\ny = lf + lp\n# context fixed at commuting: only the F and P margins vary\nZ = np.column_stack([lf, lp, y])\nC = np.corrcoef(Z, rowvar=False)\nP = np.linalg.pinv(C)\npc = [-P[i, 2] / np.sqrt(P[i, i] * P[2, 2]) for i in range(2)]\nshare = np.square(pc); share = share / share.sum()\nweight_rows.append(dict(call_type=c, w_F=float(share[0]), w_P=float(share[1]),\npcorr_F=float(pc[0]), pcorr_P=float(pc[1])))\nw_df = pd.DataFrame(weight_rows)\nw_df.to_csv(RES / \"p4_weights.csv\", index=False, encoding=\"utf-8-sig\")",
+    "head_text": "Team Capmcm00000000\nA-8\nlp = np.log(np.clip(P_main(c, lhs[:, 0], lhs[:, 1]), 1e-4, None))\ny = lf + lp\n# context fixed at commuting: only the F and P margins vary\nZ = np.column_stack([lf, lp, y])\nC = np.corrcoef(Z, rowvar=False)\nP = np.linalg.pinv(C)"
+   },
+   {
+    "i": 34,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-9\n# policy summary: distance at which E falls below the 0.2 level, and group-size penalty\npolicy = []\nfor c in [\"flat\", \"mod\", \"tv\"]:\nr = rad_tab[rad_tab.call_type == c].iloc[0]\npolicy.append(dict(call_type=c, model=sel[c],\nradius_E02=float(r.radius_E_02),\nradius_E02_lo=float(r.radius_E_02_lo),\nradius_E02_hi=float(r.radius_E_02_hi),\nradius_half=float(r.radius_E_half),\nradius_half_lo=float(r.radius_E_half_lo),\nradius_half_hi=float(r.radius_E_half_hi),\nF_at_50=float(F_main(c, 50)), P_at_50=float(P_main(c, 50)),",
+    "head_text": "Team Capmcm00000000\nA-9\n# policy summary: distance at which E falls below the 0.2 level, and group-size penalty\npolicy = []\nfor c in [\"flat\", \"mod\", \"tv\"]:\nr = rad_tab[rad_tab.call_type == c].iloc[0]\npolicy.append(dict(call_type=c, model=sel[c],\nradius_E02=float(r.radius_E_02),"
+   },
+   {
+    "i": 35,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-10\n12 . 7 Confidence Intervals and Detailed Tables\nThis appendix carries every confidence interval and every detailed table that the body reports\nin summary form. Point estimates and test statistics stay in the body; Tables 5 and 6–11 collect the\nintervals here so that the body stays readable without dropping evidence.\nTable 5\nConfidence intervals quoted in the body text, with their point estimates.\nQuantity\nEstimate [95% interval]\nBalanced accuracy, indicator-only arm\n0.884–1.000\nCLES, F01 mod vs tv\n0.546–0.791",
+    "head_text": "Team Capmcm00000000\nA-10\n12 . 7 Confidence Intervals and Detailed Tables\nThis appendix carries every confidence interval and every detailed table that the body reports\nin summary form. Point estimates and test statistics stay in the body; Tables 5 and 6–11 collect the\nintervals here so that the body stays readable without dropping evidence.\nTable 5\nConfidence intervals quoted in the body text, with their point estimates."
+   },
+   {
+    "i": 36,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-11\nQuantity\nEstimate [95% interval]\nC indicators only ꞏ95% CI\n0.884, 1.000\nC indicators only ꞏ95% CI\n0.884, 1.000\nTable 7\nInterquartile ranges for the descriptive statistics.\nQuantity\nEstimate [95% interval]\nDuration (s) ꞏflat (n=44)\n0.367 [0.315, 0.432]",
+    "head_text": "Team Capmcm00000000\nA-11\nQuantity\nEstimate [95% interval]\nC indicators only ꞏ95% CI\n0.884, 1.000\nC indicators only ꞏ95% CI\n0.884, 1.000"
+   },
+   {
+    "i": 37,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-12\nTable 9\nResponse-rate and McNemar odds-ratio intervals.\nQuantity\nEstimate [95% interval]\nAny response ꞏOR\n37.0 [11.2, 180.6]\nHead up ꞏOR\n15.0 [5.3, 54.8]\nApproach ꞏOR\nunbounded [8.8, 47351.2]\nVocalise ꞏOR\n36.5 [11.1, 178.1]",
+    "head_text": "Team Capmcm00000000\nA-12\nTable 9\nResponse-rate and McNemar odds-ratio intervals.\nQuantity\nEstimate [95% interval]\nAny response ꞏOR\n37.0 [11.2, 180.6]"
+   },
+   {
+    "i": 38,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-13\nTable 12\nDescriptive statistics by call type: median [first quartile, third quartile]. Cells marked – were not\nrecorded, and the count in parentheses is the number of observations. F02 is absent for every flat\nand mod call, so only tv is described; pulse rate is absent for every flat call, and the 34 mod and 20\ntv observations do not differ (Mann–Whitney H = 1.194, p = 0.275).\nMeasure\nflat (n=44) mod (n=40) tv (n=24)\nDuration (s)\n0.367\n0.394\n0.383\nF01 (Hz)",
+    "head_text": "Team Capmcm00000000\nA-13\nTable 12\nDescriptive statistics by call type: median [first quartile, third quartile]. Cells marked – were not\nrecorded, and the count in parentheses is the number of observations. F02 is absent for every flat\nand mod call, so only tv is described; pulse rate is absent for every flat call, and the 34 mod and 20\ntv observations do not differ (Mann–Whitney H = 1.194, p = 0.275).\nMeasure"
+   },
+   {
+    "i": 39,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-14\nTable 14\nModel comparison for the three call types. AIC and BIC use the Gaussian likelihood with known\ndistance-specific standard errors, LODO-RMSE is the leave-one-distance-out prediction error, and\nthe selected column follows LODO-RMSE.\nType\nModel\nAIC\nBIC\nR2\nLODO-RMSE\nSelected\nflat",
+    "head_text": "Team Capmcm00000000\nA-14\nTable 14\nModel comparison for the three call types. AIC and BIC use the Gaussian likelihood with known\ndistance-specific standard errors, LODO-RMSE is the leave-one-distance-out prediction error, and\nthe selected column follows LODO-RMSE.\nType\nModel"
+   },
+   {
+    "i": 40,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-15\nTable 18\nResponse-model odds ratios (95% confidence intervals) and the group-size gradient.\nGEE is\npopulation-averaged with playback track as the cluster; GLMM is a Bayesian mixed model with\nrandom intercepts for track and experiment; Firth is a penalised likelihood check on natural-call\ntrials (coefficient and p). The middle block repeats the group-size coefficient for each behaviour\nseparately; the lower block gives the observed response rate by group-size bin among natural-call\ntrials, with the Cochran–Armitage trend test z = −4.979, p = 6.40 × 10−7.\nTerm\nGEE OR GLMM OR\nFirth coef (p)\nNatural call vs control",
+    "head_text": "Team Capmcm00000000\nA-15\nTable 18\nResponse-model odds ratios (95% confidence intervals) and the group-size gradient.\nGEE is\npopulation-averaged with playback track as the cluster; GLMM is a Bayesian mixed model with\nrandom intercepts for track and experiment; Firth is a penalised likelihood check on natural-call\ntrials (coefficient and p). The middle block repeats the group-size coefficient for each behaviour"
+   },
+   {
+    "i": 41,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-16\nTable 20\nSensitivity of the reported ranges (m) and the resulting decision table. Top block: multiplier q\non the response probability (E = 0.2 radius). Middle block: uniform loss of fidelity at every\ndistance (E = 0.2 radius). Lower block: distance at which fidelity crosses the stated threshold.\nBottom block: the objective-specific recommendation, which differs because the strict-threshold\nand integrated-radius rankings differ.\nScenario\nFlat\nMod\nTv\nq = 0.5\n50.8",
+    "head_text": "Team Capmcm00000000\nA-16\nTable 20\nSensitivity of the reported ranges (m) and the resulting decision table. Top block: multiplier q\non the response probability (E = 0.2 radius). Middle block: uniform loss of fidelity at every\ndistance (E = 0.2 radius). Lower block: distance at which fidelity crosses the stated threshold.\nBottom block: the objective-specific recommendation, which differs because the strict-threshold\nand integrated-radius rankings differ."
+   },
+   {
+    "i": 42,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-17\nTable 22\nPairwise Mann–Whitney effect sizes and p values. CLES is the common-language effect size; Holm\nis the family-corrected p within each variable.\nVariable\nContrast\nCLES\nCLES interval\nRank-biserial\nraw p / Holm p\nF01\nflat–tv\n0.698",
+    "head_text": "Team Capmcm00000000\nA-17\nTable 22\nPairwise Mann–Whitney effect sizes and p values. CLES is the common-language effect size; Holm\nis the family-corrected p within each variable.\nVariable\nContrast\nCLES"
+   },
+   {
+    "i": 43,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-18\nTable 26\nLognormal latency models. The censored refit assigns every non-responder a latency of 1.5 times\nthe observed maximum.\nModel\nTerm\nCoefficient\nSE\np\nMultiplier\nHead-up (uncensored)\ndistance\n0.116",
+    "head_text": "Team Capmcm00000000\nA-18\nTable 26\nLognormal latency models. The censored refit assigns every non-responder a latency of 1.5 times\nthe observed maximum.\nModel\nTerm\nCoefficient"
+   },
+   {
+    "i": 44,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team Capmcm00000000",
+    "text_head": "Team Capmcm00000000\nA-19\nTable 28\nDesign of the playback experiment (Data02). Context counts refer to natural-call rows; distance\ncounts refer to experiments. The body reports the shape of this distribution in words, the counts\nhere.\nQuantity\nLevel\nCount\nContext\ncommuting\n130\nsearching\n76",
+    "head_text": "Team Capmcm00000000\nA-19\nTable 28\nDesign of the playback experiment (Data02). Context counts refer to natural-call rows; distance\ncounts refer to experiments. The body reports the shape of this distribution in words, the counts\nhere.\nQuantity\nLevel"
+   }
+  ]
+ },
+ "rows": [
+  [
+   "C1 摘要页",
+   true,
+   "summary page words=410 target 300-400"
+  ],
+  [
+   "C2 目录页",
+   true,
+   "page 2 must be the contents page"
+  ],
+  [
+   "C3 正文页数",
+   true,
+   "numbered body pages=23 (limit 25; front 2 unnumbered, appendix 0 p. free)"
+  ],
+  [
+   "C4 页眉",
+   true,
+   "every numbered page needs a 'Team ...' line with the team number"
+  ],
+  [
+   "C5 页码连续",
+   true,
+   "body page numbers=[1, 2, 3]..[21, 22, 23] vs 1..23"
+  ],
+  [
+   "C6 无中文",
+   true,
+   "CJK chars in whole PDF=0"
+  ],
+  [
+   "C7 正文词数",
+   true,
+   "body words=8463 target (6000, 8500)"
+  ],
+  [
+   "C8 数字密度",
+   true,
+   "distinct numbers=443 target >=140"
+  ],
+  [
+   "C9 图数",
+   true,
+   "figures=12 target >=10"
+  ],
+  [
+   "C10 表数",
+   true,
+   "tables=30 target >=6"
+  ],
+  [
+   "C11 公式数",
+   true,
+   "equations=15 target >=15"
+  ],
+  [
+   "C12 参考文献",
+   true,
+   "references=15 target >=10"
+  ],
+  [
+   "C13 附录源码",
+   true,
+   "\\lstinputlisting count=1 (official: all source in appendix)"
+  ],
+  [
+   "C14 字号",
+   true,
+   "dominant body size=10.5pt (official demo=10.5, award papers=12.0); chars below 7pt=23/58837 (0.04%, limit 1%)"
+  ]
+ ]
+}

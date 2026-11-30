@@ -1,0 +1,32 @@
+{
+  "tag": "dual_cross_s2028_v3",
+  "variant": "dual_cross",
+  "seed": 2028,
+  "params": 5382265,
+  "loss": "bce+tversky(alpha=0.7,beta=0.3)",
+  "sampling": "WeightedRandomSampler 1+4.0*pos_rate",
+  "selection": "0.5*agg_iou+0.5*mean_iou",
+  "best_score": 0.6968191575650561,
+  "best_epoch": 38,
+  "epochs_run": 40,
+  "best_metrics": {
+    "agg_iou": 0.8314098597910168,
+    "mean_iou": 0.5622284553390954,
+    "median_iou": 0.598079561042524,
+    "tiny_n": 58,
+    "tiny_mean_iou": 0.17582879513624744,
+    "tiny_bias": 4.940419300138739,
+    "bias": 0.07472535170451441,
+    "area_abs_rel_median": 0.15447833506884184,
+    "score": 0.6968191575650561
+  },
+  "train_s": 1000.6,
+  "split": {
+    "n_train": 739,
+    "n_val": 261,
+    "val_blocks": [
+      2,
+      6
+    ]
+  }
+}

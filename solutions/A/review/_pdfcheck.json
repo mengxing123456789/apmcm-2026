@@ -1,0 +1,26 @@
+[
+ {
+  "page": 1,
+  "text": "Team Aapmcm00000000\nTeam Number:\napmcm00000000\nProblem Chosen:\nA\n2026 APMCM summary sheet\nFlood disasters demand rapid, spatially explicit information, yet the path from satellite pixels to\ndecisions remains fragmented. We build a complete chain for the 2026 APMCM Problem A: dual-\nbranch flood recognition, uncertainty-aware grading, transfer to unlabelled Hengzhou, grid-level\nexposure, and robust facility siting.\nFor Problem 1, a one-channel SAR encoder and a six-channel optical encoder (B, G, R, NIR,\nNDWI, NDVI) exchange information through bidirectional cross-attention at three scales. The 1"
+ },
+ {
+  "page": 2,
+  "text": "Team Aapmcm00000000\nContents\n1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\n2. Problem Analysis and Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n2\n3. Assumptions and Notation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n4\n4. Problem 1: Dual-Branch Flood Recognition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n5\n5. Problem 2: Uncertainty-Aware Intensity Grading. . . . . . . . . . . . . . . . . . . . . . . . . . ."
+ },
+ {
+  "page": 3,
+  "text": "Team Aapmcm00000000\nPage 1 of 25\nI. Introduction\n1 . 1 Background\nFloods are the most frequent natural hazard in China and account for the largest share of\ndisaster-related economic loss. Satellite synthetic aperture radar (SAR) is the workhorse of flood\nmapping because it observes the ground through cloud and at night. Sentinel-1 C-band imagery,\nin particular, provides a 12-day revisit and global coverage. The physical signal is simple: open\nwater acts as a specular reflector, so calm water returns little backscatter and appears dark in VV\nand VH polarisations. Operational mapping, however, i"
+ },
+ {
+  "page": 4,
+  "text": "Team Aapmcm00000000\nPage 2 of 25\nnetwork receives no explicit signal about which branch carries the change. Late fusion, in which two\nencoders are combined at the decision level, preserves modality-specific features but loses fine spa-\ntial correspondence. Cross-attention offers a middle path: each branch queries the other at multiple\nresolutions, so the optical prior can suppress SAR false positives while the SAR branch highlights\nnew water that has no optical counterpart.\nUncertainty quantification for segmentation is dominated by Monte Carlo dropout and deep\nensembles. MC dropout approximat"
+ },
+ {
+  "page": 5,
+  "text": "Team Aapmcm00000000\nPage 3 of 25\n2 . 2 Dataset Audit\nAttachment 1 contains 1000 labelled patches of 256×256pixels. Each patch has one SAR\nchannel and four optical channels (blue, green, red, near-infrared), plus a binary label. The audit\nin results/data_audit.json finds a mean positive rate of 0.1899, a median of 0.0376, and a\nstrongly bimodal distribution: 15 patches contain no water at all while 38 patches are more than\n99 percent water. This imbalance is the single most important fact about the dataset. A model that\npredicts all water would score well on aggregate pixel accuracy but fail on"
+ },
+ {
+  "page": 6,
+  "text": "Team Aapmcm00000000\nPage 4 of 25\n2 . 3 Study Area for Transfer\nThe Hengzhou study area is defined by the overlap of three Sentinel-1 scenes acquired on 27\nJune, 4 July and 16 July 2026. The common footprint is 3,251.7 km2 in UTM zone 49N, with a\npixel size of 23.46 m by 23.01 m. The 27 June scene is the pre-flood reference; 4 July is the nearest\npre-event baseline, two days before the reported flood peak; 16 July is the post-event scene. Figure 2\nshows the VV backscatter of the three dates. The dark patches expand between 4 and 16 July in the\ncentral river corridor, while the built-up areas re"
+ }
+]

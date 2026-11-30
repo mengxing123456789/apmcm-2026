@@ -1,0 +1,18 @@
+{
+  "tag": "dual_cross_s2027",
+  "variant": "dual_cross",
+  "seed": 2027,
+  "params": 5382265,
+  "best_val_iou": 0.808836992555034,
+  "best_epoch": 4,
+  "epochs_run": 14,
+  "train_s": 255.6,
+  "split": {
+    "n_train": 739,
+    "n_val": 261,
+    "val_blocks": [
+      2,
+      6
+    ]
+  }
+}

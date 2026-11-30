@@ -1,0 +1,52 @@
+{
+  "thresholds": [
+    0.5,
+    0.72,
+    0.828125,
+    0.854375
+  ],
+  "lambda": 1.0,
+  "n_patches": 261,
+  "arms": {
+    "sar_only": {
+      "total_area_km2": 150.99,
+      "by_grade_km2": {
+        "none": 1204.48,
+        "general": 105.95,
+        "relatively strong": 45.04,
+        "strong": 0.0,
+        "extremely strong": 0.0
+      },
+      "grade34_share_pct": 0.0,
+      "flips_vs_fusion_pct": 10.41,
+      "flips_vs_fusion_flood_pct": 69.11
+    },
+    "optical_only": {
+      "total_area_km2": 97.92,
+      "by_grade_km2": {
+        "none": 1257.56,
+        "general": 53.81,
+        "relatively strong": 30.43,
+        "strong": 10.52,
+        "extremely strong": 3.17
+      },
+      "grade34_share_pct": 13.98,
+      "flips_vs_fusion_pct": 7.61,
+      "flips_vs_fusion_flood_pct": 68.06
+    },
+    "fusion": {
+      "total_area_km2": 122.43,
+      "by_grade_km2": {
+        "none": 1233.05,
+        "general": 59.82,
+        "relatively strong": 29.06,
+        "strong": 17.77,
+        "extremely strong": 15.77
+      },
+      "grade34_share_pct": 27.4,
+      "flips_vs_fusion_pct": 0.0,
+      "flips_vs_fusion_flood_pct": 0.0
+    }
+  },
+  "interpretation": "All three arms use the same thresholds and the same terrain factor; only the probability field changes.  Fusion lowers grade flips against the fused reference by construction and is compared here for area stability."
+}

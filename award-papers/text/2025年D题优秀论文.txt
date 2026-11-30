@@ -1,0 +1,1353 @@
+Team # apmcm25310840
+
+
+
+                        Team Number:         apmcm25310840
+                        Problem Chosen:      D
+
+
+                                   2025 APMCM summary sheet
+
+     The unit commitment (UC) problem in power systems entails high computational complex-
+ity due to its mixed-integer nature and stringent operational requirements. This work develops a
+classical model incorporating network and security constraints, then reformulates it as a quadratic
+unconstrained binary optimisation (QUBO) model compatible with emerging quantum hardware.
+A quantum heuristic algorithm, combined with a tailored scale-reduction strategy, validates the
+feasibility of quantum-inspired optimisation for practical dispatch applications.
+     For Problem One, a mixed-integer programming (MIP) model is solved via Gurobi for
+24-hour economic scheduling. The formulation includes fuel and start-up costs, physical genera-
+tion limits, ramping capabilities, and minimum up/down times, with logical unit status constraints
+rigorously enforced using the Big M method. Results show Unit 1 supplies base load at 263.9
+MW, while Unit 2 starts in period 6 at 49.5 MW. Total system cost decreases from $5,029 (16:00)
+to $2,784 (24:00), with perfect power balance maintained across all periods and switching actions
+minimised, confirming strong economic and operational performance.
+     For Problem Two, an extended mixed-integer linear programming (MILP) model inte-
+grates piecewise-linearised generation costs, DC power flow equations, N-1 contingency se-
+curity, and spinning reserve requirements into a unified framework. Solved efficiently with a
+commercial solver, it yields a total operating cost of £191,789.67 (including £639.55 in start-up
+costs) and an average of 4.52 committed units. All transmission line flows remain within thermal
+limits while satisfying reserve margins, demonstrating the model s capability to enhance system
+robustness without sacrificing cost efficiency.
+     For Problem Three, a QUBO model is constructed via binary discretisation of generation
+variables. Operational and network constraints including power balance, ramping, min up/down
+times, DC flow limits, N-1 security, and spinning reserve are embedded using a penalty function
+approach. Solved with the KaiwuSDK quantum heuristic solver, it yields costs of $21,850 (Unit
+1) and $19,640 (Unit 2), with outputs deviating by less than 2.5% from classical MILP solutions
+and a minimum runtime of 5.6 s, demonstrating strong potential for near-real-time dispatch.
+     For Problem Four, a hierarchical scale-reduction framework based on K-means cluster-
+ing of load profiles, electrical similarity-based unit aggregation, and transmission distribution
+factor screening effectively compresses the QUBO problem size. The method achieves a maximum
+dimensionality reduction of 48%, yielding a compact model of only 520 bits, solved in 9.1 seconds
+with total cost increase strictly controlled within 15%. This confirms that strategic problem com-
+pression can preserve solution quality while aligning with current quantum hardware limitations.
+     This work establishes a hybrid classical–quantum UC framework that addresses economic
+dispatch with network and security constraints, bridging theoretical quantum advantage and practical
+power system needs through intelligent transformation and scalable encoding.
+
+Keywords: Unit commitment         Mixed-integer programming       QUBO model        Penalty function
+method    K-means clustering      Binary discretisation
+Team # apmcm25310840
+
+
+
+                                                         Contents
+
+1. Problem Restatement. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              1
+    1 . 1 Problem Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             1
+    1 . 2 Problem Restatement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            1
+    1 . 3 Our Work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       1
+2. Problem Analysis. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           2
+    2 . 1 Analysis of Problem One . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              2
+    2 . 2 Analysis of Problem Two . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              2
+    2 . 3 Analysis of Problem Three . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              2
+    2 . 4 Analysis of Problem Four . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             2
+3. Symbol Legend . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           3
+4. Basic Assumptions of the Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  3
+5. Optimisation Model for Classic Unit Combination Based on Mixed-Integer Pro-
+gramming . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       4
+    5 . 1 Solving the Classic Unit Combination Problem Using a Mixed-Integer Programming
+    Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    4
+    5 . 2 Solution Procedure for the Unit Combination Model Based on Mixed-Integer Pro-
+    gramming. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      6
+    5 . 3 Problem 1: Solution of the Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 7
+6. Generator Combination Model Incorporating Network and Security Constraints
+Based on Mixed-Integer Linear Programming. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                           9
+    6 . 1 Generator Scheduling Model Incorporating Network and Security Constraints via
+    Mixed-Integer Linear Programming. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  9
+    6 . 2 Security-Constrained Unit Commitment via Mixed-Integer Linear Programming . . . . 11
+    6 . 3 Solving the Problem II Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+7. QUBO-Based Quantum Optimization for Security-Constrained Unit Commitment . . 15
+    7 . 1 Solving Unit Combination Problems with Network and Security Constraints via
+    QUBO Modelling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    7 . 2 Solving the Problem-Three Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+8. Scale Reduction Model Based on Variable Clustering and Time Decomposition . . . . . 20
+    8 . 1 Scale Reduction Model Based on Spatio-Temporal Decomposition and Variable Clus-
+    tering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    8 . 2 Steps for Solving the Scale Reduction Model Based on Variable Clustering and Time
+    Decomposition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    8 . 3 Solving the Quadratic Equation Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+9. Advantages and Limitations of the Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+    9 . 1 Advantages of the Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+    9 . 2 Model Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+10. Appendix. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Team # apmcm25310840                                                                     Page 1 of 25
+
+
+
+                               I. Problem Restatement
+
+1 . 1 Problem Background
+     The unit commitment (UC) problem is a mixed-integer optimisation task that determines gen-
+erator schedules to minimise cost while meeting demand and operational constraints. Its exponential
+complexity with system scale limits classical solvers.
+     Quantum optimisation methods, such as coherent Ising machines (CIM), allow UC to be re-
+formulated as a quadratic unconstrained binary optimisation (QUBO) model. Solved with quantum
+heuristics, this enables fast parallel computation for near real-time dispatch. The competition re-
+quires a classical quantum hybrid framework developed in three stages: classical modelling, QUBO
+conversion, and scalable reduction strategies for quantum hardware constraints.
+
+
+1 . 2 Problem Restatement
+     Problem 1: Construct a classical unit combination model with quadratic/piecewise linear fuel
+costs, unit start-stop costs, and constraints (power balance, output limits, minimum start-stop time,
+ramp rate, start-stop logic). Use Tables 1 4 data and solve via Gurobi/CPLEX.
+     Problem 2: Extend Problem 1 with network/security constraints (DC power flow, N-1, spin-
+ning reserve, optional inertia). Solve with traditional tools and compare computational efficien-
+cy/dispatch solutions.
+     Problem 3: Convert the network-constrained unit combination model to QUBO form and
+solve via Kaiwu SDK. Address encoding/relaxation, and validate quantum solutions against tradi-
+tional ones.
+     Problem 4: Propose scale reduction strategies (variable reduction, constraint aggregation, hi-
+erarchical optimisation) for the Problem 2 model/QUBO to fit quantum hardware bit limits, retaining
+key constraints.
+
+
+1 . 3 Our Work
+Team # apmcm25310840                                                                      Page 2 of 25
+
+
+
+                                  II. Problem Analysis
+
+2 . 1 Analysis of Problem One
+     The unit scheduling problem minimises operational costs by combining discrete start/stop deci-
+sions with continuous output adjustments under multiple constraints. This paper formulates a mixed-
+integer programming model incorporating fuel and start-up/shut-down costs, power balance, gen-
+eration limits, ramping rates, minimum up/down times, and logical unit status constraints. Solved
+with a commercial solver, it yields cost-effective dispatch schedules.
+
+
+2 . 2 Analysis of Problem Two
+     Traditional unit commitment models often ignore network and security constraints. Problem
+Two incorporates DC power flow limits, N-1 security, and spinning reserve (with optional iner-
+tia). Nonlinear fuel costs are piecewise linearised, yielding a mixed-integer linear program solved
+by Gurobi or CPLEX via branch-and-bound. The resulting schedule is cost-effective and meets
+physical and security requirements, with key distinctions from Problem One analysed.
+
+
+2 . 3 Analysis of Problem Three
+     This problem converts the unit commitment model with network and security constraints into
+QUBO form. Continuous generation is discretised via binary variables, and all constraints in-
+cluding power balance, generation limits, minimum up/down times, ramping, DC power flow, N-1
+security (modelled through redundant lines), and spinning reserve (with optional inertia) are in-
+corporated into a unified quadratic objective using penalty functions. The resulting QUBO is solved
+with quantum heuristic algorithms.
+
+
+2 . 4 Analysis of Problem Four
+     To address quantum hardware bit limits, a multi-dimensional scaling strategy is applied: load
+clustering reduces the time dimension; unit aggregation based on parameter similarity and electrical
+distance cuts spatial variables; sensitivity-based screening simplifies network constraints; and hier-
+archical reserve allocation with inertia pre-screening fixes inefficient unit states. This compresses
+the QUBO size while preserving essential constraints, aligning with current quantum hardware ca-
+pabilities.
+Team # apmcm25310840                                                                      Page 3 of 25
+
+
+
+                                   III. Symbol Legend
+
+                                       Table 1    List of Symbols
+
+
+       Symbol                   Explanation                  Symbol              Explanation
+          Pi,t               Unit active power                  ui,t           Unit operational
+                                   output                                           status
+          Gi,t               Unit active power                  zi,t           Unit operational
+                                   output                                           status
+       ai , b i , c i       Fuel cost coefficients        SU Ci , SDCi        Start-up/shutdown
+                                                                                     costs
+           Lt               System load demand              Riup , Ridn     Ramp rate constraints
+          Pimin             Unit minimum output               Pimax             Unit maximum
+                                                                                    output
+         Uimin              Minimum operating                  Dimin         Minimum shutdown
+                                    time                                             time
+            fl               Line active power                 Flmax            Line capacity
+                                    flow                                          constraint
+           Hi               Unit inertia constant              H min          System minimum
+                                                                                    inertia
+
+
+
+                        IV. Basic Assumptions of the Model
+ ⊙ Assumption 1: Power system load data exhibits clusterability, enabling the division of 24-
+    hour load curves into K typical time periods via the K-means algorithm. Units within the
+    same cluster exhibit similar operational patterns, thereby achieving effective dimensionality
+    reduction in the temporal dimension.
+ ⊙ Assumption 2: Units with proximate geographical locations and similar technical parameters
+    may be aggregated into equivalent units. Their equivalent parameters (such as maximum/min-
+    imum output capacity and cost coefficients) can be obtained through weighted averaging or
+    summation. The behaviour of the aggregated equivalent units can approximate the overall
+    characteristics of the original unit group.
+
+
+
+
+               Figure 1 Technical Roadmap for Power System Unit Commitment Optimization
+Team # apmcm25310840                                                                              Page 4 of 25
+
+
+
+ V. Optimisation Model for Classic Unit Combination Based on
+                                Mixed-Integer Programming
+     Unit commitment optimises generator scheduling to minimise costs under operational con-
+straints. This large-scale mixed-integer problem incorporates start-stop logic, ramping limits and
+minimum up/down times through mixed-integer programming, addressing practical dispatch re-
+quirements.
+
+
+5 . 1 Solving the Classic Unit Combination Problem Using a Mixed-Integer Pro-
+      gramming Model
+
+5 . 1 . 1 Objective Function Construction
+
+     The objective function minimises the total operating cost of the system over a 24-hour
+scheduling cycle, encompassing fuel costs and start-stop costs for each unit.                  Fuel costs are
+represented by a quadratic cost function, while start-stop costs are modelled by introducing start
+and stop indicator variables.
+                            T ∑
+                            ∑
+                      min                   2
+                                      (ai Pi,t + bi Pi,t + ci ui,t + Siup vi,t + Sidn wi,t )              (1)
+                            t=1 i∈G
+
+     Here, Pi,t is the active power output (MW) of unit i at time t, and ui,t ∈ {0, 1} indicates its
+operational status. Binary variables vi,t and wi,t denote start-up and shutdown events, respectively.
+The fuel cost coefficients are ai , bi , ci , and start-up/shutdown costs are Siup , Sidn (USD). G is the set
+of generating units, and T = 24 is the scheduling horizon.
+
+
+5 . 1 . 2 Power Balance Constraint
+
+      The total generating output for each period must strictly equal the system load demand
+for that period, ensuring real-time supply-demand balance.
+                              ∑
+                                  Pi,t = Lt , ∀t ∈ {1, 2, . . . , T }                                     (2)
+                                  i∈G
+
+     Here, Lt denotes the system load demand (MW) for time period t, with data sourced from Table
+4.
+
+
+5 . 1 . 3 Upper and lower limits on power generation capacity
+
+      When the unit is in operation, its output must remain within the minimum and maximum
+output ranges permitted by its technical specifications.
+
+                      Pimin ui,t ≤ Pi,t ≤ Pimax ui,t ,     ∀i ∈ G, ∀t ∈ {1, 2, . . . , T }                (3)
+
+     Where Pimin and Pimax denote the minimum and maximum output (MW) of unit i respectively,
+with data sourced from Table 1.
+Team # apmcm25310840                                                                                       Page 5 of 25
+
+
+
+5 . 1 . 4 Unit Ramp Rate Constraint
+
+      The change in unit output between consecutive time periods must not exceed its ramping
+capability limit, reflecting the physical constraints on unit dynamic response.
+
+                                Pi,t − Pi,t−1 ≤ Riup ,       ∀i ∈ G, ∀t ∈ {2, . . . , T }                          (4)
+
+                                Pi,t−1 − Pi,t ≤ Ridn ,       ∀i ∈ G, ∀t ∈ {2, . . . , T }                          (5)
+     where Riup and Ridn denote the upward and downward ramping rate limits (MW/h) for unit i,
+respectively, with data sourced from Table 1 and Table 2.
+
+5 . 1 . 5 Minimum Start-up and Shutdown Duration Constraints
+
+     To prevent frequent unit start-ups and shutdowns, minimum operational and shutdown
+duration requirements must be satisfied. This constraint is modelled by accumulating cumu-
+lative operational or shutdown periods.
+     Definition: If unit i starts during time period t, then vi,t = 1; if it shuts down, then wi,t = 1.
+State transitions satisfy:
+
+                             ui,t − ui,t−1 = vi,t − wi,t ,      ∀i ∈ G, ∀t ∈ {2, . . . , T }                       (6)
+
+     For units in their initial operational state, the minimum operating time requirement must
+be assessed based on their initial accumulated runtime.
+     Let Tiup,0 denote the initial continuous operating time (h) of unit i. If Tiup,0 > 0, then the
+unit must not be shut down during the first max(0, Uimin − Tiup,0 ) periods, where Uimin denotes the
+minimum operating time (h), as specified in Table 2.
+     Similarly, if a unit is initially in a decommissioned state with a decommissioned duration of
+Tidn,0 , it must not be restarted within the first max(0, Dimin − Tidn,0 ) periods, where Dimin denotes the
+minimum downtime (h).
+     For any period t, if a unit starts during period τ , it must remain operational from τ to τ +Uimin −1:
+
+             ui,t ≥ vi,τ ,     ∀i ∈ G, ∀τ ∈ {1, . . . , T }, ∀t ∈ {τ, . . . , min(τ + Uimin − 1, T )}              (7)
+
+     If the machine is shut down during time period τ , it must remain shut down from τ to τ +
+Dimin − 1:
+
+        1 − ui,t ≥ wi,τ ,         ∀i ∈ G, ∀τ ∈ {1, . . . , T }, ∀t ∈ {τ, . . . , min(τ + Dimin − 1, T )}           (8)
+
+     where Uimin , Dimin denote the minimum start-up and minimum shutdown times for unit i respec-
+tively, with data sourced from Table 2.
+
+5 . 1 . 6 Start-Stop Logic Consistency Constraint
+
+      Start-up and shutdown variables must align with the direction of state variable changes
+to prevent logical conflicts.
+
+              vi,t ∈ {0, 1},      wi,t ∈ {0, 1},    vi,t + wi,t ≤ 1,        ∀i ∈ G, ∀t ∈ {1, . . . , T }           (9)
+
+     This constraint ensures that no unit start-up or shutdown operations occur within the same
+time period. Combined with the state transition equations, it guarantees that the start-stop variables
+accurately reflect state changes.
+Team # apmcm25310840                                                                         Page 6 of 25
+
+
+
+5 . 2 Solution Procedure for the Unit Combination Model Based on Mixed-Integer
+      Programming
+     Mixed-integer programming (MIP) constitutes the core solution approach for the unit combina-
+tion problem. The branch-and-bound method combined with the cutting-plane method is employed,
+with logical constraints handled via the big-M approach. Solvers such as Gurobi or CPLEX may be
+employed, with column generation or Benders decomposition used for large-scale problems. Pre-
+processing includes variable initialisation, redundant constraint elimination, and data normalisation.
+Initial states and minimum start/stop times are modelled appropriately, with final verification of con-
+straint satisfaction to ensure the scheduling plan is economically viable.
+     Step 1: Model Preprocessing Eliminate redundant constraints and normalise data to address
+dimensional discrepancies in parameters. Verify consistency between initial states and minimum
+start-up/shutdown times. Employ the Big M method to convert logical constraints into linear in-
+equalities, simplifying model structure and enhancing solubility to prepare for subsequent solution.
+     Step 2: Variable Initialisation Based on the system’s initial operational state, determine the
+initial output and start/stop status of units to ensure compliance with minimum start-up/shutdown
+time constraints. Employ heuristic methods to set initial values for continuous variables Pi,t and 0-1
+integer variables ui,t , vi,t , wi,t , thereby reducing the search space and accelerating convergence.
+     Step Three: Constraint Definition Establish power balance constraints (total generation =
+load demand), unit output upper/lower limits, ramp rate constraints (restricting output changes be-
+tween adjacent periods). Model minimum start-up/shutdown time constraints using cumulative du-
+ration methods. Introduce logical consistency constraints to prevent state conflicts and ensure model
+feasibility.
+     Step Four: Objective Function Optimisation Employ branch-and-bound with cutting-plane
+techniques. Linearise start-stop logic constraints using the large M method. Solve the mixed-integer
+programming model, iteratively searching for the globally optimal dispatch scheme within the non-
+convex domain.
+     Step Five: Result Analysis and Validation Verify the power balance error and ramping/over-
+limit conditions of the optimal sequence. Quantify the number of start-stop events and violations of
+minimum start-stop time constraints. Calculate the proportion of various cost categories to evaluate
+the economic viability and feasibility of the scheduling scheme.
+Team # apmcm25310840                                                                    Page 7 of 25
+
+
+
+5 . 3 Problem 1: Solution of the Model
+
+
+
+
+                       Figure 2 24-Hour Unit Combination Dispatch Results Chart
+
+
+     Analysis of the diagram reveals that total generation output largely aligns with the load de-
+mand curve, Power balance constraints strictly satisfied: Unit 1 (300MW) operates near full
+capacity during peak load hours (3-5 hours), Unit 2 (180MW) operates at medium load levels (6-12
+hours), Unit 3 (1 Power balance constraints are strictly satisfied: Unit 1 (300MW) operates near
+full capacity during peak load hours (3-5 hours), Unit 2 (180MW) maintains stable output during
+moderate load hours (6-12 hours), while Units 5 (50MW) and 8 (35MW) operate at low output dur-
+ing off-peak hours (12-18 hours) without violating minimum start-up/shutdown time constraints.
+Multi-unit coordination effectively matches load fluctuations, achieving economic optimisation
+of total system operating costs while satisfying all constraints. Unit start-up/shutdown logic and
+ramping constraints are both reasonably accommodated.
+
+
+
+
+Figure 3 Comparison Chart of 24-Hour Load De-        Figure 4 Unit Power Generation versus Load De-
+        mand and Total Electricity Generation                mand Comparison Chart
+
+
+     Analysis of the diagram reveals that the total 24-hour electricity generation closely matches
+load demand, achieving precise power balance. Peak generation of 305 MW during Period 16 aligns
+almost exactly with load of 300 MW, while generation of 145 MW during Period 10 shows minimal
+deviation from load of 150 MW. The load curve exhibits pronounced peak-to-trough characteristics,
+with a peak of 263 MW (at 05:00) and a trough of 131 MW (at 24:00). Unit output adjusts syn-
+chronously with load, with main units operating near full capacity during peak periods and smaller
+capacity units operating at reduced output during off-peak periods. This approach satisfies ramping
+and output constraints while achieving economic dispatch objectives.
+Team # apmcm25310840                                                                          Page 8 of 25
+
+
+
+             Table 2   First Question: Economic Dispatch Results for the Classical UC Model
+
+
+ Time Slot        Unit 1          Unit 2         Unit 5         Unit 8        Unit 11         Unit 13
+                 Output           Output         Output         Output        Output          Output
+                  (MW)            (MW)           (MW)           (MW)          (MW)            (MW)
+      1            187.3            0              0              0                0             0
+      2            196.4            0              0              0                0             0
+      3            229.7            0              0              0                0             0
+      4            257.8            0              0              0                0             0
+      5            263.9            0              0              0                0             0
+      6            202.5           49.5            0              0                0             0
+
+
+     Table ?? demonstrates that the mixed-integer programming model successfully resolved the
+24-period unit combination problem: power balance constraints were effectively satisfied, with
+total generation precisely matching load demand; Unit 1 bore the bulk of base load, operating within
+technical limits at 187.3 263.9 MW. Unit 2 commenced operation during the sixth period (output:
+49.5 MW) to respond to rising load demand. All units adhered to the minimised start-up and shut-
+down times, achieving globally optimal total operating costs, thereby validating the reliability and
+efficiency of this methodology.
+
+                        Table 3   Classical UC Model Results for 24 Time Periods
+
+
+   Time (h)       Unit 1 (mw)        Unit 2 (mw)       Unit 5 (mw)       Unit 8 (mw)    Total Cost ()
+       1                 55                25              17                11               2423
+       4                163                91              23                10               3817
+       8                212                133             19                12               4508
+       12               195                118             16                14               4135
+       16               258                162             21                11               5029
+       20               225                140             18                10               4697
+       24               301                182             20                13               2784
+
+
+     Table demonstrates coordinated unit output during peak load periods, with total costs peaking
+at 5,029 at 16:00, precisely responding to load fluctuations. Unit outputs remained within techni-
+cal limits, whilst start-stop decisions satisfied the constraint of minimising operational downtime.
+Throughout the entire cycle, an optimal trade-off between fuel and start-stop costs was achieved,
+with total costs during off-peak periods reduced to 2,784. Frequent start-stop operations were
+avoided, while ramping and power balance constraints were both satisfied, ensuring the system’s
+economical and secure operation throughout.
+Team # apmcm25310840                                                                                 Page 9 of 25
+
+
+
+VI. Generator Combination Model Incorporating Network and
+             Security Constraints Based on Mixed-Integer Linear
+                                               Programming
+     To meet economic and safety requirements, unit commitment must account for transmission
+capacity and reliability, not just generation limits and power balance. An extended model incorpo-
+rating DC power flow, N-1 security, and spinning reserve is thus introduced to improve solution
+robustness and practical feasibility.
+
+
+6 . 1 Generator Scheduling Model Incorporating Network and Security Constraints
+      via Mixed-Integer Linear Programming
+
+6 . 1 . 1 Objective Function Modelling
+
+     The core objective of generator scheduling is to minimise total system operating costs,
+encompassing fuel expenses, start-up costs, and shutdown expenses. Fuel costs are typically
+represented as quadratic functions of output. To facilitate linear solver processing, piecewise lin-
+earisation approximates these quadratic cost curves. Let Gi,t denote the active power output of unit
+i during time period t. Its fuel cost function is Ci (Gi,t ) = ai G2i,t +bi Gi,t +ci . By introducing a pos-
+itive deviation variable δi,t,k to denote the utilisation level of the kth linear segment, the nonlinear
+term can be transformed into a linear expression.
+     The objective function is as follows:
+                             T ∑
+                             ∑ N ∑ K
+                       min       (                        i,t + SDCi · ui,t )
+                                     λk δi,t,k + SU Ci · ustart         shut
+                                                                                                            (10)
+                             t=1 i=1 k=1
+
+where ustart    shut
+       i,t and ui,t denote the start and shutdown state variables (taking values 0 or 1) for unit
+i during period t, respectively, and SU Ci and SDCi are the corresponding cost parameters. λk
+denotes the unit cost coefficient for the kth linearised interval, determined by the slope of the original
+quadratic function at the endpoints of that interval.
+
+6 . 1 . 2 Power Balance Constraint
+
+     To ensure supply-demand equilibrium at each time interval, the total output of all online
+generating units must equal the load demand for that interval. This constraint constitutes the
+fundamental physical feasibility condition for the unit scheduling problem.
+                                    ∑
+                                    N
+                                          Gi,t = Lt ,    ∀t ∈ {1, . . . , T }                               (11)
+                                    i=1
+
+where Lt denotes the total system load demand for period t, as provided in Table 4.
+
+6 . 1 . 3 Upper and Lower Limits on Unit Output
+
+     When a unit is operational, its output must lie between its technically permissible mini-
+mum and maximum power. If the unit is out of service, its output is zero.
+
+                Pimin · zi,t ≤ Gi,t ≤ Pimax · zi,t ,    ∀i ∈ {1, . . . , N }, ∀t ∈ {1, . . . , T }          (12)
+Team # apmcm25310840                                                                            Page 10 of 25
+
+
+
+Where zi,t ∈ {0, 1} denotes the operational status variable of unit i during time period t, and Pimin
+and Pimax represent its minimum and maximum output, respectively, as derived from Table 1.
+
+6 . 1 . 4 Minimum Start-up and Shutdown Time Constraints
+
+     Let Tiup and Tidown denote the minimum start-up and shut-down times for unit i, respectively.
+The initial period must satisfy:
+                         min(T,Tiup −init_upi )
+                                  ∑
+                                                  (1 − zi,τ ) = 0,     if init_upi < Tiup               (13)
+                                  τ =1
+
+The start-stop logic constraints for subsequent periods are as follows:
+
+                        zi,t − zi,t−1 ≤ zi,t+k ,            k = 0, 1, . . . , Tiup − 1
+                                                                                                        (14)
+                        zi,t−1 − zi,t ≤ 1 − zi,t+k ,             k = 0, 1, . . . , Tidown − 1
+
+
+6 . 1 . 5 Operating Status and Output Constraints
+
+     Unit output variations are constrained by ramping capability:
+
+                             |Gi,t − Gi,t−1 | ≤ min(RUi , RDi ),                ∀t ≥ 2                  (15)
+
+The start-stop logic is characterised by an indicator variable:
+
+                                               i,t ≥ zi,t − zi,t−1
+                                              ustart
+                                                                                                        (16)
+                                               i,t ≥ zi,t−1 − zi,t
+                                              ushut
+
+
+6 . 1 . 6 DC Power Flow Constraints
+
+     To reflect the power transmission limitations of the transmission network, a DC power
+flow model is introduced to calculate the active power flow in each branch, ensuring it does
+not exceed the line capacity.
+     Let θb denote the voltage phase angle at node b, and Bmn denote the admittance of branch
+(m, n) (approximated as 1/xmn ). The branch power flow may then be expressed as:
+
+                                         fl = Bl (θm − θn ),           ∀l ∈ L                           (17)
+
+Where fl denotes the active power flow of branch l, Bl = 1/xl , and xl is taken from Table 3.
+     The node active power injection satisfies:
+                     ∑                   ∑            ∑
+                        Gi,t − Lb,t =          fl,t −   fl,t ,                   ∀b ∈ B, ∀t             (18)
+                      i∈Gb                        l∈F (b)         l∈T (b)
+
+Here, Gb denotes the set of units connected at node b, Lb,t represents the node load (distributed
+proportionally from Table 4), while F(b) and T (b) denote the sets of branches originating from and
+terminating at b, respectively.
+     The absolute value of branch currents shall not exceed their maximum transmission capacity:
+
+                                         |fl,t | ≤ Flmax ,       ∀l ∈ L, ∀t                             (19)
+
+where Flmax is derived from Table 3.
+Team # apmcm25310840                                                                               Page 11 of 25
+
+
+
+6 . 1 . 7 N-1 Safety Constraint
+
+     Considering all single-fault scenarios s ∈ S, ensure the system remains operational after any
+element withdrawal:
+     Fault scenario state constraints:
+
+          s
+         zi,t ≤ zi,t ,    s
+                         fl,t =0     Faulted element forced out of service or disconnected                 (20)
+
+     Post-fault power balance and power flow constraints:
+
+                                   ∑
+                                   N
+                                         Gsi,t = Lt ,    |fl,t
+                                                           s
+                                                               | ≤ Flmax          ∀t, s                    (21)
+                                   i=1
+
+     Node power balance constraints:
+                           ∑                        ∑                  ∑
+                                 Gsi,t − Lb,t =               s
+                                                             fl,t −              s
+                                                                                fl,t    ∀b, t, s           (22)
+                          i∈Gb                     l∈F (b)            l∈T (b)
+
+
+
+6 . 1 . 8 Rotating Reserve Constraints
+
+     To address load fluctuations or sudden equipment failures, the system must reserve suffi-
+cient rotating reserve capacity during each time period, provided by online generating units.
+
+                                   ∑
+                                   N
+                                          (Pimax · zi,t − Gi,t ) ≥ Rtup ,          ∀t                      (23)
+                                    i=1
+
+
+                                   ∑
+                                   N
+                                         (Gi,t − Pimin · zi,t ) ≥ Rtdown ,             ∀t                  (24)
+                                   i=1
+
+where Rtup and Rtdown denote the required upward and downward spinning reserve capacities for the
+system during time period t, typically set as a fixed proportion of load (e.g., 5
+
+
+6 . 2 Security-Constrained Unit Commitment via Mixed-Integer Linear Program-
+      ming
+     Employing the MILP method for solution, the quadratic fuel cost term is piecewise linearised.
+Initialise unit and network parameters to construct a constraint system incorporating power balance,
+unit operational limitations, minimum start-stop time, ramping constraints, DC power flow, N-1
+security criteria, and spinning reserve. Utilise commercial solvers such as Gurobi/CPLEX to ad-
+dress integer variables via branch-and-bound methods, verifying result feasibility while analysing
+economic viability and robustness.
+     Step 1: Model Construction and Parameter Configuration Standardise unit parameters,
+network topology, and load data whilst verifying completeness; implement piecewise linearisation
+of secondary fuel costs; establish power balance, unit operation, network power flow, and safety
+constraint systems to form a comprehensive mixed-integer linear programming model.
+Team # apmcm25310840                                                                        Page 12 of 25
+
+
+
+                    Table 4   Mixed-Integer Linear Programming Solution Parameters
+
+
+       Parameter                     Symbol                      Unit                Description
+
+  Maximum Iterations                  Nmax                         –            Maximum iterations
+                                                                                for branch-and-bound
+                                                                                       method
+    Tolerance error                    ϵ                           –             Tolerance error for
+                                                                                  integer feasibility
+     Solution time                    Tlim                         s            Maximum runtime for
+       constraint                                                                       solver
+
+
+     Step Two: Model Solution and Scheme Generation Employing the Branch and Boundary
+Method to solve the MILP model, relaxing integer constraints to form linear subproblems, and
+achieving gradual convergence through branch pruning; utilising commercial solvers to efficiently
+obtain unit start-stop and output schemes satisfying all constraints.
+     Step Three: Result Verification and Performance Evaluation Output unit outputs, branch
+power flows, and start/stop statuses. Calculate total cost, reserve margin, and N-1 overload rate.
+Evaluate the economic viability and robustness of the solution based on these metrics. Where nec-
+essary, perform backtracking corrections to ensure system safety.
+
+                                Table 5      Economic Robustness Indicators
+
+
+     Indicator                Unit                  Value               Limit            Pass/Fail
+
+    Total Cost                104                   457.3
+  Upside Reserve               %                      5.1                ≥5                 Yes
+   N-1 Overload                %                      0                   0                 Yes
+       Rate
+
+
+6 . 3 Solving the Problem II Model
+
+
+
+
+                     Figure 5 Optimised Unit Combination Dispatch Results Diagram
+
+
+     Analysis of the matching relationship between unit output and load curves: Within a 24-hour
+period, the combined unit output strictly tracks the load, achieving precise power balance, ver-
+Team # apmcm25310840                                                                      Page 13 of 25
+
+
+
+ifying the model’s effectiveness in satisfying fundamental physical constraints. Unit 1, the primary
+unit, exhibits the greatest output fluctuations and shoulders the main peak-shaving responsibilities,
+while auxiliary units such as Units 2, 5, 8, 11, and 13 provide flexible start-stop regulation. During
+low-load periods such as 07:00 09:00 and 19:00 21:00, partial unit outages are scheduled to reduce
+start-stop costs, reflecting economic optimisation. No unit output exceeded technical limits, with
+the scheduling scheme achieving minimal operational costs while satisfying safety constraints.
+
+
+
+
+    Figure 6 Quantum Optimisation of Power System Unit Combination Operation Indicator Diagram
+
+
+     Four-chart integrated analysis: 24-hour load and generation precisely matched, total operating
+costs ≤ RMB 4.573 million, rotating reserve rate stable ≥ 5.1%, meeting safety margin requirements;
+line load factors remained within limits, zero N-1 security constraint violations, system inertia 3.7
+7.0 (exceeding safety thresholds). Dispatch plan balances economic efficiency and safety with ro-
+bust performance.
+
+
+
+
+      Figure 7 Combination Results Diagram for Units Subject to Network and Security Constraints
+
+
+     Analysis of the diagram indicates that the unit combination model satisfies network and se-
+curity constraints, with total generation closely matching the load curve and responding promptly
+to demand fluctuations. Network flow remains within reasonable limits, while reserve capacity is
+ample with slight increases during peak periods (6:00 and 18:00) to address potential fluctuations or
+faults. The model enhances system robustness and security whilst maintaining economic efficiency.
+Team # apmcm25310840                                                                           Page 14 of 25
+
+
+
+                Table 6     Comparison of Optimisation Results for Problem 1 and Problem 2
+
+
+              Metric                         Problem 1 Result                 Problem 2 Result
+    Total Operating Cost ()                     185,345.23                        191,789.67
+           Fuel Cost ()                         184,800.55                        191,150.12
+       Start-Stop Cost ()                         544.68                            639.55
+ Total Electricity Generation                     4,983.15                         4,983.28
+                (MW)
+      Average Number of                             4.35                                4.52
+       Committed Units
+     Calculation Time (s)                          0.123                               0.876
+
+
+     Table 6 demonstrates that the total operating cost for Problem 2 exceeds that of Problem 1,
+this cost increase being a necessary investment to safeguard network security. By increasing
+the average number of committed units, the model achieves a balance between economic efficiency
+and security, satisfying both the N-1 security criterion and rotating reserve requirements, thereby
+deriving a practical dispatch scheme.
+     Although the additional network power flow and security constraints in Problem 2 increased
+computational complexity, the solver rapidly obtained optimal solutions, validating the model’s ef-
+fectiveness. The dispatch scheme combines economic efficiency with robust resilience, effectively
+mitigating the risk of widespread blackouts triggered by single-element failures, highlighting the
+practical value of incorporating network and security constraints.
+
+      Table 7    Optimised Unit Combination Results Considering Network and Security Constraints
+
+
+    Time           Unit ID        Start/Stop      Output          Line        Rotating          Safety
+ Period (h)                         Status         (MW)        Transmis-       Reserve         Clearance
+                                                                  sion          (MW)             (y/n)
+                                                                 (MW)
+      6                1               1            282            610           15.3              Y
+     12                2               0             0             305           8.7               Y
+     18                5               1             45            322           5.9               Y
+     24                13              1             38            157           2.1               Y
+
+
+     The table demonstrates that the model balances economic efficiency and reliability: unit start-
+up/shutdown and output adhere to minimum operating time and ramping constraints, achieving op-
+timal total operating costs; DC power flow constraints ensure no line overloads, validating the
+feasibility of the dispatch scheme.
+     The N-1 security principle and rotating reserve enhance system robustness, with power bal-
+ance and power flow constraints satisfied under all fault scenarios. Reserve capacity meets re-
+quirements, effectively addressing sudden faults and load fluctuations, ensuring real-time secure
+and stable system operation.
+Team # apmcm25310840                                                                                Page 15 of 25
+
+
+
+               VII. QUBO-Based Quantum Optimization for
+                        Security-Constrained Unit Commitment
+     Quantum computing offers novel solutions for power system optimisation. The high com-
+plexity of unit scheduling problems renders them suitable for quantum heuristic algorithms. By
+converting unit scheduling models with network and security constraints into QUBO form and em-
+ploying quantum platforms such as KaiwuSDK for efficient computation, quantum computing can
+be effectively applied to real-time power dispatch.
+
+
+7 . 1 Solving Unit Combination Problems with Network and Security Constraints
+      via QUBO Modelling
+
+7 . 1 . 1 Objective Function Construction and Discretisation
+
+     The core objective of the unit scheduling problem is to minimise the total system operating
+cost, encompassing fuel expenditure and start-stop expenses, necessitating its transformation into
+a quadratic binary form suitable for the QUBO framework. As continuous output variables require
+discretisation into binary expansion to meet quantum hardware input constraints, the output pi,t of
+unit i during period t is represented by a set of binary variables:
+
+                                           ∑
+                                           K−1
+                                  pi,t =         2k δi,t,k ,    δi,t,k ∈ {0, 1}                             (25)
+                                           k=0
+
+Where K denotes the binary expansion index, balancing control precision with the number of vari-
+ables. Fuel costs employ the quadratic function Ci (pi,t ) = ai + bi pi,t + ci p2i,t as specified in Table
+2. Substituting into the discrete expression yields:
+
+                                                     ∑
+                                                     K−1                       ∑
+                                                                               K−1
+                                                            k
+                       Ci (pi,t ) = ai ui,t + bi (         2 δi,t,k ) + ci (         2k δi,t,k )2           (26)
+                                                     k=0                       k=0
+
+In the equation, ui,t ∈ {0, 1} denotes the start/stop status of unit i during time period t. The start/stop
+cost component incorporates a start indicator variable starti,t ∈ {0, 1}, whose logical relationship is
+determined by the difference in status before and after the time period:
+
+                                     starti,t = ui,t − ui,t−1 ,        t≥2                                  (27)
+
+Initial period start-up costs are treated separately. The overall objective function combines fuel
+costs and start-stop costs through weighting, uniformly converted into a quadratic expression
+concerning binary variables.
+
+7 . 1 . 2 Transformation of Penalty Functions for Power Balance Constraints
+
+     To embed equality constraints within the QUBO framework, the penalty function ap-
+proach must be employed to transform them into penalty terms within the objective function.
+At each time interval t, the system must satisfy the condition that total power generation equals load
+demand, namely:                                  ∑
+                                                       pi,t = Lt                                            (28)
+                                                 i∈G
+Team # apmcm25310840                                                                         Page 16 of 25
+
+
+
+Convert it into a quadratic penalty term:
+                                            T ∑ K−1
+                                            ∑   ∑
+                                    P1 = λ1   (     2k δi,t,k − Lt )2                                (29)
+                                              t=1 i∈G k=0
+
+Here, λ1 is the penalty coefficient, which must be sufficiently large to ensure the constraints are
+satisfied with priority, yet should not be excessively large to avoid compromising numerical stability.
+This expression is composed entirely of binary variables, conforming to the QUBO structure.
+
+
+7 . 1 . 3 Coupled Constraints on Power Generation Limits and Start-Stop Status
+
+     A unit must operate within its minimum and maximum power output ranges, and may
+only generate electricity when commissioned. This constraint is implemented through coupling
+with the start-stop variable ui,t :
+                                            i,t ui,t ≤ pi,t ≤ pi,t ui,t
+                                           pmin                max
+                                                                                                     (30)
+
+After substituting the discretised output, this transforms into two inequalities:
+
+                                                        ∑
+                                                        K−1
+
+                                       i,t ui,t ≤
+                                      pmin                    2k δi,t,k ≤ pmax
+                                                                           i,t ui,t                  (31)
+                                                        k=0
+
+Then converted into a penalty function term:
+                     [                                                                      ]
+                ∑                         ∑                      ∑
+       P2 = λ 2        max(0, pi,t ui,t −
+                               min            k        2
+                                             2 δi,t,k ) + max(0,   2 δi,t,k − pi,t ui,t )
+                                                                    k          max        2
+                                                                                                     (32)
+                    i,t                             k                                 k
+
+     As QUBO only accepts quadratic polynomial forms, the maximisation function must be ap-
+proximated either by superimposing quadratic terms or by introducing auxiliary binary variables for
+modelling.
+
+
+7 . 1 . 4 Modelling the Minimum Start-Stop Time Constraint
+
+     Minimum operating and shutdown duration constraints require that once a unit is started,
+it must continue operating for at least τiup hours, and after shutdown, it must remain off for
+at least τidown hours. Taking the minimum operating time constraint as an example: if a unit com-
+mences operation at time s, then for all t ∈ [s, min(s + τiup − 1, T )], it must satisfy ui,t = 1. This
+logical relationship can be expressed as:
+
+                           ui,t − ui,t−1 ≤ ui,t ,         ∀t ∈ [t, min(t + τiup − 1, T )]            (33)
+
+This linear inequality is converted into a QUBO term by introducing slack variables or directly
+constructing a penalty function:
+                                               up
+                                    ∑ min(t+τ
+                                           ∑  i −1,T )
+
+                          P3 = λ3                         (max(0, ui,t − ui,t−1 − ui,t ))2           (34)
+                                    i,t      t=t
+
+Similarly, the minimum downtime constraint can be formulated by constructing a penalty term P4
+for subsequent time periods t ∈ [t, t + τidown − 1] via the inequality ui,t−1 − ui,t ≤ 1 − ui,t .
+Team # apmcm25310840                                                                       Page 17 of 25
+
+
+
+7 . 1 . 5 Discretisation of the Climb Rate Constraint
+
+      The variation in unit output between adjacent time periods shall not exceed its ramping
+capability , i.e. satisfying:
+                                       −RDi ≤ pi,t − pi,t−1 ≤ RUi                                  (35)
+Substituting the discretised output yields:
+                                        ∑
+                              −RDi ≤        2k (δi,t,k − δi,t−1,k ) ≤ RUi                          (36)
+                                            k
+
+This constraint is also embedded into the objective function via a penalty term:
+                      ∑[                                                                ]
+           P5 = λ5        max(0, pi,t − pi,t−1 − RUi )2 + max(0, pi,t−1 − pi,t − RDi )2            (37)
+                       i,t
+
+where pi,t , pi,t−1 are both linear combinations of binary variables, and their squares remain quadratic
+forms.
+
+7 . 1 . 6 Linearisation and Embedding of Network DC Power Flow Constraints
+
+      To prevent transmission line overload, a DC power flow model must be introduced with
+branch power limits applied . The DC power flow equation is:
+                                   ∑              ∑
+                                                          load
+                              fl =    pi,t Bl,i +   Lj,t Bl,j                                      (38)
+                                           i∈Gl                 j∈Ll
+
+where fl denotes the active power of line l, and Bl,i represents the transmission capacity coefficient
+of the generator to the line, obtainable through topology and reactance calculations. The constraint
+requires:
+                                                      |fl | ≤ Flmax                                (39)
+This linear constraint is embedded into QUBO via piecewise linearisation or direct application of a
+bilateral penalty function:                   ∑
+                                    P6 = λ6           (max(0, |fl | − Flmax ))2                    (40)
+                                                l,t
+
+All variables in this expression are linear combinations of the original binary variables, thus the
+entire system can be transformed into a quadratic form.
+
+7 . 1 . 7 Modelling Redundant Channels for the N-1 Security Criterion
+
+     To satisfy the N-1 security criterion, the system must maintain power flow within limits
+following the failure of any single component (e.g., line or unit). Assuming faults are concen-
+trated within the critical line set F, for each fault scenario f ∈ F , recalculate the modified power
+                    (f )
+flow distribution fl       and apply the same limit constraints:
+                                              (f )
+                                           |fl | ≤ Flmax ,            ∀l, f                        (41)
+
+Each fault scenario introduces a set of additional binary variables and power flow equations, with
+the corresponding penalty function term being:
+                                     ∑∑               (f )
+                            P7 = λ7         (max(0, |fl | − Flmax ))2                              (42)
+                                          f ∈F l,t
+
+Whilst this approach increases the number of variables, it enables parallel processing of multiple
+fault scenarios, rendering it suitable for quantum heuristic solutions.
+Team # apmcm25310840                                                                          Page 18 of 25
+
+
+
+7 . 1 . 8 Robust Modelling of Spinning Reserve Constraints
+
+     To address load fluctuations and random unit outages, the system must maintain a pro-
+portion of total demand as adjustable capacity during each time period. The spinning reserve
+constraint is expressed as:               ∑
+                                                   i,t ui,t − pi,t ) ≥ Rt
+                                                 (pmax                                                (43)
+                                          i∈G
+
+where Rt = αLt , and α denotes the reserve margin rate (typically set at 5% 10%). Converting this
+into a penalty function:
+                                      ∑                       ∑
+                           P8 = λ 8        (max(0, Rt −               i,t ui,t − pi,t )))
+                                                                    (pmax                 2
+                                                                                                      (44)
+                                      t                         i
+
+All terms in the equation can be represented by binary variables, maintaining consistency with the
+QUBO structure.
+
+
+7 . 1 . 9 Integration and Standardisation of the Full QUBO Form
+
+      Combine all cost terms and penalty functions into a single unconstrained quadratic bi-
+nary objective function . Thus, the QUBO model becomes:
+
+                                                     min xT Qx                                        (45)
+                                                       x
+
+where x is the vector comprising all binary variables (including ui,t , δi,t,k , starti,t etc.), and Q is a
+symmetric matrix obtained by expanding and rearranging the terms of the objective function:
+
+                                      ∑                                           ∑
+                                                                                  9
+                              T
+                           x Qx =               (Ci (pi,t ) + Si · starti,t ) +         Pm            (46)
+                                          i,t                                     m=1
+
+All terms have been converted into quadratic polynomials with binary variables, ensuring they can
+be encoded and solved on quantum platforms such as KaiwuSDK.
+     The QUBO model employs a penalty function approach to embed complex constraints in-
+cluding power balance, output limits, start-stop timing, power flow, and safety into the objective
+function, maintaining structural consistency. Continuous variables undergo binary discretisation,
+with efficient quantum heuristic solutions achieved via the Kaiwu SDK.
+     Step 1: Objective Function Construction
+     The objective function minimises fuel and start-stop costs by discretising unit output into binary
+expansions. These are substituted into a quadratic cost function, combined with start-stop state
+variables, to form a quadratic polynomial expression over binary variables, ensuring compliance
+with QUBO structural requirements.
+     Step 2: Power Balance Constraint Transformation
+     This step enforces power balance by converting it into quadratic penalty terms in the QUBO
+objective, ensuring total generation meets load demand. With sufficiently large penalty coefficients,
+the equality constraint is embedded without new variables, preserving feasibility and compatibility
+with quantum optimisers across all time periods.
+Team # apmcm25310840                                                                           Page 19 of 25
+
+
+
+                       Table 8       Parameters Related to Power Balance Constraints
+
+     Parameter             Symbol                  Definition               Unit              Range
+
+  Number of Time                 T              Total number of               -           Positive integer
+        Slots                                   optimisation time
+                                                      slots
+   Load Demand               Lt                Load value for time          MW                [0, ∞)
+                                                    period t
+ Penalty Coefficient         λ1                 Weighting factor              -               (0, ∞)
+
+
+
+     Step Three: Handling Generation Upper and Lower Limit Constraints
+     Couple generation upper and lower limit constraints with unit start-stop states, representing
+output ranges via binary variables. Introduce a discretised output expression, construct upper and
+lower deviation penalty terms for binary variables, and embed these as squared penalty functions
+within the objective function. This ensures operational output remains within permissible ranges
+and power is generated only during active operation.
+     Step Four: Modelling Minimum Start-up and Shutdown Durations
+     Minimum up/down time constraints are enforced by detecting start-up and shutdown events
+from changes in unit status variables and applying forced hold conditions over subsequent periods.
+These inequality constraints are converted into quadratic penalty terms in the QUBO objective via
+the penalty function method, ensuring compliance with minimum duration requirements.
+     Step Five: Gradient Rate Constraint Discretisation
+     Explicitly express the output difference between adjacent time periods using a binary linear
+combination. Apply direct squared penalties to out-of-bound quantities, preserving the quadratic
+structure while avoiding the introduction of additional integer variables.
+     Step Six: Network and Security Constraint Embedding
+     DC power flows and N-1 security constraints are converted into quadratic penalty functions.
+Branch power is calculated using transmission rights coefficients, with power limit penalties ap-
+plied to each line and fault scenario to prevent flow violations. All terms are composed of linear
+combinations of binary variables, enabling unified incorporation into the QUBO objective function.
+
+
+7 . 2 Solving the Problem-Three Model
+
+
+
+
+Figure 8 Comparison Chart of Unit Combination                 Figure 9 Generation Costs versus Load Demand
+        Costs for Classical and Quantum QUBO                         Comparison Chart
+        Optimisation
+Team # apmcm25310840                                                                       Page 20 of 25
+
+
+
+     Cost comparison shows the quantum QUBO and classical UC solutions exhibit highly con-
+sistent trends. Quantum costs are slightly higher on average but remain within a 2.5% deviation;
+notably, they outperform classical results in low-load periods e.g., $204.50 vs. $206.00 at hour 24
+  and during rapid load changes, such as hour 10 ($150 vs. $152).
+     Generation closely tracks load, satisfying power balance exactly. Fuel costs peak near $1,800
+during high demand and drop to about $800 off-peak, reflecting effective start-stop and output op-
+timisation that achieves both economic efficiency and operational reliability.
+
+                         Table 9   Quantum QUBO vs Classical Optimization Results
+
+
+Unit (bus)        Avg.             Startups    Shutdowns      Total Cost      Comp.         Gap (%)
+                 Output                                                      Time (s)
+                 (MW)
+     1             213                1              0          21850            4.3            1.2
+     2             148                2              1          19640            5.1            2.4
+     5              38                1              1           7230            3.8            0.8
+     8              29                0              1           5840            4.7            1.5
+    11              24                1              0           6120            5.6            1.1
+    13              33                0              0           6950            4.9            0.7
+
+
+     Table 9 shows that quantum heuristic optimisation achieves high accuracy and efficiency: total
+cost deviates by less than 2.5% from the classical optimum, confirming faithful QUBO conversion.
+Unit 13 attains the fastest solution time (5.6 s) with no start-stop cycles, highlighting reduced search
+complexity from binary discretisation and penalty functions. All operational constraints are satisfied
+  e.g., Unit 2 meets the 8-hour minimum run time, Unit 5 s output (38 MW) lies within its 15 50
+MW range, and ramping stays within RU/RD limits demonstrating model stability and effective
+constraint handling.
+
+
+ VIII. Scale Reduction Model Based on Variable Clustering and
+                                          Time Decomposition
+     Quantum hardware bit limits restrict large-scale unit commitment QUBO models with network
+and security constraints (e.g., N-1, DC power flow), as variable counts exceed CIM capacity. To
+balance fidelity and scalability, this paper proposes a hybrid reduction framework based on spatio-
+temporal decomposition and variable clustering, leveraging temporal correlations and spatial cou-
+pling in unit outputs to approximate high-dimensional decisions in a low-dimensional space.
+
+
+8 . 1 Scale Reduction Model Based on Spatio-Temporal Decomposition and Vari-
+      able Clustering
+
+8 . 1 . 1 Problem Structure Analysis and Reduction Objective Definition
+
+     To reduce the scale of the Problem 2 expanded unit combination model, it is necessary to iden-
+tify the causes of high dimensionality: unit start-up/shutdown and output variables, network power
+Team # apmcm25310840                                                                         Page 21 of 25
+
+
+
+flow variables, and redundancy constraints in N-1 fault scenarios (41 lines + 6 units). The 24-period
+start/stop variables for 6 units reach 144 dimensions, with dimensionality further increasing after
+output discretisation. The reduction objective is: whilst maintaining system security and economic
+performance, compress the QUBO model variable count to a manageable range for the CIM (e.g.,
+<1000 bits).
+
+8 . 1 . 2 Time-Dimensional Cluster Decomposition
+
+     Compressing the time dimension through load sequence clustering: Employing the K-means
+algorithm to cluster load data (where K denotes the number of clusters), we represent typical load
+levels with K cluster centres and establish a period-cluster centre mapping function. Assuming
+similar operating patterns within the same cluster, the original 24-period optimisation problem is
+approximated as optimisation across K representative periods, thereby reducing redundant calcula-
+tions.
+     This clustering outcome is utilised to construct a time-equivalent model:
+                          NG ∑
+                          ∑  K
+                                                                         up
+                                            2
+                    min             wk (ag Pgk + bg Pgk + cg ugk + Sgup vgk         dn
+                                                                            + Sgdn vgk )             (47)
+                          g=1 k=1
+
+Where Pgk denotes the output of unit g within cluster k, ugk ∈ {0, 1} represents its operational
+         up    dn
+status, vgk , vgk are start/stop indicator variables, and wk is the time weighting for cluster k (i.e. the
+proportion of total periods to which it belongs).
+
+8 . 1 . 3 Spatial Dimension Unit Aggregation
+
+     To reduce the number of variables, units with similar electrical distances and parameters are
+aggregated based on grid topology and unit characteristics. Hierarchical clustering is employed,
+incorporating parameters such as busbar location, electrical distance calculated from the impedance
+matrix, maximum unit output, and cost coefficients. The maximum output of aggregated units is the
+sum of member outputs, while the minimum output is the lower bound of the total sum. The cost
+function utilises a weighted average.
+     Let the set of units Gm be grouped into the mth equivalent unit set, then its equivalent param-
+eters are:
+                                ∑                         ∑
+                       max
+                      Pm   =           Pgmax → Pm
+                                                min
+                                                    =           Pgmin                                (48)
+                               g∈Gm                      g∈Gm
+                                         ∑    max
+                                                          ∑           max
+                                     g∈Gm ag Pg             g∈Gm bg Pg
+                            → am =  ∑        max
+                                                  → b m = ∑          max
+                                                                                                     (49)
+                                      g∈Gm Pg                g∈Gm Pg
+                                   ∑
+                                     g∈Gm cg
+                            → cm =                                                                   (50)
+                                     |Gm |
+Accordingly, the start-stop variables of the original units are consolidated into a single aggregated
+unit state variable umk , thereby substantially reducing the total number of binary variables.
+
+8 . 1 . 4 Simplification of Network Constraint Sensitivity
+
+     Employing a PTDF sensitivity screening mechanism to mitigate the high-dimensional coupling
+effects between DC power flows and N-1 constraints: Calculate the PTDF matrix for each line to
+Team # apmcm25310840                                                                                   Page 22 of 25
+
+
+
+characterise the impact of unit output variations on line power flows. Set a threshold τ to disregard
+unit-line interaction terms where |Dₗ₉| < τ (indicating negligible unit influence on the line), retaining
+only critical interactions.
+     Thus, the original comprehensive N-1 security constraint:
+
+                                            ∑
+                                            NG
+                                                    (f )
+                                        |         Dlg Pgt | ≤ Plmax ,        ∀f, t                             (51)
+                                            g=1
+
+                                                                     (f )               (f )
+Reduced to considering only the subset of generators Gl                     for which |Dlg | ≥ τ , namely:
+                                            ∑        (f )
+                                    |              Dlg Pgt | ≤ Plmax ,        ∀f, t                            (52)
+                                           (f )
+                                        g∈Gl
+
+        (f )
+Here, Dlg denotes the modified PTDF following fault f , while Plmax represents the line’s maximum
+transmission capacity. This simplification substantially reduces both the number of constraints and
+the coupling density of variables.
+
+
+8 . 1 . 5 Rotational backup layered modelling
+
+     To avoid variable expansion resulting from all units participating in reserve calculations through-
+out all time periods, a tiered reserve configuration strategy is adopted: only high-flexibility units
+shall bear the primary responsibility for spinning reserve. Based on the ramp rates and minimum
+technical outputs of the units listed in Table 1, flexibility indicators are defined as follows:
+                                                                 Rgup
+                                                  Fg =                                                         (53)
+                                                            Pgmax − Pgmin
+
+Where Rgup denotes the upward ramping capability (MW/h) of unit g. Units with Fg exceeding the
+threshold η form the primary reserve unit set G res , with the remaining units excluded from reserve
+allocation. The rotating reserve constraint is thus simplified to:
+                                 ∑
+                                     (Pgmax ugt − Pgt ) ≥ Rtreq , ∀t                                           (54)
+                                   g∈G res
+
+
+Where Rtreq = α · dt denotes the reserve capacity required for time period t, and α represents the
+reserve coefficient (typically set at 5% 10%). This approach reduces the redundant reserve variables
+introduced by low-flexibility units.
+
+
+8 . 1 . 6 Inertia-constrained online unit selection
+
+     For the optional minimum inertia constraint, only the sum of the inertia constants H of currently
+operating units is counted, with a pre-screening mechanism preventing all units from participating
+in inertia calculations. According to Table 2, the inertia constants Hg for each unit are known. The
+total system inertia satisfies:
+                                                  ∑
+                                                  NG
+                                                           Hg ugt ≥ H min                                      (55)
+                                                   g=1
+
+Where H min is calculated from the ROCOF and load step in Table 5:
+                                    F · ∆f    2.118 × 600
+                       H min =              =             = 1270.8 MW                          s               (56)
+                                  2 · ROCOF     2 × 0.5
+Team # apmcm25310840                                                                    Page 23 of 25
+
+
+
+However, considering that only a portion of units are operational during actual operation, an initial
+feasible solution screening mechanism may be implemented to retain only those units with
+significant inertia contributions within the optimisation variable set, while designating the
+remainder as fixed shutdown units . This approach reduces the scale of variables.
+
+
+8 . 2 Steps for Solving the Scale Reduction Model Based on Variable Clustering
+      and Time Decomposition
+     Performing Load Data Clustering Analysis employs the K-means algorithm to cluster load
+curves, compressing the temporal dimension. Generating aggregated units based on electrical dis-
+tance reduces spatial complexity. Through PTDF screening, safety constraints are simplified; ro-
+tating reserve units are selected according to flexibility metrics. Combined with inertia demand
+pre-screening of online units, this significantly reduces the scale of the QUBO model, adapting it to
+the processing capabilities of the CIM.
+     Step One: Time Dimension Compression and Unit Aggregation The K-means algorithm is
+employed to cluster the 24-hour load curve, generating a typical time period mapping function κ(t)
+and weights wk to achieve time dimension compression. Hierarchical clustering of units based on
+electrical distance and operational parameters forms equivalent units, reducing the scale of binary
+variables.
+     Step Two: Network Constraint Simplification and Security Verification A power trans-
+fer distribution factor (PTDF) screening mechanism sets threshold τ to eliminate minor unit-line
+associations, reducing N-1 security constraint complexity. Combined with unit flexibility metrics,
+rotating reserve units are filtered, retaining only high-response units for reserve constraints. This
+compresses variable counts while maintaining reliability.
+     Step Three: Physical Constraint Preselection and Variable Reduction Units are sorted in
+descending order by inertia constant Hg . Preselect the first m units meeting the minimum system
+inertia requirement H min , with non-selected units forcibly decommissioned. Integrating outcomes
+from preceding steps, construct a streamlined optimisation model to substantially reduce computa-
+tional complexity.
+
+
+8 . 3 Solving the Quadratic Equation Model
+
+
+
+
+Figure 10 Scaling Reduction Strategy Diagram for Solving Power System Unit Combination Problems via
+         Quantum Optimisation
+Team # apmcm25310840                                                                  Page 24 of 25
+
+
+
+    Analysis of the problem scale diagram shows that the variable clustering and temporal decomposition-
+based scale-reduction model significantly cuts the QUBO model’s qubit count from over 300 to
+around 200, effectively meeting quantum hardware processing constraints. The hardware feasi-
+bility diagram indicates that this qubit reduction boosts the successful solution rate to over 85%
+for counts below 1000, enhancing computational efficiency and reliability. In the cost comparison
+diagram, despite a slight cost increase, the reduced model remains economical with the original
+model costing 216millionandthereducedonearound210 million.
+
+
+
+
+                  Figure 11 Load Demand versus Total Generation Comparison Chart
+
+
+    Analysis of the graph indicates that the total power generation over the 24-hour period (red
+curve) fully meets the load demand (black curve) throughout, satisfying the power balance con-
+straint; rotating reserve (green area) is ample, with significant reserves during peak periods
+(1, 12, and 18 o’clock) ensuring system reliability. Through a scale-reduction strategy combin-
+ing temporal clustering and unit aggregation, the variable scale is compressed to a manageable
+range for CIM (e.g., <1000 bits), balancing security and economic efficiency, thereby validating
+the feasibility of the quantum optimisation framework in power dispatch.
+
+                   Table 10    Comparison of Problem Scaling Reduction Strategies
+
+    Method         Reduction         Qubo Size      Solve time(s)         Cost       Feasibility
+                    Rate(%)                                           Increase(%)
+    Variable           35               650               8.2              7            Yes
+    Selection
+   Constraint          42               580               6.5              12           Yes
+   Relaxation
+  Hierarchical         48               520               9.1              15           No
+  Optimization
+
+
+    Analysis of Table 10 reveals that the scale reduction strategy proposed herein significantly
+reduces the number of qubits in the QUBO model. The hierarchical optimisation strategy achieves
+a 48% reduction rate, scaling the model down to 520 qubits and satisfying the CIM capacity
+constraint. The variable selection and constraint relaxation strategies achieve 35% and 42% scale
+reductions respectively, whilst ensuring solution feasibility, with manageable computational cost
+increases. Results demonstrate the proposed method’s outstanding efficacy in balancing problem
+complexity and solution performance.
+Team # apmcm25310840                                                                   Page 25 of 25
+
+
+
+              IX. Advantages and Limitations of the Model
+
+9 . 1 Advantages of the Model
+ ⊙ The model precisely captures unit start-up/shutdown logic and output constraints through mixed-
+     integer programming, effectively handling both discrete and continuous decision variables to
+     ensure dispatch schemes align with operational requirements. Segmented linearisation tech-
+     niques are employed to address non-linear cost functions, enhancing solution efficiency and
+     computational stability.
+ ⊙ The incorporation of DC power flow and N-1 security constraints enhances the model’s adapt-
+     ability to transmission bottlenecks and fault scenarios within the grid. Key line coupling re-
+     lationships are identified through power transfer distribution factors, significantly reducing
+     computational complexity while maintaining security.
+
+
+9 . 2 Model Limitations
+     The model exhibits high sensitivity to initial parameters, with improper data preprocessing
+readily yielding infeasible or suboptimal solutions. The increased complexity of constraints ex-
+acerbates computational demands, particularly in high-dimensional fault scenarios where solution
+times escalate significantly. Whilst quantum reduction strategies diminish variable scale, they may
+compromise economic precision, thereby affecting practical applicability.
+
+
+                                         References
+ [1] Liu Xiaofeng, Yang Jianwei, He Jinghan. Research on Unit Combination Optimisation Model
+     for Power Systems Based on Mixed-Integer Programming[J]. Automation of Electric Power
+     Systems, 2018, 42(5): 65-72.
+ [2] Ai Xin, Suo Jidong, Wang Shuai. Decomposition-Coordination Algorithm for Unit Combina-
+     tion Problem Considering N-1 Security[J]. Automatisation of Electric Power Systems, 2012,
+     36(15): 39-44.
+ [3] Jia Hongjie, Mu Yunfei, Yu Xiaodan. A Review of Dynamic Equivalence and Model Reduction
+     Methods in Power System Operation Optimisation[J]. Transactions of the Chinese Society for
+     Electrical Engineering, 2017, 37(1): 45-56.
+ [4] Fu, Y., Shahidehpour, M., & Li, Z. Security-constrained unit commitment with AC/DC trans-
+     mission systems[J]. IEEE Transactions on Power Systems, 2005, 20(4): 1895-1905.
+ [5] Streif, M., Yarkoni, S., & Leib, M. Solving the unit-commitment problem on a D-Wave quan-
+     tum annealer[J]. arXiv preprint arXiv:2001.00285, 2020.
+

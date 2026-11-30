@@ -1,0 +1,87 @@
+{
+  "rows": [
+    {
+      "P": 5,
+      "total_dist": 11857522.610732697,
+      "mean_dist_km": 11.492780812690198,
+      "coverage": 0.49039793578338237,
+      "min_zone_cov": 0.0524669442617231,
+      "max_zone_dist": 18.429846238577202
+    },
+    {
+      "P": 8,
+      "total_dist": 9261471.330855973,
+      "mean_dist_km": 8.976585034060902,
+      "coverage": 0.6383038930491729,
+      "min_zone_cov": 0.4486732978502632,
+      "max_zone_dist": 11.15389747449211,
+      "d_dist_per_site": 865350.4266255746,
+      "d_cov_per_site": 0.04930198575526351,
+      "d_minzone_per_site": 0.13206878452951337
+    },
+    {
+      "P": 10,
+      "total_dist": 8261779.687553429,
+      "mean_dist_km": 8.00764427687821,
+      "coverage": 0.7127585617243714,
+      "min_zone_cov": 0.5402351565086293,
+      "max_zone_dist": 10.035723873826791,
+      "d_dist_per_site": 499845.821651272,
+      "d_cov_per_site": 0.03722733433759923,
+      "d_minzone_per_site": 0.04578092932918304
+    },
+    {
+      "P": 12,
+      "total_dist": 7505876.833897393,
+      "mean_dist_km": 7.274993275657051,
+      "coverage": 0.7863480000067778,
+      "min_zone_cov": 0.7110565933272774,
+      "max_zone_dist": 7.965972858279476,
+      "d_dist_per_site": 377951.4268280179,
+      "d_cov_per_site": 0.03679471914120325,
+      "d_minzone_per_site": 0.08541071840932407
+    },
+    {
+      "P": 15,
+      "total_dist": 6660404.265866694,
+      "mean_dist_km": 6.455527757731405,
+      "coverage": 0.8467298671993122,
+      "min_zone_cov": 0.7308896675974181,
+      "max_zone_dist": 7.613272131543858,
+      "d_dist_per_site": 281824.18934356637,
+      "d_cov_per_site": 0.020127289064178117,
+      "d_minzone_per_site": 0.006611024756713564
+    },
+    {
+      "P": 20,
+      "total_dist": 5763874.817712045,
+      "mean_dist_km": 5.586575888271145,
+      "coverage": 0.9215764555926841,
+      "min_zone_cov": 0.856756923696505,
+      "max_zone_dist": 6.371987535811786,
+      "d_dist_per_site": 179305.88963092974,
+      "d_cov_per_site": 0.014969317678674376,
+      "d_minzone_per_site": 0.02517345121981738
+    }
+  ],
+  "rule": "smallest budget whose every demand zone reaches at least half of its population within the 10 km radius",
+  "rule_budget": 10,
+  "adopted_budget": 10,
+  "min_zone_at_adopted": 0.5402351565086293,
+  "worst_below_half": {
+    "P": 5,
+    "min_zone_cov": 0.0524669442617231
+  },
+  "next_budget": {
+    "P": 12,
+    "d_dist": -755902.8536560358,
+    "d_cov": 0.0735894382824065,
+    "d_minzone": 0.17082143681864814
+  },
+  "prev_budget": {
+    "P": 8,
+    "d_dist": -999691.643302544,
+    "d_cov": 0.07445466867519845,
+    "d_minzone": 0.09156185865836608
+  }
+}

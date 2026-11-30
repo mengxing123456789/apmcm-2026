@@ -1,0 +1,18 @@
+{
+  "tag": "early7_s2028",
+  "variant": "early7",
+  "seed": 2028,
+  "params": 2563833,
+  "best_val_iou": 0.8217725597981255,
+  "best_epoch": 4,
+  "epochs_run": 14,
+  "train_s": 214.1,
+  "split": {
+    "n_train": 739,
+    "n_val": 261,
+    "val_blocks": [
+      2,
+      6
+    ]
+  }
+}

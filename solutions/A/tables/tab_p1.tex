@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Problem 1 model comparison on the spatially held-out validation set. Fusion models are reported as mean $\pm$ standard deviation over three seeds (2026--2028). Precision, recall and F1 are pixel-level and computed over the pooled validation set. Area error is reported by water fraction in Table~\ref{tab:p1bucket} because its mean over patches is dominated by the sparse tiles. Two trivial baselines bracket the metric: all-dry gives 86.0 percent pixel accuracy with zero IoU, and all-water gives 14.0 percent accuracy with IoU 0.1402 and a $+613$ percent area bias.}
+\label{tab:p1}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
+\toprule
+Model & Params (M) & Seeds & Agg. IoU & Mean IoU & Prec. & Rec. & F1 & Bias (\%) \\
+\midrule
+SAR only & 2.56 & 1 & 0.5681 & 0.4042 & 0.5993 & 0.9162 & 0.7246 & +52.9\% \\
+Optical only & 2.56 & 1 & 0.3642 & 0.1817 & 0.4590 & 0.6382 & 0.5340 & +39.1\% \\
+Early fusion & 2.56 & 3 & 0.8265 $\pm$ 0.0047 & 0.5471 & 0.8868 & 0.9241 & 0.9050 & +4.2\% \\
+Dual concat & 4.48 & 3 & 0.8268 $\pm$ 0.0041 & 0.5471 & 0.8902 & 0.9209 & 0.9052 & +3.5\% \\
+Dual cross & 5.38 & 3 & 0.8187 $\pm$ 0.0098 & 0.5409 & 0.8935 & 0.9080 & 0.9003 & +1.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}

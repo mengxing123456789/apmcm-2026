@@ -1,0 +1,37 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Data dictionary, part A: training and satellite inputs. Resolutions are the native grid.}
+\label{tab:datadict}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.28\linewidth}p{0.15\linewidth}p{0.11\linewidth}@{}}
+\toprule
+Layer & Product and content & Native support & Used in \\
+\midrule
+Labelled patches (Attachment~1) & One SAR channel, four optical channels (B, G, R, NIR), binary water mask & $256\times256$ px; 5.19~km$^2$ per patch & P1 train and validation \\
+Sentinel-1 GRD, 27 June 2026 & C-band VV and VH, display-stretched gamma0 & 23.46~m $\times$ 23.01~m & P3 radiometric reference \\
+Sentinel-1 GRD, 4 July 2026 & VV and VH, nearest pre-event baseline & 23.46~m $\times$ 23.01~m & P3 baseline \\
+Sentinel-1 GRD, 16 July 2026 & VV and VH, post-event acquisition & 23.46~m $\times$ 23.01~m & P3 flood extent \\
+Sentinel-2 L2A, pre-event & Blue, green, red, NIR; NDWI and NDVI computed here & 10~m, resampled to the patch grid & P1 optical branch \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Data dictionary, part B: auxiliary layers. Resolutions are the native grid; reprojection is described in the text.}
+\label{tab:datadictb}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.28\linewidth}p{0.15\linewidth}p{0.11\linewidth}@{}}
+\toprule
+Layer & Product and content & Native support & Used in \\
+\midrule
+GHSL built-up surface, R2023A & Built-up surface in m$^2$ per cell & 100~m & P4 exposed buildings \\
+WorldPop 2020, constrained & Population count per cell & 100~m & P4 exposure, P5 demand \\
+OSM permanent water polygons & Vector polygons of perennial water & Vector & P3 threshold calibration \\
+OSM road network & Vector centrelines & Vector & P4 exposed road length \\
+Copernicus DEM, three tiles & Elevation; slope and relief derived here & Resampled to the 1~km analysis grid & P2 terrain features, P5 candidate mask \\
+\bottomrule
+\end{tabular}
+\end{table}

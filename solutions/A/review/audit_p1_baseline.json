@@ -1,0 +1,20 @@
+{
+  "n_val": 261,
+  "definition": "all-water predicts every pixel as water; all-dry predicts every pixel as dry; per-patch IoU for zero-water patches set to 1 for all-dry.",
+  "all_water": {
+    "aggregate_iou": 0.14020833567184507,
+    "mean_patch_iou": 0.14020833567184507,
+    "median_patch_iou": 0.041900634765625,
+    "mean_area_bias_nonzero": 148.31722415817478,
+    "median_area_bias": 21.002280719050905,
+    "zero_water_patches": 11
+  },
+  "all_dry": {
+    "aggregate_iou": 0.0,
+    "mean_patch_iou": 0.0421455938697318,
+    "median_patch_iou": 0.0
+  },
+  "true_area_min": 0.0,
+  "true_area_median": 2746.0,
+  "true_area_max": 64949.0
+}

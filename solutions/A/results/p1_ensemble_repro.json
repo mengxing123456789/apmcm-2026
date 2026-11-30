@@ -1,0 +1,20 @@
+{
+  "submitted": {
+    "agg_iou": 0.8413476561538296,
+    "mean_iou": 0.5677798189353312,
+    "brier": 0.018626831640521514
+  },
+  "rerun": {
+    "agg_iou": 0.8428810533830944,
+    "mean_iou": 0.565212490704438,
+    "brier": 0.017954750420076066
+  },
+  "members": [
+    "early7_s2026_v3",
+    "early7_s2027_v3",
+    "early7_s2028_v3",
+    "dual_cross_s2026_v3",
+    "dual_cross_s2027_v3",
+    "dual_cross_s2028_v3"
+  ]
+}

@@ -1,0 +1,2048 @@
+Team # apmcm2309364
+
+
+
+                         Team Number:         apmcm2309364
+                         Problem Chosen:      A
+
+
+
+                                   2023 APMCM summary sheet
+
+In order to cope with Apple picking robots have low recognition rate, slow speed and low accuracy
+in image recognition. we use the improved Hough circle transformation method to establish the first
+type of model for identifying apples.To better identify apples more accurately in complex situations,
+we extracted the feature value information of apples through CNN convolutional network, conducted
+deep learning on the provided apple images, and established a second type of apple recognition
+model based on YOLOv4 and VGG19. In addition, when calculating the quality of the apples in the
+image, we invented a brightness-estimation method ourselves to make the calculated apple quality
+more consistent with the actual situation.
+     Question 1 requires us to identify the number of apples in the image.We use Lab color space
+conversion and Gaussian filtering method to preprocess the image.Taking advantage of the charac-
+teristic that ripe apples are red, we drew the a* channel map in the Lab color space and binarized it.
+Then, taking advantage that apples can be approximately regarded as circles in a two-dimensional
+plane, we used an improved Hough circle transformation method, and the number of apples identi-
+fied in Appendix 1 was 3094.
+     Questions 2 and 3 require us to identify the position and maturity of apples in the image. We
+used the YOLOv4 network in the CNN convolutional network for deep learning, input the image
+data of artifitial frame selection and recognition for model training, and used the trained The model
+was used for identification, and it was found that the results of the apple position were similar to the
+results of the first model, indicating that the model was well trained. When calculating the maturity
+in question 3, we also defined a maturity function H to quantify the maturity of the apples.
+     Question 4 requires us to calculate the mass of apples. We further considered the imaging
+principle of ”large near, small far”, analyzed the impact of focal length and the distance between
+the apple and the lens on the results, and believed that if only calculating the quality of the apple
+based solely on the area of the apple’s two-dimensional image may be very different from the actual
+situation. Based on this, we proposed a brightness-estimation method to correct the results, and
+calculated the corrected apple quality using the data results obtained from the first three questions.
+     Question 5 requires us to identify apples from different fruits. We noticed that yolov4 is a target
+detection model, which is more biased towards image classification, and the number of samples in
+Appendix 2 is too large, and the efficiency of manually dividing the training set is low. Therefore,
+we used the VGG19 network with more convolutional layers to train the model. Compared with
+YOLOv4, it has higher efficiency and learning depth.
+     The innovation of this article is that we use geometric methods, deep learning methods and
+build models from different angles, and analyze and compare the results obtained, so that the model
+has high credibility. At the same time, we also considered many practical problems that may not
+have been considered in the questions, and gave us our solutions.
+
+Keywords: Image recognition       Hough circle transform,     CNN convolutional network
+deep learning   YOLO network        VGG19
+Team # apmcm2309364
+
+
+
+                                                        Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     1
+    1 . 1 Question Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         1
+    1 . 2 Restatement of Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          1
+2. Problem analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       2
+    2 . 1 Analysis of Problem One . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           2
+    2 . 2 Analysis of Problem Two . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           2
+    2 . 3 Analysis of Problem Three . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           2
+    2 . 4 Analysis of Problem Four . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          3
+    2 . 5 Analysis of Problem Five . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          3
+3. Model Hypothesis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         3
+    3 . 1 Assumption 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      3
+    3 . 2 Assumption 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      4
+    3 . 3 Assumption 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      4
+    3 . 4 Assumption 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      4
+4. Notations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   5
+5. Model Establishment and Solution of Problem 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . .                        6
+    5 . 1 Establishment of Apple Recognition Counting Model. . . . . . . . . . . . . . . . . . . . . . .                        6
+           5 . 1 . 1 Image Data Preprocessing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           6
+           5 . 1 . 2 Methods for Identifying Apples in Images. . . . . . . . . . . . . . . . . . . . . . . . . .                9
+           5 . 1 . 3 Statistical Methods for Counting Apples and Their Improvements . . . . . . . . . 11
+    5 . 2 Results and Histogram of apple distribution. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+6. Model Establishment and Solution of Problem 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6 . 1 Establishment of the Apple Position Determination Model . . . . . . . . . . . . . . . . . . . 15
+           6 . 1 . 1 Principle Overview of YOLOv4 network . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+           6 . 1 . 2 The Application of the YOLOv4 network and Results in this Problem. . . . . . . 16
+           6 . 1 . 3 Comparison of Model Recognition and Sensitivity Analysis . . . . . . . . . . . . . 20
+    6 . 2 Results and 2D Scatter Plot of Geometric Coordinates . . . . . . . . . . . . . . . . . . . . . . 20
+7. Model Establishment and Solution of Problem 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    7 . 1 Establishment of apple maturity detection model . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+           7 . 1 . 1 The Application of YOLOv4 Network and Results in this Problem . . . . . . . . . 21
+           7 . 1 . 2 Establishment of numerical calculation model for maturity . . . . . . . . . . . . . 22
+    7 . 2 Results and Histogram of apple ripeness distribution . . . . . . . . . . . . . . . . . . . . . . . 22
+8. Model Establishment and Solution of Problem 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    8 . 1 Preliminary estimates for Apple . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    8 . 2 Radance and radiation intensity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+    8 . 3 Establishment and calculation optimization of ranging model . . . . . . . . . . . . . . . . . 26
+    8 . 4 Estimate of actual fruit size and mass . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+    8 . 5 Results and mass distribution histogram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Team # apmcm2309364
+
+
+
+9. Model Establishment and Solution of Problem 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+   9 . 1 Establishment of an improved apple recognition model. . . . . . . . . . . . . . . . . . . . . . 31
+          9 . 1 . 1 Principle Overview of VGG19 network . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+          9 . 1 . 2 The Application of the VGG19 network . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+   9 . 2 Results and histogram for all Apple image ID numbers . . . . . . . . . . . . . . . . . . . . . . 34
+10. Model Evaluation and Further Discussion. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+   10 . 1 Merit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+   10 . 2 Shortcoming . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+   10 . 3 Improvement Measures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+11. References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+12. Appendix. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Team # apmcm2309364                                                                          Page 1 of 41
+
+
+
+                                        I. Introduction
+
+1 . 1 Question Background
+     Apple-picking robots have become a recent hotspot. In the past, apple harvesting relied mainly
+on manual labor, requiring a large workforce for several days during the apple’s ripening period.
+However, with the aging rural workforce and the trend of young people leaving villages for work,
+many places are experiencing a shortage of labor during the apple harvesting season. To address
+this issue, people have started developing apple-picking robots. But due to variations in orchard
+environments and controlled experiments, the widespread adoption and application of various apple-
+picking robots globally have not been ideal.
+     At the same time, existing robots mostly cannot achieve precise identification of obstacles
+such as leaves, branches, and fruits. Direct harvesting may potentially damage the fruits or even the
+harvesting equipment, impacting efficiency and fruit quality. Additionally, there are shortcomings
+in the recognition and differentiation technologies for different harvested fruits, making post-harvest
+identification of apples challenging.
+     Therefore, it is essential to establish an efficient and accurate apple image recognition model.
+This paper analyzes features such as the number, position, ripeness, and quality of apples in apple
+images by using image segmentation and recognition techniques, mathematical models, and the deep
+learning network, and then proposes a feasible apple image recognition algorithm to address these
+challenges.
+
+
+1 . 2 Restatement of Problem
+     Considering the background information and restricted conditions in the problem statement,the
+following problems should be solved:
+     Question 1:Preprocess the image dataset in Attachment 1, analyze the relationship between
+the number of apples and various parameters in the image dataset, determine the required image
+features, establish a mathematical model, and count the number of apples in each image. Then draw
+a histogram of the distribution of the number of apples to visualize the data.
+     Question 2:In the previous question, we have already determined the number of apples. Next,
+we need to identify the position of each apple in the image. We establish a Cartesian coordinate
+system with the lower-left corner of the image as the origin. Since one image may contain multiple
+apples, we need to assign a unique number to each apple and store the coordinate information for
+all apples. Then, we will draw a scatter plot of the apple coordinates to visualize the data.
+     Question 3:In this question , we need to find a reasonable method to calculate the ripeness of
+apples and then apply this method to perform the calculations. The results should be visualized by
+creating a histogram that represents the distribution of ripeness for all apples, to visualize the data.
+     Question 4:In question 1 and 2, we have already determined the number and positions of
+apples. Now, we need to calculate the two-dimensional area of the apples based on this information.
+The key lies in determining the boundaries of the apples. Additionally, we are required to estimate
+the mass of apples. Since we cannot directly measure the mass, we can only obtain an estimate.
+Therefore, we need to establish the relationship between the two-dimensional area of apples in the
+Team # apmcm2309364                                                                        Page 2 of 41
+
+
+
+image and their mass for estimation. Subsequently, we will visualize the distribution of the mass of
+all apples by creating a histogram.
+     Question 5:In this question, the task is to identify apples from various fruit images. This in-
+volves a more in-depth extraction of apple-specific image features, training a model for apple recog-
+nition, and applying it to determine which images in Attachment 3 contain apples. Subsequently,
+the distribution of their ID numbers will be visualized through the creation of a histogram for data
+analysis.
+
+
+                                   II. Problem analysis
+
+2 . 1 Analysis of Problem One
+     In Problem 1, based on the provided apple image data in Attachment 1, we aim to identify
+features that can help us recognize relevant information about apples. It is observed that ripe apples
+exhibit the characteristics of being red and having an approximately spherical appearance (which can
+be considered circular in a two-dimensional image). Based on these two features, we can identify
+apples in the image. Before establishing the model, we need to preprocess the image data.
+     Here, we convert the original RGB image to the Lab image. Subsequently, we filter the a*
+component (representing the spectrum change from green to red) to obtain the A-channel image in
+the Lab color space. We perform binarization on this A-channel image and apply Gaussian filtering
+for noise reduction. Next, utilizing the circular features, we employ an improved Hough circle
+transformto detect and count the number of circles in the image. Additionally, we merge circles
+with high overlap. Finally, we solve the data in Attachment 1 and plot the histogram.
+
+
+2 . 2 Analysis of Problem Two
+     In Problem 2, we need to identify the positions of apples in each image. Building on the
+preprocessing of all images in problem one and obtaining the number of apples in each image, we
+can roughly determine the positions of apples using the model developed in Problem 1 with the
+obtained centroids after numbering them. However, after analysis and comparison, we found that
+there is still a certain deviation between the geometric center of the apple and the centroid obtained
+from the Hough circle.
+     Therefore, we adopted a new recognition method based on deep learning to determine the
+coordinates of each apple, using the YOLOv4 network. We first train the model using images with
+clear and distinctive features, then apply the trained model to all images in Attachment 1. Finally,
+we compare the recognition results with the training results and the results from Problem 1, conduct
+sensitivity analysis on the model, and plot a scatter plot of the geometric coordinates of all apples.
+
+
+2 . 3 Analysis of Problem Three
+     In Problem 3, we can follow the approach used in Problem 2, utilizing the YOLOv4 network
+for model training. However, during training, it is necessary to annotate the manually added bound-
+ing boxes with the ripeness status of the apples (ripe, semi-ripe, and unripe). Subsequently, the
+model is trained, and the trained model is applied to identify the ripeness status of each apple in the
+Team # apmcm2309364                                                                          Page 3 of 41
+
+
+
+images. We obtain information about the ripeness status and confidence level of each recognized
+apple. Based on this information, we can design a function to measure apple ripeness, allowing us
+to calculate the ripeness of each apple. Finally, a histogram depicting the ripeness distribution of all
+apples is generated for further analysis.
+
+
+2 . 4 Analysis of Problem Four
+     In Problem 4,we want to solve in this question is to calculate the area of a two-dimensional
+image and estimate the mass of the apple. For the area problem, we might as well use the radius rad
+we obtained in the first question to calculate it as a simple estimate. As we said in the hypothesis,
+we assume that the density of apples does not change significantly during the development cycle,
+which is a fixed value, which may be recorded as ρ. In addition, our team noticed that there are
+obvious differences in the image in Appendix 1 The problem of large near and far small results
+in the error result that for some apples in the image, the actual apples are larger and the apples in
+the image are smaller. To this end, our team reviewed relevant literature on calculating the actual
+distance of objects through two-dimensional plane images. Unfortunately, the methods reviewed in
+the literature were not applicable to the dilemma faced by our team. After discussion, we finally
+proposed a new method - the brightness-estimation method to approximately estimate the actual size
+of the apple. In this method we need to know the focal length of the camera when shooting, and
+finally we draw the mass distribution histogram of all apples.
+
+
+2 . 5 Analysis of Problem Five
+     This question requires us to distinguish apples from other fruits in the image, which requires
+us to extract more information features about apples, instead of calculating the location, maturity,
+quality, etc. of apples like the previous questions. If we continue to use the YOLOv4 network, when
+the number of training times is high, the time complexity will be too high. Therefore, we should
+choose a deep learning algorithm with more convolutional layers and faster computing speed so
+that we can be more accurate. and efficiently identify apples. At the same time, considering that
+there are too many Apple ID numbers, we choose to cluster every 1,000 consecutive IDs, count the
+number of apple images within these 1,000 IDs, and then draw a histogram.
+
+
+                                  III. Model Hypothesis
+
+3 . 1 Assumption 1
+     There are often small and numerous apples in the background of the image that are difficult to
+count. For the purpose of ensuring the speed and accuracy of image recognition, we will ignore the
+small apples in the image.
+
+
+Explanation:      This assumption is reasonable and sufficient. For the hypothetical situation, in real
+life, you can better identify the apples by getting closer to reduce the distance, taking partial images,
+and changing the shooting angle, instead of forcing it on the numerous and difficult-to-count apples
+in the background. detection, which cannot guarantee the speed and accuracy of recognition.
+Team # apmcm2309364                                                                           Page 4 of 41
+
+
+
+3 . 2 Assumption 2
+       The fruit volume and density of apples are basically unchanged during the ripening period of
+the fruit. If small errors are ignored, they can be regarded as fixed values.
+
+
+Explanation:       Generally speaking, the fruit develops during the fruiting period and the overall
+shape continues to expand. When the fruit shape is basically stable, it begins to enter the fruit
+maturity stage. The external manifestation of the fruit during the ripening stage is mainly the change
+in the color of the peel. Its shape and quality are basically unchanged, and its density can also be
+considered unchanged.
+
+
+3 . 3 Assumption 3
+       All apples are red apples. Green apples are considered immature red apples, and we believe
+that their degree of ripeness is linearly related to the degree of the apple’s gradient from green to
+red.
+
+
+Explanation:       The appearance of green apples and unripe red apples are very similar, and since the
+image data we can obtain are only two-dimensional images with lower pixels, we cannot accurately
+distinguish between the two. Considering that most of the image data types are red apples, we can
+think that all apple types are red apples, and the ripeness of apples can only be distinguished by
+color, so it is assumed that apple color changes and ripeness changes are linear The relevant ones
+make it easier for us to build models, and the gap with the actual situation is very small.
+
+
+3 . 4 Assumption 4
+       In the image data given, all photos were taken under natural light with uniform and soft light.
+The objects captured were all still life, and no ghosting was produced during the shooting. The focal
+length of the shooting equipment used is the same.
+
+
+Explanation:       The time for picking apples is generally during the day, so there is no need for
+another strong light source, and the strong light source will have a great impact on the imaging and
+affect the recognition results. We believe that the light is uniform and soft natural light, which is
+easy to eliminate interference factors. Under normal circumstances, the position of the apple does
+not change much due to the influence of the external environment. At least we can think that the
+apple is stationary while shooting, eliminating the interference of ghost images during imaging on
+the recognition results. And since the imaging equipment of a picking robot is the same, in practical
+applications we can think that the shooting focal length of all pictures is the same.
+Team # apmcm2309364                                                                  Page 5 of 41
+
+
+
+                                     IV. Notations
+
+
+ Symbol                                           Description
+
+    γ                    Parameter used to describe the overlap rate between two circles
+
+    µ                              Weighting factors used to measure maturity
+
+    H                          Function used to represent the ripeness of an apple
+   e
+   H                              Parameter used to represent average maturity
+
+  Wimg            The average brightness of a certain area on a two-dimensional grayscale image
+
+ Gm×n      Represents the gray value matrix of pixels on a two-dimensional grayscale image of size mxn
+
+  ||A||                                   Sum all elements of matrix A
+Team # apmcm2309364                                                                                      Page 6 of 41
+
+
+
+          V. Model Establishment and Solution of Problem 1
+
+5 . 1 Establishment of Apple Recognition Counting Model
+
+5 . 1 . 1 Image Data Preprocessing
+
+     At first, we need to preprocess the image data provided in Attachment 1. We observed that the
+provided image data is in RGB format. In order to filter out the red color of apples in the image, we
+plotted the R-channel image. However, we noticed that due to interference from other colors (such
+as the brown color of tree branches), the resulting image after binarization is not ideal, as shown in
+the following figure:
+
+
+
+
+                   (a) The original image.             (b) The R channel image in the RGB color space after binary
+                                                       processing.
+
+
+                    Figure 1 Comparison of original image and RGB grayscale image
+
+
+     After reviewing relevant literature and conducting analysis, we have determined that selecting
+the A channel image in the Lab color space (hereafter referred to as the A channel image) is a
+preferable choice. This is because the a* component in the A channel image represents the spectrum
+change from green to red, which can effectively adapt to backgrounds predominantly composed of
+green leaves. Additionally, it helps mitigate interference from other colors.
+     Below is the process of converting the original image’s RGB parameters to Lab parameters.
+Since RGB parameters cannot be directly converted to Lab parameters, we opt for using XYZ pa-
+rameters as an intermediate step, i.e., RGB → XYZ → Lab. The conversion formulas are as follows:
+     P art1 : (RGB to XY Z)
+     Assuming r, g, and b are the pixel values for the three channels, with a range of [0, 255], the
+conversion formula is as follows:
+
+                                                           r
+                                             
+                                              R = gamma(       )
+                                             
+                                                         255.0
+                                                           g
+                                               G = gamma(       )                                                    (1)
+                                             
+                                                         255.0
+                                             
+                                             
+                                             B = gamma( b )
+                                                          255.0
+Team # apmcm2309364                                                                       Page 7 of 41
+
+
+
+
+                                   
+                                   
+                                   (
+                                      x + 0.055 2.4
+                                               )              (x > 0.04045)
+                        gamma(x) =      1.055                                                     (2)
+                                   
+                                         x
+                                                                (otherwise)
+                                        12.92
+
+
+
+     The gamma function is used for non-linear tone mapping in images with the aim of enhancing
+contrast. The expressions mentioned above represent commonly used gamma functions.
+
+                                                     
+                                             X         R
+                                                     
+                                             Y  = M G                                         (3)
+                                                     
+                                              Z        B
+
+     Where the transformation matrix M is given by
+                                                                   
+                                            0.4124 0.3576 0.1805
+                                                         
+                                M =
+                                    0.2126 0.7152 0.0722 
+                                                          
+                                     0.0193 0.1192 0.9505
+     P art2 : (XY Z to Lab)
+
+
+
+                                  L∗ = 116f (Y /Yn ) − 16
+                                 a∗ = 500[f (X/Xn ) − f (Y /Yn )]                                 (4)
+                                 b∗ = 200[f (Y /Yn ) − f (Z/Zn )]
+
+     And
+
+                                        
+                                        
+                                        t 13                     6 3
+                                                         if t > (   )
+                              f (t) =                            29                               (5)
+                                         1 29
+                                         ( )2 t +
+                                                   4
+                                                            otherwise
+                                          3 6      29
+     In the two formulas above, L*, a*, and b* represent the values of the three channels in the final
+Lab color space. X, Y, Z are the values calculated after converting RGB to XYZ, and Xn, Yn, Zn
+are typically set to the default values of 95.047, 100.0, and 108.883.
+     Based on the above principles, we implemented the process of converting RGB to Lab through
+code. Then, in MATLAB, for the Lab image obtained, we filtered the a* component and plotted its
+binarized image based on the L value. The result is the binary image of the A-channel in the Lab
+color space, as shown below:
+Team # apmcm2309364                                                                                                          Page 8 of 41
+
+
+
+
+                                                        Figure 2 The channel image
+
+
+
+
+  (a) The R channel image in the RGB color          (b) The a* channel image in the Lab color   (c) The a* channel image in the Lab color
+  space after binary processing.                    space after binary processing.              space.
+
+
+
+      After comparison, we can observe that the binarized image obtained using the Lab color space
+does indeed have better results than the one obtained using the RGB color space.
+      However, this alone is not sufficient. Through zooming in and contrasting the images, it is
+evident that there are numerous noise points in the image, and there is a noticeable aliasing effect
+at the edges, likely due to the low resolution of the image. This is unfavorable for the subsequent
+Hough Circle Transform. Therefore, we need to apply denoising techniques to make the image
+relatively smooth.
+      Here, we employ the method of Gaussian filtering:
+      Below is a brief introduction to the Gaussian filtering method:
+      Gaussian filtering is a process of weighted averaging for the entire image. The value of each
+pixel is obtained by taking the weighted average of its own value and the values of other pixels in its
+neighborhood. It is a form of linear smoothing filter commonly used to eliminate Gaussian noise.
+Gaussian filtering is widely applied in the denoising process of image processing.
+      One − dimensional Gaussiandistribution :
+
+                                            1      x2
+                                               e− 2σ2         G(x) = √
+                                           2πσ
+      T wo − dimensionalGaussiandistribution :
+
+                                                   1 − x2 +y2 2
+                                                       e 2σ
+                                                          G(x, y) =
+                                                 2πσ 2
+      Where σ is typically chosen as 1. The following is a schematic diagram of the Gaussian distri-
+bution.
+
+                 0.4
+
+
+                0.35
+
+
+                 0.3
+
+
+                0.25
+         G(x)
+
+
+
+
+                 0.2
+
+
+                0.15
+
+
+                 0.1
+
+
+                0.05
+
+
+                  0
+                   -5   -4   -3   -2   -1   0   1   2     3    4   5
+                                            x
+
+
+
+                             (d) Gaussian function G(x)                                 (e) Gaussian function G(x,y)
+Team # apmcm2309364                                                                                      Page 9 of 41
+
+
+
+     We adopt a two-dimensional Gaussian filtering here.
+     After debugging, we chose a suitable Gaussian kernel to apply Gaussian filtering to the pre-
+viously obtained a* channel image. The resulting denoised image, when compared to the original,
+appears significantly smoother.
+
+
+
+
+                (f) The image before filtering.                         (g) The image after filtering.
+
+
+                       Figure 3 Comparison chart before and after Gaussian filtering
+
+
+     At this point, we have completed the preprocessing of the image data.
+
+
+5 . 1 . 2 Methods for Identifying Apples in Images
+
+     After completing the preprocessing of the image data, our next step is to devise a method to
+identify apples in the processed images and determine the boundaries of the apples, facilitating
+subsequent counting and statistics.
+     Considering the characteristic nearly circular shape of apples in two-dimensional images, we
+adopted an improved Hough circle transform method to identify apples in the image. The following
+is a brief description of the Hough circle transform:
+     The Hough circle transform is an extension of the classical Hough transform, which is used for
+detecting lines in images. The principle is as follows:
+ 1. We can use (a, b, r) to define a circle with center (a, b) and radius r.
+ 2. If a circle passes through the point (x1 , y1 ), then it satisfies the equation:
+
+
+                                                  (x1 − a)2 + (y1 − b)2 = r2
+
+ 3. Therefore, all circles passing through the point (x1 , y1 ) can be represented as (a1 (i), b1 (i), r1 (i)),
+     where r1 ∈ (0, +∞). Each value of i corresponds to a different circle, and (a1 (i), b1 (i), r1 (i))
+     represents an infinite set of circles passing through the point (x1 , y1 ).
+ 4. All circles passing through the point (x1 , y1 ) can be represented as (a1 (i), b1 (i), r1 (i)), all
+     circles passing through the point (x2 , y2 ) can be represented as (a2 (i), b2 (i), r2 (i)), and all
+     circles passing through the point (x3 , y3 ) can be represented as (a3 (i), b3 (i), r3 (i)). If these
+     three points lie on the same circle, then there exists a set of values (a0 , b0 , c0 ) such that a0 =
+     a1 (k) = a2 (k) = a3 (k), b0 = b1 (k) = b2 (k) = b3 (k), and r0 = r1 (k) = r2 (k) = r3 (k),
+     meaning that these three points simultaneously lie on the circle (a0 , b0 , c0 ).
+Team # apmcm2309364                                                                                 Page 10 of 41
+
+
+
+ 5. Analyzing all circles passing through the point (x1 , y1 ), when r1 (i) is determined, the trajec-
+     tory of (a1 (i), b1 (i)) is a circle with center (x1 , y1 , r1 (i)) and radius r1 (i). Therefore, all circles
+     (a1 (i), b1 (i), r1 (i)) form a cone with vertex at (x1 , y1 , 0) and a cone angle of 90 degrees. The
+     intersection point A of the three cones is the circle passing through these three points simulta-
+     neously. The point A with the highest cumulative count is a potential center of the circle.
+
+
+
+
+               Figure 4 Hough Circle Transform diagram (Image Sourced from the internet).
+
+
+     The Hough circle transform can accurately identify some circles that may exist in the image.
+However, this method involves a massive computational load, resulting in slow code execution.
+Therefore, we opted for a more efficient and flexible Hough gradient method. This method sig-
+nificantly reduces the computational load compared to the standard Hough circle transform and
+produces good results.
+     The following is an explanation of the implementation of the Hough gradient method for circle
+detection:
+  • Step1:Apply Canny edge detection to the obtained binary image to identify the positions of
+     edge points in the image.
+  • Step2:For each non-zero point in the edge image, compute its local gradient by using the
+     imgradientxy() function to calculate the first-order derivatives in the x and y directions, ob-
+     taining the gradient.
+  • Step3:Based on the gradients of the obtained edge points, accumulate each point in the accu-
+     mulator array along the line specified by the slope (where the slope varies from the minimum
+     to the maximum value as defined).
+  • Step4:Mark the position of each non-zero pixel in the edge image when simultaneously with
+     each accumulation.
+  • Step5:Then, select candidate centers from these points in the two-dimensional accumulator,
+     ensuring that these centers are both greater than a given threshold and larger than all their
+     neighbors. These candidate centers are arranged in descending order based on their accumula-
+     tion values, facilitating the appearance of the center with the most support pixels first.
+  • Step6:These pixels are then sorted based on their distances from the center. Starting from the
+     minimum distance to the maximum radius, select the most suitable radius that encompasses all
+     non-zero pixels.
+  • Step7:If a center receives sufficient support from non-zero pixels in the edge image and has an
+     adequate distance from the previously selected centers, then it will be retained.
+Team # apmcm2309364                                                                                    Page 11 of 41
+
+
+
+     The points that are ultimately retained are the centers of the apple circles found by the Hough
+Gradient method. Based on the number of centers in the image, we can preliminarily estimate the
+approximate number of apples in the image.
+     Below are the results of the apple count obtained using this method.
+
+
+
+
+                   (a) binary image result                   (b) corresponding original image result
+
+
+
+     This is the flowchart of our entire apple recognition and counting algorithm:
+
+
+
+
+                          Figure 5 Flowchart of the Apple Recognition Algorithm.
+
+
+5 . 1 . 3 Statistical Methods for Counting Apples and Their Improvements
+
+     In the previous section, we found a method to identify apples in the image. However, upon
+practical comparison, we discovered that due to factors such as lighting and shooting angles, the
+obtained count of apples may differ from the actual count, leading to significant discrepancies in the
+results.
+     Through analysis, we have identified that apples are not perfectly circular but appear as a
+combination of multiple circles. Therefore, the algorithm is prone to situations where one apple
+Team # apmcm2309364                                                                            Page 12 of 41
+
+
+
+is recognized as multiple apples, especially at the boundaries. To address this issue, we propose an
+optimization to the original model based on the overlapping area ratio of apple circles.
+     We propose the following improved method to address this issue:
+ 1. Based on the previously obtained data for all circle centers (xi , yi )and their radii ri we calculate
+     the distances dij (i ̸= j) ∈ (0, ri + rj ).
+ 2. For ease of discussion, let’s denote R1 = max(ri , rj ), R2 = min(ri , rj ), d = dij .
+                                            R1 − d
+ 3. Next, we introduce the parameter γ =            ∈ (0, 1), The introduction ofγ is intended to
+                                              R2
+    assist us in determining whether one of the circles should be eliminated in cases where two
+     circles overlap.
+ 4. For this purpose, we need to find a threshold value λ, When γ > λ, we consider that the overlap
+     degree of the two circles is relatively high, and we remove the circle with the smaller radius N.
+ 5. The number of circles retained is the optimized count of apples. Use the Count function to
+     perform the counting.
+
+
+
+
+             Figure 6 Flowchart of the Optimization Model for Eliminating Duplicate Circles.
+
+
+     Next, let’s search for λ
+     When comparing the recognition image with the original image, we observe that when γ<0 i.e.,
+Team # apmcm2309364                                                                             Page 13 of 41
+
+
+
+when R1 < d, neither circle’s center is inside the other circle. In this case, either there is no overlap
+or the overlapping area is very small. We can consider these as two separate apples without further
+discussion. When γ>1, the smaller circle is completely encompassed by the larger circle, and we
+can consider it as one apple.
+     So, the λ we are seeking should be a value greater than 0 and less than 1.
+
+                                             R1
+
+                                                        R2       A
+
+                                                       d
+                                                                 θ
+                                                  O1        O2
+
+                                                                 B
+
+
+                          Figure 7 Schematic diagram of two circles overlapping
+
+
+     When γ ∈ (0, 1)，we can observe that there are two intersection points between the two circles.
+By connecting the center of the smaller circle with these two intersection points, we can obtain an
+angle θ. We can find that when R1 and R2 are both known, the area of overlap is related to θ and is
+negatively correlated (i.e., the smaller θ, the larger the overlapping area). From the images, we can
+
+                 R1                                                  R1
+
+                                  R2 A                                            R2        A
+
+                             d′         θ′                                      d′′
+                                                                                        θ′′
+                        O1         O2                                         O1 O2
+
+                                                                                            B
+                                        B
+
+
+                  Figure 8 The bigger                                Figure 9 The smaller
+
+
+also observe that as the value ofγ increases, the distance d between them decreases, and θ continues
+to decrease as well.
+
+
+                                                                 A
+
+                                                        d
+                                                                 θ
+                                                  O1        O2
+
+                                                                 B
+
+
+                                Figure 10 Overlap area i estimation diagram
+
+
+     From this, we can infer that the parameter γhas a positive correlation with the overlapping area.
+Team # apmcm2309364                                                                                                                              Page 14 of 41
+
+
+
+     In this case, we choose λ=0.5 as the threshold for determining whether two circles overlap.
+When γ =0.5, the angle θ is 120°. Through calculation, we find that at this point, the overlap degree
+of the two circles is above 70%.So we consider the overlap to be relatively high, and the two circles
+are identified as one apple.
+
+
+5 . 2 Results and Histogram of apple distribution
+     The comparison between the results before and after optimization is shown below:
+
+
+
+
+(a) The recognition results before opti-                              (b) The recognition results after optimiza-     (c) The presentation in the original image.
+mization.                                                             tion.
+
+
+                                                       Figure 11 The comparison of effects before and after correction
+
+
+     From this, it is evident that the improved model does enhance recognition accuracy, and the
+recognized results align well with the distribution and count of apples in the original image. This
+can be used to calculate the quantity of apples.
+     According to this model, we will plot the obtained results using a bar chart, as shown below:
+
+
+
+
+                                                   50
+                                                   40
+                                                   30
+                T h e n u m b e r o f im a g e s
+
+
+
+
+                                                   20
+                                                   10
+                                                    00                  10                        20                       30                       40
+                                                                                   T h e n u m b e r o f a p p le s
+
+
+                                                   Figure 12 The histogram of the distribution of all apples in Attachment 1
+Team # apmcm2309364                                                                                           Page 15 of 41
+
+
+
+        On the basis of the histogram, we plotted a fitting curve and observed that the curve exhibits
+an approximate normal distribution. Since the provided images of apples are random and without a
+specific pattern, we can consider the obtained results to be satisfactory, indicating a high stability of
+the model.
+
+
+              VI. Model Establishment and Solution of Problem 2
+
+6 . 1 Establishment of the Apple Position Determination Model
+        From the solution to the Problem 1, we observed that using the Hough Circle Transform method
+allowed us to determine the center of each Hough circle. However, there might be a certain deviation
+between the circle center positions and the actual center position of the apple cluster. To improve
+the model’s accuracy, we adopted the YOLOv4 network and employed a deep learning approach to
+determine the coordinates of the apples. The results can be compared with those from the Problem
+1 to assess the accuracy and rationality of the model. Below is an introduction to the YOLOv4
+network.
+        1
+
+
+
+
+6 . 1 . 1 Principle Overview of YOLOv4 network
+
+        The YOLOv4 object detection network is a one-stage object detection network, consisting of
+three main parts: Backbone, Neck, and Head.
+
+
+
+
+                                           Figure 13 The composition of YOLOv4.
+
+
+        Through the Figure 16, we can clearly see its process. Below are detailed explanations:
+   • The YOLO v4 network uses CSPDarkNet-53 as the backbone for extracting features from the
+        input images. The backbone has five residual block modules, and the feature map outputs from
+        the residual block modules are fused at the neck of the YOLO v4 network.
+   • The SPP module in the neck concatenates the max-pooling outputs of the low-resolution feature
+        map to extract the most representative features. The SPP module uses kernels of size 1-by-
+        1, 5-by-5, 9-by-9, and 13-by-13 for the max-pooling operation. The stride value is set to 1.
+  1
+      When using the VOLOv4 algorithm, we referred to the references in MATLAB Help, the link is as follows
+ https://ww2.mathworks.cn/help/vision/ug/object-detection-using-yolov4-deep-learning.html
+Team # apmcm2309364                                                                   Page 16 of 41
+
+
+
+    Concatenating the feature maps increases the receptive field of backbone features and increases
+    the accuracy of the network for detecting small objects. The concatenated feature maps from
+    the SPP module are fused with the high-resolution feature maps by using a PAN. The PAN uses
+    upsampling and downsampling operations to set bottom-up and top-down paths for combining
+    the low-level and high-level features.
+
+
+
+
+                         Figure 14 YOLOv4 Network Algorithm Flowchart.
+
+
+  • The PAN module outputs a set of aggregated feature maps to use for predictions. The YOLO v4
+    network has three detection heads. Each detection head is a YOLO v3 network that computes
+    the final predictions. The YOLO v4 network outputs feature maps of sizes 19-by-19, 38-by-38,
+    and 76-by-76 to predict the bounding boxes, classification scores, and objectness scores.
+  • Tiny YOLO v4 network is a lightweight version of the YOLO v4 network with fewer network
+    layers. The tiny YOLO v4 network uses a feature pyramid network as the neck and has two
+    YOLO v3 detection heads. The network outputs feature maps of size 13-by-13 and 26-by-26
+    for computing predictions.
+
+
+6 . 1 . 2 The Application of the YOLOv4 network and Results in this Problem
+
+    Before training the model with the YOLOv4 network, we need to select samples from the
+provided apple image data in Attachment 1 and preprocess these data. The process of selecting
+samples and preprocessing is outlined below:
+
+
+
+
+                 (a)                           (b)                            (c)
+Team # apmcm2309364                                                                        Page 17 of 41
+
+
+
+
+                  (d)                               (e)                           (f)
+
+
+                             Figure 15 Examples of selected sample images
+
+
+     We randomly selected 100 images as training samples. Here, we provide a few to illustrate that
+the chosen apple images exhibit a variety of distinctive features.
+     Then we utilized the Image Labeler toolbox in MATLAB to manually annotate the selected
+samples by bounding boxes, where each box represents the region containing an apple. After pro-
+cessing, we obtained a 90x2 table. The first column holds the paths of the images, and the second
+column stores the coordinates of all the bounding boxes in each image.
+     The results after adding bounding boxes are as follows. Similarly, we provide examples of
+these images with added bounding boxes:
+
+
+
+
+                  (a)                               (b)                           (c)
+
+
+
+
+                  (d)                               (e)                           (f)
+
+
+                              Figure 16 Results with bounding boxes added
+
+
+     After completing the annotation, all box coordinates are labeled and recorded for subsequent
+calculation of the position of each apple.
+     Then, we take the selected 100 processed sample images and randomly divide them into three
+sets in an 8 : 1 : 1 ratio using the rand() function. These sets are referred to as the training set K1,
+validation set K2, and test set K3, respectively.
+     Up to this point, we have completed the preprocessing of the training samples.
+Team # apmcm2309364                                                                     Page 18 of 41
+
+
+
+
+                        Figure 17 Data preprocessing flowchart of Problem 2
+
+
+    Then we input the samples into the YOLO v4 model for training:
+ 1. First, we perform convolution operation: Perform convolution operation on the training set to
+    extract the feature values of the input information. It’s important to note that in the process
+    of scene recognition, we are not instantly recognizing all targets in the entire scene. Instead,
+    we focus on locally perceiving a single feature in the scene and then perform local operations
+    through higher levels to obtain global information. The following diagram shows the structure
+    of the convolutional layer.
+
+
+
+
+         Figure 18 Convolutional Layer Structure Diagram (Image Sourced from the Internet)
+
+
+ 2. Next, we enter the pooling layer. The purpose of the pooling layer is to compress the image.
+    It exists between multiple convolutional layers and performs feature dimension reduction on
+    image information. It compresses global information of the image and reduces the number of
+    parameters to prevent overfitting and improve fault tolerance. Pooling can be divided into max
+    pooling and average pooling operations. The following diagram illustrates these two pooling
+    operations.
+Team # apmcm2309364                                                                        Page 19 of 41
+
+
+
+
+             Figure 19 Pooling Layer Structure Diagram (Image Sourced from the Internet)
+
+
+ 3. Finally, we enter the fully connected layer. Here, we perform fully connected operations on all
+    feature images. If overfitting occurs, we use operations such as dropout and local normalization
+    to randomly delete some neurons generated during the neural network training process.
+ 4. After extracting features from the training set, let’s denote the extracted feature information asε.
+    Then, we using ε to recognize the validation set. The number of recognized apples is denoted
+    as m, and their positions are (xi , yi ), Subsequently, based on the previously manually selected
+    results, we calculate the number of apples M and their positions(x0i , y0i ) in the validation set.
+    We perform confidence calculation for the model and record it in Training Loss.
+ 5. Check whether the value of Training Loss satisfies the confidence interval I, If it does not
+    satisfy, then perform convolution operation again on the training set to re-extract feature infor-
+    mation, denoted as ε∗ . If it satisfies, proceed to the next step.
+ 6. Use the feature information that passed the test to examine the test set. Similarly, calculate its
+    feasibility and record it in Validation Loss for subsequent evaluation of the model’s credibility.
+
+
+
+
+                              Figure 20 Flowchart of model training(part)
+
+
+    At this point, we have completed the training of the sample model under the YOLO v4 network,
+which can be used for the subsequent detection of apple positions.
+Team # apmcm2309364                                                                                                       Page 20 of 41
+
+
+
+6 . 1 . 3 Comparison of Model Recognition and Sensitivity Analysis
+
+
+We plot the result (the left) against the apple position obtained by Hall circle transformation from
+question 1 (the right)
+After comparison, we found that although there was a slight error in the number of identifications
+between the two, the distribution of point coordinates generally coincided, which shows that the
+apple position coordinates we obtained are relatively accurate.
+
+          180                                                                   180
+          150                                                                   150
+          120                                                                   120
+      y    90                                                               y    90
+           60                                                                    60
+           30                                                                    30
+            00 30 60 90 120150180210240270                                        00 30 60 90 120150180210240270
+                                  x                                                                     x
+
+
+
+  (a) The scatterplot of the results from the model in question 2       (b) The scatterplot of the results from the model in question 2
+
+
+
+
+6 . 2 Results and 2D Scatter Plot of Geometric Coordinates
+     Our final scatterplot is as follows: Each point represents the geometric coordinate position of
+the geometric center of an apple in the figure.
+
+                      180
+                      150
+                      120
+                  y    90
+                       60
+                       30
+                        00 30 60 90 120150180210240270
+                                                                    x
+
+
+                                      Figure 21 2D Scatter Plot of Geometric Coordinates
+Team # apmcm2309364                                                                         Page 21 of 41
+
+
+
+         VII. Model Establishment and Solution of Problem 3
+
+7 . 1 Establishment of apple maturity detection model
+
+7 . 1 . 1 The Application of YOLOv4 Network and Results in this Problem
+
+     Similar to the second question, we randomly selected 100 images as training samples. In ad-
+dition to the frame addition operation, we also performed a maturity status judgment on each apple,
+using R, S, and I to represent mature and semi-ripe apples respectively.mature and immature.
+     We can refer to the model in question 2 for the process of feature information extraction, and
+will not go into details here. The difference from question 2 is that this time the number of feature
+information sets we extracted increased. The feature information of mature apples, semi-ripe apples
+and immature apples is t1, t2, t3.
+
+
+
+
+                             Figure 22 Schematic flow diagram of this process
+
+
+     After the above operations, three types of feature information are used to identify the image
+of attachment 1 respectively, and the credibility of the apple status is tested by comparing the three
+types of feature information, and the one with the highest credibility is selected as the judgment for
+identifying the ripe status of the apple, and It is represented in the figure as follows:
+(For example, R: 94% indicates that this apple is mature, and the credibility is 94%)
+
+
+
+
+                           (a)                                             (b)
+
+
+                      Figure 23 Schematic diagram of maturity identification results
+Team # apmcm2309364                                                                         Page 22 of 41
+
+
+
+     Through the above training process of the model, we can get a rough judgment of the ripeness
+status of each apple and its credibility. Next, we hope to quantify this information and express it
+with a unified parameter maturity.
+
+
+7 . 1 . 2 Establishment of numerical calculation model for maturity
+
+     Through the data solved in the previous section, we can get the following parameters:
+     The numbers of ripe, semi-ripe, and immature apples in all images is recorded as A, B, and C.
+     The ripeness status of each apple label ∈ {R, S, I}
+     The confidence level of each apple’s ripeness p
+     To quantitatively express the maturity of each apple, we introduce the maturity factor µ
+                                        
+                                        
+                                         1,        if label is R
+                                        
+                                        
+                                        
+                                          1
+                                     µ=     ,       if label is S
+                                        
+                                         2
+                                        
+                                        
+                                         0,         if label is I
+     And we assign the above value to µ according to its ripeness status for each apple.
+     So we can preliminarily think that the apple’s maturity H is related to the product of µ and its
+credibility p. We record maturity as H
+     So we can initially get:
+                                                H = µp
+
+     After testing, we found that the error in calculating maturity in this way is relatively large. An-
+alyzing the reason, we believe that the ripe state of apples is not binary opposition, so it is necessary
+to consider the possible ripe state of apples under the probability of (1-p). Here we introduce the
+                  e and is given by:
+average maturity H,
+                                 1P
+                                        pbi
+                                 
+                                 
+                                    2
+                                              ,            if label is R
+                                 
+                                    B+C
+                                 
+                                    P
+                            e =         pai
+                           H                ,              if label is S                           (6)
+                                 
+                                   A+C
+                                 
+                                   P
+                                  (pai + 1 pbi )
+                                 
+                                               2
+                                                    ,       if label is I
+                                         A+B
+     Among them, pai , pbi , and pbi respectively represent the credibility of an apple with labels R,
+S, and I.
+     So we can get the calculation formula of the modified maturity H:
+
+                                                         e
+                                         H = µp + (1 − p)H                                           (7)
+
+     Based on this, we can calculate the maturity H of each apple.
+
+
+7 . 2 Results and Histogram of apple ripeness distribution
+     We drew a histogram of apple maturity distribution with every 5% of maturity as interval step.
+We can find that most of the identified apples are relatively mature, which is consistent with the
+actual situation. But at the same time, because there are too few immature apples, if they are all
+Team # apmcm2309364                                                                                                               Page 23 of 41
+
+
+
+represented in one histogram, the data visualization effect will be poor, so we divide the histogram
+into two parts and draw them separately, as follows:
+
+
+                                                                 Figure 24 Histogram of ripeness distribution of unripe apples
+
+
+
+
+                                                                 12
+                                                                 10
+                                                                  8
+                                T h e n u m b e r o f a p p le
+
+
+
+
+                                                                  6
+                                                                  4
+                                                                  2
+                                                                  00            10             20                30          40
+                                                                                               M a tu rity /%
+
+
+
+
+                                                    900
+                                                    800
+                                                    700
+                                                    600
+                                                    500
+                 T h e n u m b e r o f a p p le
+
+
+
+
+                                                    400
+                                                    300
+                                                    200
+                                                    100
+                                                      050                      60           70                  80     90 100
+                                                                                               M a tu rity /%
+
+
+                 Figure 25 Ripeness distribution histogram of ripe and semi-ripe apples
+Team # apmcm2309364                                                                      Page 24 of 41
+
+
+
+        VIII. Model Establishment and Solution of Problem 4
+
+8 . 1 Preliminary estimates for Apple
+     Generally, apples are represented by 70, 80, 90, etc. The unit is mm, indicating the diameter.
+Here we might as well take the diameter of the apple as 9cm. According to the image radius rad
+calculated in question 1, we can approximate Calculate the volume of apple, so we have
+
+                                                 4 3
+                                             V =   πr
+                                                 3
+     Here we need to determine the focal length of the camera and the distance from which we are
+shooting. Our focal length is selected as the standard focal length 60mm. As a preliminary estimate,
+we do not consider the different positions of the apple but default to the same position of the apple,
+recorded as D, then we have
+
+                                                  η 3 D3 4π 3
+                                        Vtrue =            r
+                                                    f3 3
+     Therefore, the mass of the apple is estimated to be
+
+                                                    4η 3 D3
+                                    m = ρVtrue =            πρr3
+                                                     3f 3
+                                                D
+     Next, we need to estimate a reasonable ratio  to help us improve accuracy. In fact, the scale
+                                                f
+of a pixel on a two-dimensional image corresponds to 0.04cm in reality (we record this ratio as η),
+then we can use the area of the two-dimensional image as a rough distance estimate, we A two-
+dimensional image with a size of 270 × 185 was segmented, and the result is shown in the figure
+below
+
+
+
+
+                                    Figure 26 The segmented image
+Team # apmcm2309364                                                                              Page 25 of 41
+
+
+
+     In this segmented picture of 7 × 9 that is all apples, it is not difficult to estimate that one
+apple occupies about the size of one and a half squares, so its corresponding image diameter can be
+estimated to be 1.8cm and the actual diameter is 9cm, so
+
+                                                               D    9
+                                                                 =     =5
+                                                               f   1.8
+     Therefore, the mass of apples is estimated to be
+
+                                              4
+                                                 πρr3         m=
+                                             375
+     Using the above formula, we obtain the quality histogram of apple quality, as shown in the
+Fig.27
+
+
+
+                                          1200
+                                          1000
+                                           800
+         T h e n u m b e r o f a p p le
+
+
+
+
+                                           600
+                                           400
+                                           200
+                                             00 100 200 300 400 500 600
+                                                                   A p p l e 's m a s s / g
+
+
+                                               Figure 27 Mass distribution histogram of apples
+
+
+     As can be seen from the image, this estimation result is very inaccurate, so we need to improve
+our estimation model.
+
+
+8 . 2 Radance and radiation intensity
+     As we all know, radiance Le is a physical quantity used to characterize the radiant flux per unit
+area and unit solid angle of a surface radiation source. In addition, in sensors (cameras, human eyes,
+etc.), radiance is the most commonly used to describe the perceived radiation. Quantity is also the
+most important quantity.
+
+                                                                      d2 Φe
+                                                            Le =
+                                                                   cos θdAdΩ
+Team # apmcm2309364                                                                           Page 26 of 41
+
+
+
+     In the formula, e is the specified direction, Φe is the radiation flux in the specified direction,
+dA is the area element, cos θ is the normal angle of the area element, Ω is the solid angle.
+     Now, let’s consider the situation where a digital camera takes a picture. Let’s assume that the
+area element at the distance r is dA, the radiance is L, the light-receiving area (that is, the area of the
+digital camera) is S, the focal length of the camera is f , and the imaging The generated irradiance
+is Eimg . Then, the solid angle formed on the camera surface element can be written as
+
+                                                  dA
+                                               dΩ =
+                                                   r2
+     The radiation flux passing through the camera is
+
+                                                      LS
+                                        dΦ = dΩLS =      dA
+                                                      r2
+     Let the image size of surface micro-elements on the camera be dA′ , then we have
+
+                                                  f2
+                                              dA′ =  dA
+                                                  r2
+     Therefore, the irradiance imaged by the surface elements is
+
+                                          dΦ    LSdA     r2    LS
+                                Eimg =        =      ·        = 2                                      (8)
+                                          dA′    r2    f 2 dA  f
+     The formula (8) indicates that the imaging irradiance Eimg of the object will not change with
+the change of distance d (here we default to the aperture setting, exposure time and other parameters
+of the camera every time a photo is taken settings are consistent).
+
+
+8 . 3 Establishment and calculation optimization of ranging model
+     The color space we selected previously is the Lab color space, and Lab happens to use numer-
+ical values to fit the color space of human visual perception, where the L component corresponds to
+the brightness perceived by the human eye. Based on this, our team proposed a method to estimate
+the distance of objects in two-dimensional images by using the L component in the Lab color space.
+     The basic steps are as follows:
+     • converts the L component map into a grayscale image, and its value can approximately rep-
+resent the brightness of the pixel.
+     • frames the position of the apple in the grayscale image
+     • accumulates the grayscale values of the pixels in the frame and averages the area. This
+average value can be regarded as the average brightness of the object H, which is proportional to
+the radiation intensity of the object E. You may wish to remember the ratio The coefficient is l
+     • The radiation intensity satisfies the inverse square law with the same distance, and the actual
+distance of the object can be estimated.
+     Denote the gray value matrix of each pixel in the two-dimensional grayscale image as Gm×n ,
+where G(i, j) represents the ith row and jth column of the grayscale image. For the gray value of
+the pixel, record the frame range of the i (i = 1, 2, · · · , k) th apple on the image as the restriction
+matrix Xk×2 , Yk×2 (Xk1 < Xk2 , Yk1 < Yk2 ). Therefore, the average brightness corresponding to
+the i th apple on the grayscale image can be expressed as
+Team # apmcm2309364                                                                           Page 27 of 41
+
+
+
+                                        XX
+                                                   G(x, y)
+                                        x     y
+                          Wi =                                    ,   i = 1, 2, · · · k                (9)
+                                  η 2 (xi1 − xi2 )(yi1 − yi2 )
+      s.t:
+
+                                    x ∈ [Xi1 , Xi2 ],      y ∈ [Yi1 , Yi2 ]
+
+     Then according to the definition of radiation intensity, we have
+
+                                                          dΦi   LS
+                                        lWi = Ei =            = 2 2
+                                                          dAi  η r
+     that is
+                                              r
+                                        1         LS
+                                   ri =               ,   i = 1, 2, · · · , k
+                                        η         lWi
+     The radiance L in the formula is a physical quantity that does not change with distance, so the
+distance is a function of the average brightness. The lower the average brightness, the farther the
+distance, which is in line with our intuitive judgment of the image.
+     Since we cannot obtain the values of parameters L, S, l, we hope to select a standard image
+(required to contain only one apple and the identified apple position is highly consistent with the
+position of the image), and the distance between the apples in the image Denoted as r0 = 1m, the
+two-dimensional image area is S0 , and the real area is A0 , so we have
+
+                                                  r                   r
+                                       ri             LS lW0              W0
+                                  ri =    =              ·   =                                        (10)
+                                       r0             lWi LS              Wi
+     This is the final result of the ranging model. We eliminate the parameters that we cannot obtain
+through the ratio, and finally obtain the relationship between ranging and the average brightness of
+the two-dimensional plane image, which will help us complete the ranging task.
+     In order to reduce the complexity of the algorithm and optimize the model, we also need to
+optimize the calculation formula of average brightness. To this end, we introduce the Hadamard
+product operation of the matrix and record ”∗” as the Hadamard product operator. In addition, we
+                        P
+record the norm ||A|| =    A to represent the calculation of the elements of the matrix A and.
+     Now let’s improve the summation operation of the gray value matrix. We set the ”0-1” column
+vectors in the x, y direction as α, β. Their definitions are:
+                                  
+                                  1,    if       xi1 ≤ t ≤ xi2
+                       αi (t) =                                         t = 1, 2, · · · m
+                                0, others
+                                 
+                                 1, if yi1 ≤ t ≤ yi2
+                        βi (t) =                                          t = 1, 2, · · · n
+                                 0, others
+
+     Among them, αi (t), βi (t) respectively represent the value of the tth row of the ”0-1” column
+vector of the ith apple. We might as well remember the range matrix as
+
+                                                   Ri = αi βiT
+Team # apmcm2309364                                                                                 Page 28 of 41
+
+
+
+     It is worth pointing out that the range matrix Ri generated by αi , βi ,itself is also a ”0-1” matrix
+containing only 0, 1 elements. Therefore, the summation operation of the gray value matrix can be
+rewritten as a matrix The operation of - Hadamard product operation, that is
+
+
+                                         XX
+                                                        G(x, y) = ||G ∗ R||                                 (11)
+                                            x       y
+
+     It is not difficult to find that x, y here no longer need to limit its value range but can traverse the
+entire gray value matrix. We do not have to worry that this will cause the algorithm to slow down,
+because this is essentially a basic matrix operation.
+     As an example, we might as well consider the gray value matrix G4×4 of a two-dimensional
+grayscale image of 4 × 4 as
+                                                                             
+                                                            1    2    3   4
+                                                           
+                                              5 6 7 8
+                                              
+                                            G=             
+                                                            
+                                                9 10 11 12 
+                                                13 14 15 16
+     The frame range of an apple above it is [1, 2] × [2, 3], then
+
+                                                  h        iT
+                                                α= 1 1 0 0
+                                                  h        iT
+                                                β= 0 1 1 0
+
+     Then the range matrix is
+                                                                             
+                                                                    0 1 1 0
+                                                          
+                                                  0 1 1 0
+                                                 
+                                        R = αβ =       T  
+                                                           
+                                                  0 0 0 0 
+                                                   0 0 0 0
+     So the result is
+
+                                                                                           
+                            1     2     3       4               0 1 1 0               0 2 3 0
+                                                             
+                    5            6   87                      
+        ||G ∗ R|| =                     ∗ 0 1 1 0 = 0 6 7 0 = 18
+                    9                                        
+                              10 11 12 0 0 0 0       0 0 0 0
+                            13 14 15 16       0 0 0 0     0 0 0 0
+
+     Next, we optimize the area calculation for the framed range. Note that the area S of the framed
+range can be expressed as
+
+
+                                Si = η 2 (xi1 − xi2 )(yi1 − yi2 ) = η 2 ||αi βiT ||
+
+     Therefore the area column vector is
+Team # apmcm2309364                                                                            Page 29 of 41
+
+
+
+                                                                             
+                                                S1                ||α1 β1T ||
+                                                              
+                                          S2      ||α2 β T ||
+                                                          2   
+                                     S =  .  = η2      ..     
+                                          ..            .     
+                                                              
+                                          Sk          ||αk βk ||
+                                                             T
+
+
+     Then
+                                            r
+                                                W0
+                                     ri =          ,       i = 1, 2, · · · , k
+                                                Wi
+     In
+
+                                 ||G ∗ Ri ||   ||G ∗ Ri ||
+                          Wi =               = 2            ,            i = 1, 2, · · · , k
+                                     Si       η ||αi βiT ||
+     That is
+
+                                                     s
+                                                          ||αβ T ||
+                                            r=η                     W0                                 (12)
+                                                         ||G ∗ R||
+
+     This is the optimized relative distance calculation formula, which can be used to approximately
+represent the real distance. After successfully solving the problem of different fruit distances, we
+will next complete the calculation of the actual area and mass of the fruit.
+
+
+8 . 4 Estimate of actual fruit size and mass
+     Suppose the focal length of the camera is f , the distance of the fruit is rtrue , and the area of the
+two-dimensional plane is S. According to the imaging and area similarity laws, the relative actual
+size Arel can be obtained for
+
+                                                           2
+                                                          rtrue
+                                                 A′ =           S
+                                                           f2
+     The reason why the above formula is a relative area is that the above formula is equivalent to
+
+                                                       r2 r0−2
+                                                A′ =           S
+                                                      f 2 r0−2
+                                                      r2 A0
+                                                     = rel S
+                                                         S0
+     That is
+                                              A′      2 S
+                                         Arel =   = rrel
+                                              A0         S0
+     Substituting the previously obtained formula into, we have
+
+                                     W0 η 2 ||αβ T ||S    1 ||αβ T || W0
+                            Arel =                     =
+                                      f 2 ||G ∗ R||S0    f 2 ||α0 β0T || Wi
+     This is the area enclosed by the box. Considering that the box is basically tangent to the edge
+of the apple, and the apple can be approximately regarded as a circle, we need to measure the rela-
+tionship between the area of the box and the area of the fruit. To this end, we introduce The new
+parameter δ helps us accomplish this task, which is defined as
+Team # apmcm2309364                                                                                                             Page 30 of 41
+
+
+
+
+                                                                               πr2  πr2  π
+                                                                          δ=       ≈ 2 =
+                                                                                S   4r   4
+    That is
+                                                π ||αβ T || W0
+                                                                     A = δArel =
+                                               4f 2 ||α0 β0T || Wi
+    Then, for the mass calculation of apples we can make the following estimate
+                                                                                 r
+                                                                         4πρ   A 3
+                                                                      m=
+                                                                          3     π
+                                                                             s               3
+                                                                          πρ     ||αβ T ||W0
+                                                                         = 3
+                                                                          6f    ||α0 β0T ||Wi
+    In this way, the estimate of quality can be calculated entirely from the brightness values on the
+two-dimensional plane.
+
+
+
+
+                                                      500
+8 . 5 Results and mass distribution histogram
+                                                               Figure 28 Mass distribution histogram of apples
+
+
+
+
+                                                      400
+                                                      300
+                              T h e n u m b e r o f a p p le
+
+
+
+
+                                                      200
+                                                      100
+                                                              00 50 100 150 200 250 300
+                                                  11320000                           A p p l e 's m a s s / g
+
+
+
+                                                   11100000
+                                                                                                                 M o d e l 1
+                                                                                                                  M o d e l 4
+
+
+
+                                                      980000
+                                                       760000
+               T h e n u m b e r o f a p p le
+
+
+
+
+                                                        540000
+                                                         320000
+                                                          1000
+                                                               0 50100150200250300350400450500550600
+                                                                                     A p p l e 's m a s s / g
+                                                               Figure 29 Mass distribution histogram of apples
+Team # apmcm2309364                                                                            Page 31 of 41
+
+
+
+     From the comparison chart between Model 1 and Model 4, we can know that the model results
+we established are quite good, which also confirms the rationality of our modeling.
+
+
+             IX. Model Establishment and Solution of Problem 5
+     After consulting the relevant literature, we can learn that YOLOv4 is often used for target
+detection, while VGG19 is often used for image classification. Both belong to convolutional neural
+networks (CNN).
+     So we choose VGG19 for solving Problem 5.
+
+
+9 . 1 Establishment of an improved apple recognition model
+
+9 . 1 . 1 Principle Overview of VGG19 network
+
+     One of the most famous object recognition networks at the time was called VGG19. Each layer
+of the neural network would use the output of the previous layer to further extract more complex
+features until it was complex enough to be used to identify objects, so each layer Each layer can be
+regarded as an extractor of many local features.
+     The following is the principle description of VGG19:
+
+
+
+
+              Figure 30 Partial structural diagram of VGG19(Image Sourced from the internet)
+
+
+     VGG19 network model, which includes 5 convolution modules, 5 pooling layers, 3 fully con-
+nected layers and 1 softmax classifier. Among them, 5 convolution modules contain a total of 16
+convolution layers. The convolution kernel size of the VGG19 network model is 3×3, and the step
+size is 1.
+     The core operation of the convolutional neural network is the convolution operation, which
+is shown in Figure 2. In Figure 2, a 3×3 convolution kernel slides on the original image, and the
+covered value is multiplied by the corresponding position of the weight on the convolution kernel
+Team # apmcm2309364                                                                         Page 32 of 41
+
+
+
+and then added. The obtained value is filled in the corresponding position of the feature map, that
+is, extracted The features of the original image are reflected on the feature map.
+     Each convolution kernel extracts one feature and generates one feature map. Then, by stack-
+ing 64 feature maps of 64 convolution kernels, a three-dimensional feature map will be obtained.
+Convolution kernels in different convolution layers are used to extract different feature informa-
+tion. Shallow convolution kernels mainly extract pixel features such as color, edges and patches;
+middle-level convolution kernels mainly extract texture features such as stripes and shapes; high-
+level convolution kernels Extract more abstract semantic features such as text.
+     In order to compare the quality of image stitching, this article selects the features extracted from
+the 1st to 5th convolutional layers in the VGG19 network model as the main comparison features.
+     After each layer of convolution operation is completed, a three-dimensional feature map stacked
+by two-dimensional feature maps will be obtained. The three-dimensional feature map is shown fol-
+lowed.
+
+
+
+
+         Figure 31 Three-dimensional feature map transformation (Image Sourced from the internet)
+
+
+     Each color of the feature map represents a two-dimensional feature map obtained by convo-
+lution with a convolution kernel. This article takes the fifth layer as an example for analysis. 256
+convolutions After the kernel completes the convolution operation, a 56×56×256 feature map is
+obtained. In the figure, nW = 56, nH = 56, nC = 256. Analyze the second layer of the first layer
+separately. dimensional feature map, which can be expressed as a 56×56 matrix F1
+                                                                      
+                                            a1      a2    ...    a56
+                                                                
+                                        a57    a58 . . . a112 
+                                                                
+                                  F1 =                ..        
+                                                       .        
+                                                                
+                                         a3081 a3082 . . . a3136
+     Similarly, define the matrix of the second layer feature map as F2, and so on. Each feature map
+corresponds to a matrix, and the last feature map corresponds to a matrix. F256. Then each matrix
+is flattened into a row vector, that is, the matrix F1 is transformed into
+
+                                         h                  i
+                                     H1 = a1 a2 . . . a3136
+
+     Then the three-dimensional feature map of the convolutional layer will be transformed accord-
+ingly.
+     The entire feature map can be expressed as a 3136×256 matrix K, that is
+Team # apmcm2309364                                                                                     Page 33 of 41
+
+
+
+                                      h                      iT
+                                   K = H1 H2 . . . H255 H256
+
+     At this time, the Gram matrix can be expressed as
+
+
+                                                       G = KK T
+
+     In the formula, KT is the transposed matrix of matrix K. Obviously the matrix G is a 256×56
+symmetric matrix, which represents the 256 feature maps of the fifth convolution layer. The co-
+occurrence correlation between the 256 features in the table can be used to represent the style of an
+image, and then the style of the two images can be represented by the co-occurrence correlation.
+The degree of difference determines the quality of image splicing. The function Ls is used as an
+index to compare the degree of style difference between two images, that is
+                                    
+                                         X
+                                          m
+                                    
+                                    
+                                    
+                                     L =   w k Ek
+                                               k=0
+                                                    X
+                                    
+                                    
+                                               1
+                                                       (Gki,j − Aki,j )2
+                                    
+                                     E k =
+                                            4Nk2 Mk2       i,j
+
+     Gk is the Gram matrix of the original image in the k convolution layer; Ak is the Gram matrix
+of the spliced image in the k convolution layer; N k is the 1st layer of the two images. The number
+of channels of the feature map; M k is the product of the length and width of the k-th layer feature
+map of the two images; wk is the weight of the k-layer image.
+
+
+9 . 1 . 2 The Application of the VGG19 network
+
+     We apply the principle of this network, take all the apple images provided in Appendix 2 as
+samples, use the VGG19 network for deep learning, and use the trained model for detection in
+Appendix 3.
+     Here we use MATLAB for simulation, and the recognition results are as follows:
+
+
+
+
+                (a) The recognition result is tomato              (b) The recognition result is apple
+
+
+                    Figure 32 Apple recognition result window after VGG19 training
+                                             Team # apmcm2309364                                                                                                                                               Page 34 of 41
+
+
+
+                                             9 . 2 Results and histogram for all Apple image ID numbers
+                                                  The results of the model we trained through VCG19 for recognition are as follows: The abscissa
+                                             is the ID of the image. Starting from the first one, we take every 1,000 pictures as a grid. The ordinate
+                                             is the number of images identified as apples in these 1,000 pictures. The result should be between
+                                             0 and 1,000. After comparison, it is found that all All comply.
+
+
+
+
+                                                                                                    800
+                                                                                                    700
+                                                                                                    600
+                                                                                                    500
+                                                                   T h e n u m b e r o f im a g e
+
+
+
+
+                                                                                                    400
+                                                                                                    300
+                                                                                                    200
+                                                                                                    100
+                                                                                                      00        5000 10000 15000 20000
+                                                                                                                            A p p l e 's I D
+
+
+                                                                                                       Figure 33 Histogram for all Apple image ID numbers
+
+
+
+
+                                             According to the model we trained, not only apples can be recognized, we also recognized other
+                                             fruits and drew the distribution histogram of their image ID numbers. The results are as follows:
+
+                                        180                                                                                                                             250
+                                        160                                                                                                                             200
+                                        140
+                                        120
+T h e n u m b e r o f c a ra m b o la
+
+
+
+
+                                                                                                                                                                        150
+                                                                                                                                        T h e n u m b e r o f p e a r
+
+
+
+
+                                        100
+                                         80                                                                                                                             100
+                                         60
+                                         40                                                                                                                              50
+                                         20
+                                          0400060008000100001200014000160001800020000                                                                                     02000400060008000100001200014000160001800020000
+                                                           C a r a m b o l a 'I D                                                                                                             P e a r 's I D
+                                    Team # apmcm2309364                                                                                                                     Page 35 of 41
+
+                               200                                                                                                       700
+                               180                                                                                                       600
+                               160
+                               140                                                                                                       500
+
+
+
+
+                                                                                                   T h e n u m b e r o f ta m o to e s
+                               120                                                                                                       400
+T h e n u m b e r o f p lu m
+
+
+
+
+                               100                                                                                                       300
+                                80
+                                60                                                                                                       200
+                                40                                                                                                       100
+                                20
+                                 02000400060008000100001200014000160001800020000                                                           00   5000 10000 15000 20000
+                                                    P l u m 's I D                                                                                   T a m o t o e s 'I D
+
+                                                                     Figure 34 Histograms for other fruits’ image ID numbers
+
+
+
+                                                    X. Model Evaluation and Further Discussion
+
+                                    10 . 1 Merit
+                                          • Model for Problem 1’s advantages are that the algorithm is fast and time-consuming, it can
+                                    accurately recognize images with obvious apple features and the drawn circular boundary is highly
+                                    consistent with the edge of the apple;
+                                          •Compared with the deep learning algorithm, the algorithm does not require pre-training. It
+                                    only needs to adjust the parameters to directly detect and identify apple images. This is more suitable
+                                    for scenes that require temporary detection;
+                                          •The output of the algorithm also includes the center coordinates and radius parameters of the
+                                    detected circle, which facilitates our team to establish a coordinate system and solve the following
+                                    problems.
+                                          • Model for Problem 2 and 3 Using the YOLOv4 network, the training speed is fast and the
+                                    model memory footprint is small
+                                          • Model for Problem 4 is derived through strict mathematical means. From a theoretical point
+                                    of view, the model is scientific and reliable enough. In addition, we also made full use of the results
+                                    of the problem 1 model to test the model. The result is that the speed and accuracy of the model
+                                    have been improved compared with model 1;
+                                          • In this model, we fully considered the large and small situations in the imaging image, and
+                                    innovatively proposed a method of estimating image distance using image brightness - the bright-
+                                    ness estimation method. The final results show that this method is very effective. Reasonable and
+                                    effective.
+                                          • Model for Problem 5Using the VGG19 network, the model has a high training depth and a
+                                    large number of parameters. After training, it can achieve high accuracy.
+
+
+                                    10 . 2 Shortcoming
+                                          • Model for Problem 1 relies heavily on the color features and shape features of apples and is
+                                    more sensitive to the recognition of color features. This will cause some things with similar color
+                                    features but not apples to be mistakenly detected as apples. At the same time, the recognition effect
+                                    of green apples is poor;
+Team # apmcm2309364                                                                          Page 36 of 41
+
+
+
+     • The parameter selection of this model is a matter of high trial and error cost, and the ad-
+justment of parameters is even more laborious. Our team spent a lot of time adjusting appropriate
+parameters to make the detection results as possible as possible. Good.
+     • Model for Problem 2 and 3The training depth of YOLOv4 network is not enough, and
+misjudgments may occur.
+     • Model for Problem 4The derivation of this model contains some approximate estimates,
+which will reduce the accuracy of the model’s calculation results;
+     • The establishment of the model requires many conditions. For example, it is assumed that
+the imaging is all natural light and the influence of other light sources is excluded. At the same time,
+the accuracy of the model is also affected by the accuracy of the previous Apple detection model.
+     • Model for Problem 5The VGG19 network model is relatively complex, takes a long time
+to train, is difficult to adjust parameters, has large storage capacity, and has high requirements for
+GPU performance.
+
+
+10 . 3 Improvement Measures
+     • Model for Problem 1 But in fact, we can also enhance the sensitivity of the algorithm to the
+apple shape characteristics, that is, the accuracy of the test, by correcting the detection results of the
+center of the circle multiple times. We used the gradient method in this article, so we can correct the
+circular detection results and reduce the false detection rate by drawing a circle with three points.
+     • Model for Problem 4 In the model, we assume parameters such as focal length to help our
+team build the model, which is also the core of the entire model. In real life, when we take an
+image, we can record the focal length of the image at the same time, so we can perform separate
+calculations for each image, which makes the results more accurate. In addition, we can also keep
+the shooting distance as consistent as possible and the lighting conditions equal as much as the error
+allows. Under such actual conditions, the accuracy of the model will be greatly improved.
+
+
+                                        XI. References
+[1] Li Changlu. Research on identification and positioning of apple picking robots
+    based on machine vision [D]. Lanzhou University of Technology,                         2023. DOI:
+    10.27206/d.cnki.ggsgu.2022.000718.
+
+[2] Zhang Junkai, Li Xin, Han Junxian, etc. Research on optimization of picking robot system under
+    deep learning algorithm [J]. Agricultural Mechanization Research, 2024, 46(04): 58-62. DOI:
+    10.13427/j.cnki. njyi.20230728.001.
+
+[3] Yang Chunyan. A circle detection method based on Hough transform [J]. Journal of Baicheng
+    Normal University, 2016, 30(02): 65-68.
+
+[4] Wang Yong, Tao Zhaosheng, Shi Xinyu, etc. Apple target detection method with different ma-
+    turity levels based on improved YOLOv5s [J/OL]. Journal of Nanjing Agricultural University:
+    1-13[2023-11-26].http:// kns.cnki.net/kcms/detail/32.1148.S.20230926.1201.002.html.
+Team # apmcm2309364                                                                  Page 37 of 41
+
+
+
+[5] Ma Fangda, Liu Zeping, Chen Shihai, etc. Image stitching quality evaluation algorithm based
+    on VGG19 convolutional neural network [J]. Journal of Qingdao University (Engineering Tech-
+    nology Edition), 2023, 38(02): 31-36. DOI:10.13306/j.1006-9798.2023.02.005.
+
+[6] Xu Weisen. Research on target recognition algorithm for agricultural picking apples[J]. Elec-
+    tronic World, 2018(14):44-45.DOI:10.19353/j.cnki.dzsj.2018.14.017.
+
+[7] Liu Xiaoyang. Research on image recognition algorithm of multifunctional fruit and vegetable
+    picking robot[D]. Jiangsu University, 2021.DOI:10.27170/d.cnki.gjsuu.2020.000972.
+Team # apmcm2309364                                                       Page 38 of 41
+
+
+
+                                     XII. Appendix
+
+                         Listing 1: The matlab Source code of Algorithm
+% The code of Problem 1
+clear
+clc
+% Generate file path, 200 is the number of images in the folder
+Fpath="xxx"; % Fill in the file path at xxx
+Fspath="xxx"; % Fill in the file path at xxx
+for i=1:200
+path(i,1)=Fpath+num2str(i)+".jpg";
+spath(i,1)=Fspath+num2str(i)+".jpg";
+end
+
+
+
+% Counting matrix, circle center matrix and radius matrix
+count=[];
+center=[];
+rad=[];
+for num =1:200
+% Get image data
+data = imread(path(num,1));
+% Convert to lab space
+ldata = rgb2lab(data);
+% only a* component is required
+gdata = ldata(:,:,2);
+
+
+% Set the number of filters
+n=4;
+% Start filtering
+for M=1:n
+mean_gdata=mean(gdata(:));
+var_gdata=var(gdata(:));
+for i=1:size(gdata,1)
+for j=1:size(gdata,2)
+if gdata(i,j)<mean_gdata+sqrt(var_gdata)
+gdata(i,j)=0;
+end
+end
+end
+end
+% Calculate the threshold k of Gaussian filter
+k = graythresh(gdata);
+% Gaussian filter
+W = fspecial('gaussian',[5,5],2/3);
+G = imfilter(gdata, W, 'replicate');
+% OTSU split
+bw=im2bw(G,k);
+Team # apmcm2309364                                                          Page 39 of 41
+
+
+
+% Hough circle transformation
+[centers,radii] = imfindcircles(bw,[10 70],"ObjectPolarity","bright",
+      "Sensitivity",0.88,"EdgeThreshold",0.10,"Method","twostage");
+% draw circle
+%imshow(data)
+% viscircles(centers,radii);
+% Generate distance matrix
+for i=1:size(centers,1)
+for j=i:size(centers,1)
+d(i,j)=sqrt((centers(i,1)-centers(j,1))^2+(centers(i,2)-centers(j,2))^2);
+end
+end
+% Generate position vector
+p=[];
+row=1;
+% Marker for overlapping circle position
+for i=1:size(centers,1)
+for j=i+1:size(centers,1)
+if max(radii(i),radii(j))>d(i,j)+0.4*min(radii(i),radii(j)) && d(i,j)~=Inf
+if radii(i)<radii(j)
+d(i,:)=Inf;
+d(:,i)=Inf;
+p(row,1)=i;
+row=row+1;
+elseif radii(j)<radii(i) && d(i,j)~=Inf
+d(j,:)=Inf;
+d(:,j)=Inf;
+p(row,1)=j;
+row=row+1;
+end
+end
+end
+end
+% Sort the position vectors
+p=sort(p);
+% Eliminate overlapping circles
+for i=row-1:-1:1
+centers(p(i,1),:)=[];
+radii(p(i,1),:)=[];
+end
+% generate image
+imshow(data)
+viscircles(centers,radii)
+f=gcf;
+exportgraphics(gcf,spath(num,1))
+close
+% count
+count=size(radii,1);
+center{num,1}=centers;
+Team # apmcm2309364                                                          Page 40 of 41
+
+
+
+rad{num,1}=radii;
+end
+
+
+% The code of Problem 4
+
+
+clear
+clc
+k=1;
+rho=0.75;
+f=0.6;
+load('bright.mat');
+load('center.mat')
+load('rad.mat')
+for i =1:200
+centers=round(center{i,1});
+for j = 1:size(rad{i,1},1)
+alpha=ones(185,1);beta=ones(1,270);
+alpha(max(centers(j,1)-rad{i,1}(j,1),1):min(centers(j,1)+rad{i,1}(j,1),185),1)=1;
+beta(1,max(centers(j,2)-rad{i,1}(j,1),1):min(centers(j,2)+rad{i,1}(j,1),270))=1;
+R=alpha*beta;
+lin=bright{i};
+H{i,j}=sum(sum(lin.*R))/(4*rad{i,1}(j,1)^2);
+m(k,1)=pi*rho/(6*f^3)*(rad{i,1}(j,1)^3)*sqrt(pi^3*H{i,j}^3/827^3);
+k=k+1;
+end
+end
+
+
+k=1;
+for i=1:200
+for j=1:size(rad{i,1},1)
+stand(k,1)=log(H{i,j}^3/rad{i,1}(j,1)^6);
+stand(k,2)=i;
+stand(k,3)=j;
+k=k+1;
+end
+end
+
+
+
+                               Listing 2: The lingo source code
+kk=2;
+[mdd,ndd]=size(dd);
+while ~isempty(V)
+      [tmpd,j]=min(W(i,V));tmpj=V(j);
+for k=2:ndd
+      [tmp1,jj]=min(dd(1,k)+W(dd(2,k),V));
+      tmp2=V(jj);tt(k-1,:)=[tmp1,tmp2,jj];
+end
+      tmp=[tmpd,tmpj,j;tt];[tmp3,tmp4]=min(tmp(:,1));
+if tmp3==tmpd, ss(1:2,kk)=[i;tmp(tmp4,2)];
+Team # apmcm2309364                                   Page 41 of 41
+
+
+
+else,tmp5=find(ss(:,tmp4)~=0);tmp6=length(tmp5);
+if dd(2,tmp4)==ss(tmp6,tmp4)
+      ss(1:tmp6+1,kk)=[ss(tmp5,tmp4);tmp(tmp4,2)];
+else, ss(1:3,kk)=[i;dd(2,tmp4);tmp(tmp4,2)];
+end;
+end
+      dd=[dd,[tmp3;tmp(tmp4,2)]];V(tmp(tmp4,3))=[];
+      [mdd,ndd]=size(dd);
+      kk=kk+1;
+end;
+S=ss;
+D=dd(1,:);
+

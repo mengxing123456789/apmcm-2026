@@ -1,0 +1,106 @@
+{
+  "dem_a": "dem_hengzhou_3as.tif",
+  "dem_b": "dem_hengzhou_rebuilt.tif",
+  "cells": 4317600,
+  "slope_diff_deg": {
+    "mean": 1.1838,
+    "p95": 3.8371,
+    "max": 17.4777
+  },
+  "cells_crossing_15deg": 166895,
+  "cells_crossing_15deg_pct": 3.8655,
+  "sites": [
+    {
+      "lon": 109.1059,
+      "lat": 22.4887,
+      "slope_a": 0.43,
+      "slope_b": 0.92
+    },
+    {
+      "lon": 109.4736,
+      "lat": 22.6371,
+      "slope_a": 15.88,
+      "slope_b": 16.35
+    },
+    {
+      "lon": 109.2879,
+      "lat": 22.7075,
+      "slope_a": 0.88,
+      "slope_b": 0.83
+    },
+    {
+      "lon": 109.1514,
+      "lat": 22.724,
+      "slope_a": 0.76,
+      "slope_b": 2.01
+    },
+    {
+      "lon": 109.3944,
+      "lat": 22.7537,
+      "slope_a": 17.87,
+      "slope_b": 15.78
+    },
+    {
+      "lon": 109.0341,
+      "lat": 22.7587,
+      "slope_a": 2.43,
+      "slope_b": 2.47
+    },
+    {
+      "lon": 109.0811,
+      "lat": 22.8767,
+      "slope_a": 2.15,
+      "slope_b": 1.89
+    },
+    {
+      "lon": 109.4123,
+      "lat": 22.8894,
+      "slope_a": 0.67,
+      "slope_b": 0.67
+    },
+    {
+      "lon": 109.266,
+      "lat": 22.8969,
+      "slope_a": 0.27,
+      "slope_b": 0.06
+    },
+    {
+      "lon": 109.2713,
+      "lat": 22.4725,
+      "slope_a": 6.22,
+      "slope_b": 2.48
+    }
+  ],
+  "max_slope_at_sites": 17.87,
+  "optimiser": {
+    "published_sites": [
+      147,
+      248,
+      1230,
+      1683,
+      1787,
+      1989,
+      2011,
+      2783,
+      2876,
+      2920
+    ],
+    "rebuilt_sites": [
+      147,
+      248,
+      1230,
+      1683,
+      1787,
+      1989,
+      2011,
+      2783,
+      2876,
+      2920
+    ],
+    "overlap": 10,
+    "moved": 0,
+    "published_total_dist": 7798640.591303838,
+    "rebuilt_total_dist": 7798640.591303838
+  },
+  "verdict": "site set unchanged under the rebuilt DEM"
+}

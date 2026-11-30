@@ -1,0 +1,72 @@
+# data, caches, model weights
+data/
+work/
+models/
+**/data/
+**/work/
+**/models/
+**/cache/
+**/__pycache__/
+*.pyc
+*.pyo
+!skills/paper-kit/**/*.pyc
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.tif
+*.tiff
+*.h5
+*.hdf5
+*.safetensors
+*.pkl
+*.joblib
+
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.lof
+*.lot
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+_tmp/
+_tmp*
+*.bak
+*.bak_*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# official raw datasets (keep PDFs/docx, drop large archives)
+official/**/*.zip
+official/**/*.rar
+official/**/*.xlsb
+official/**/*.whl
+
+# local scratch
+_src/
+private/
+*.local.*
+
+# generated release asset (rebuild with release/build_source_zip.ps1)
+release/**/*-source.zip
+
+# Python build artifacts (keep only dist/*.whl)
+packages/**/build/
+packages/**/*.egg-info/
+
+# release data volumes are generated assets, not git objects
+release/**/apmcm-2026-data-and-weights-v1.0.0.zip.*

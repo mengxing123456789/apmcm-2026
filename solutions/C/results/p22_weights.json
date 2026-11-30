@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "n_rows": 21,
+    "criteria": [
+      "F",
+      "P"
+    ],
+    "E_target": 0.2,
+    "n_dirichlet": 1000,
+    "seed": 20261126,
+    "total_exponent": 2.0,
+    "source": "results/p4_E_table.csv, p4_weights.csv, p2_params.csv, p3_gee.csv; curves replicated from code/04_p4.py"
+  },
+  "A_formula_check": {
+    "n_checked": 21,
+    "max_abs_dev_E_vs_FPC": 0.0,
+    "mean_abs_dev": 0.0,
+    "verdict": "E == F*P*C to machine precision; the reported w_F/w_P never enter the evaluated formula — reviewer F6 confirmed numerically"
+  },
+  "A_validation_vs_published": {
+    "replicated": {
+      "flat": {
+        "radius": 121.46,
+        "status": "ok"
+      },
+      "mod": {
+        "radius": 186.64,
+        "status": "ok"
+      },
+      "tv": {
+        "radius": 145.02,
+        "status": "ok"
+      }
+    },
+    "published": {
+      "flat": 121.5,
+      "mod": 186.6,
+      "tv": 145.0
+    },
+    "published_source": "results/p4_results.json (radius_E_02) / MODELING_REPORT.md §4.3",
+    "max_abs_diff": 0.04000000000000625
+  },
+  "B_weights": [
+    {
+      "call_type": "flat",
+      "scheme": "subjective",
+      "w_F": 0.45348545043524924,
+      "w_P": 0.5465145495647508,
+      "pcorr_F": -0.34526198811953634,
+      "pcorr_P": -0.3790250837055434
+    },
+    {
+      "call_type": "mod",
+      "scheme": "subjective",
+      "w_F": 0.12541613196903495,
+      "w_P": 0.8745838680309651,
+      "pcorr_F": -0.19816238863529886,
+      "pcorr_P": -0.5232934016035848
+    },
+    {
+      "call_type": "tv",
+      "scheme": "subjective",
+      "w_F": 0.7034572973481922,
+      "w_P": 0.2965427026518079,
+      "pcorr_F": -0.4522163666570477,
+      "pcorr_P": -0.2936101246447816
+    },
+    {
+      "call_type": "pooled",
+      "scheme": "entropy",
+      "w_F": 0.5399200885049951,
+      "w_P": 0.46007991149500493,
+      "pcorr_F": NaN,
+      "pcorr_P": NaN
+    },
+    {
+      "call_type": "pooled",
+      "scheme": "CRITIC",
+      "w_F": 0.6824117222044433,
+      "w_P": 0.3175882777955566,
+      "pcorr_F": NaN,
+      "pcorr_P": NaN
+    },
+    {
+      "call_type": "pooled",
+      "scheme": "equal",
+      "w_F": 0.5,
+      "w_P": 0.5,
+      "pcorr_F": NaN,
+      "pcorr_P": NaN
+    }
+  ],
+  "B_corr_between_criteria": 0.8734347887962767,
+  "B_criterion_sd": {
+    "F": 0.20892438209945904,
+    "P": 0.09723152833032618
+  },
+  "B_entropy_dispersion": {
+    "d_F": 0.04319867009319012,
+    "note": "d_j = 1 - e_j; larger d_j means the criterion discriminates better"
+  },
+  "C_radius_by_scheme": [
+    {
+      "call_type": "flat",
+      "scheme": "subjective",
+      "w_F": 0.45348545043524924,
+      "w_P": 0.5465145495647508,
+      "radius": 125.14930758947638,
+      "status": "ok",
+      "E_at_4m": 0.526578617177142
+    },
+    {
+      "call_type": "flat",
+      "scheme": "entropy",
+      "w_F": 0.5399200885049951,
+      "w_P": 0.46007991149500493,
+      "radius": 118.63574192368692,
+      "status": "ok",
+      "E_at_4m": 0.5492191903164005
+    },
+    {
+      "call_type": "flat",
+      "scheme": "CRITIC",
+      "w_F": 0.6824117222044433,
+      "w_P": 0.3175882777955566,
+      "radius": 110.48992432817393,
+      "status": "ok",
+      "E_at_4m": 0.5886880938715924
+    },
+    {
+      "call_type": "flat",
+      "scheme": "equal",
+      "w_F": 0.5,
+      "w_P": 0.5,
+      "radius": 121.4633431084235,
+      "status": "ok",
+      "E_at_4m": 0.5386440728579395
+    },
+    {
+      "call_type": "mod",
+      "scheme": "subjective",
+      "w_F": 0.12541613196903495,
+      "w_P": 0.8745838680309651,
+      "radius": 224.1178450142337,
+      "status": "ok",
+      "E_at_4m": 0.4931041927361916
+    },
+    {
+      "call_type": "mod",
+      "scheme": "entropy",
+      "w_F": 0.5399200885049951,
+      "w_P": 0.46007991149500493,
+      "radius": 184.24055682833546,
+      "status": "ok",
+      "E_at_4m": 0.565087772701352
+    },
+    {
+      "call_type": "mod",
+      "scheme": "CRITIC",
+      "w_F": 0.6824117222044433,
+      "w_P": 0.3175882777955566,
+      "radius": 177.03068020522076,
+      "status": "ok",
+      "E_at_4m": 0.5921870690765204
+    },
+    {
+      "call_type": "mod",
+      "scheme": "equal",
+      "w_F": 0.5,
+      "w_P": 0.5,
+      "radius": 186.63589091527197,
+      "status": "ok",
+      "E_at_4m": 0.5577205732113116
+    },
+    {
+      "call_type": "tv",
+      "scheme": "subjective",
+      "w_F": 0.7034572973481922,
+      "w_P": 0.2965427026518079,
+      "radius": 139.64775560271798,
+      "status": "ok",
+      "E_at_4m": 0.5648298253344112
+    },
+    {
+      "call_type": "tv",
+      "scheme": "entropy",
+      "w_F": 0.5399200885049951,
+      "w_P": 0.46007991149500493,
+      "radius": 143.30866170598588,
+      "status": "ok",
+      "E_at_4m": 0.566328595078906
+    },
+    {
+      "call_type": "tv",
+      "scheme": "CRITIC",
+      "w_F": 0.6824117222044433,
+      "w_P": 0.3175882777955566,
+      "radius": 139.97248026271478,
+      "status": "ok",
+      "E_at_4m": 0.5650224791558633
+    },
+    {
+      "call_type": "tv",
+      "scheme": "equal",
+      "w_F": 0.5,
+      "w_P": 0.5,
+      "radius": 145.0188327085023,
+      "status": "ok",
+      "E_at_4m": 0.5666950542651266
+    }
+  ],
+  "C_radius_table": {
+    "CRITIC": {
+      "flat": 110.49,
+      "mod": 177.031,
+      "tv": 139.972
+    },
+    "entropy": {
+      "flat": 118.636,
+      "mod": 184.241,
+      "tv": 143.309
+    },
+    "equal": {
+      "flat": 121.463,
+      "mod": 186.636,
+      "tv": 145.019
+    },
+    "subjective": {
+      "flat": 125.149,
+      "mod": 224.118,
+      "tv": 139.648
+    }
+  },
+  "C_rank_table": {
+    "CRITIC": {
+      "flat": 3,
+      "mod": 1,
+      "tv": 2
+    },
+    "entropy": {
+      "flat": 3,
+      "mod": 1,
+      "tv": 2
+    },
+    "equal": {
+      "flat": 3,
+      "mod": 1,
+      "tv": 2
+    },
+    "subjective": {
+      "flat": 3,
+      "mod": 1,
+      "tv": 2
+    }
+  },
+  "C_rank_stable": true,
+  "C_scheme_spearman": {
+    "CRITIC__vs__entropy": {
+      "rho": 1.0,
+      "p": 0.0
+    },
+    "CRITIC__vs__equal": {
+      "rho": 1.0,
+      "p": 0.0
+    },
+    "CRITIC__vs__subjective": {
+      "rho": 1.0,
+      "p": 0.0
+    },
+    "entropy__vs__equal": {
+      "rho": 1.0,
+      "p": 0.0
+    },
+    "entropy__vs__subjective": {
+      "rho": 1.0,
+      "p": 0.0
+    },
+    "equal__vs__subjective": {
+      "rho": 1.0,
+      "p": 0.0
+    }
+  },
+  "C_radius_range_across_schemes": {
+    "flat": {
+      "min": 110.48992432817393,
+      "max": 125.14930758947638,
+      "spread_pct": 12.325585507000918
+    },
+    "mod": {
+      "min": 177.03068020522076,
+      "max": 224.1178450142337,
+      "spread_pct": 24.39670552536173
+    },
+    "tv": {
+      "min": 139.64775560271798,
+      "max": 145.0188327085023,
+      "spread_pct": 3.7827967747222786
+    }
+  },
+  "D_kappa": 21.72536882381061,
+  "D_wF_across_schemes": [
+    0.5,
+    0.5399200885049951,
+    0.6824117222044433,
+    0.42745295991749216
+  ],
+  "D_spread_between_schemes": 0.10727201174371331,
+  "D_dirichlet": [
+    {
+      "call_type": "flat",
+      "kappa": 21.72536882381061,
+      "n_draws": 1000,
+      "n_valid": 1000,
+      "radius_median": 121.21571352990283,
+      "radius_p2_5": 109.80664950063564,
+      "radius_p97_5": 142.7679065993343,
+      "radius_min": 105.32783699026592,
+      "radius_max": 163.7262925757665,
+      "n_censored": 0
+    },
+    {
+      "call_type": "mod",
+      "kappa": 21.72536882381061,
+      "n_draws": 1000,
+      "n_valid": 1000,
+      "radius_median": 186.79625938380758,
+      "radius_p2_5": 176.006443354669,
+      "radius_p97_5": 202.86914835423008,
+      "radius_min": 171.56588023009027,
+      "radius_max": 212.1529216191155,
+      "n_censored": 0
+    },
+    {
+      "call_type": "tv",
+      "kappa": 21.72536882381061,
+      "n_draws": 1000,
+      "n_valid": 1000,
+      "radius_median": 145.04165152329062,
+      "radius_p2_5": 139.78582700801275,
+      "radius_p97_5": 233.98331388667106,
+      "radius_min": 138.34084548170603,
+      "radius_max": 281.369648588466,
+      "n_censored": 0
+    }
+  ],
+  "D_ordering_distribution": {
+    "mod>tv>flat": {
+      "count": 933,
+      "share": 0.933
+    },
+    "tv>mod>flat": {
+      "count": 67,
+      "share": 0.067
+    }
+  },
+  "D_ordering_stable": false,
+  "D_n_joint_valid": 1000
+}

@@ -1,0 +1,4 @@
+﻿task,model,auc,auc_lo,auc_hi,balanced_accuracy,n,features
+flat_vs_nonflat,rf,0.7042806267806268,0.4900641025641026,0.8847222222222222,0.6702136752136751,108,
+mod_vs_tv,rf,0.6114999999999999,0.3,0.844375,0.553,64,core6
+mod_vs_tv,rf,1.0,1.0,1.0,0.9880000000000001,64,core6+miss

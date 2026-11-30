@@ -1,0 +1,32 @@
+{
+  "tag": "early7_s2028_v2",
+  "variant": "early7",
+  "seed": 2028,
+  "params": 2563833,
+  "loss": "bce+tversky(alpha=0.3,beta=0.7)",
+  "sampling": "WeightedRandomSampler 1+4.0*pos_rate",
+  "selection": "0.5*agg_iou+0.5*mean_iou",
+  "best_score": 0.6810127399117696,
+  "best_epoch": 8,
+  "epochs_run": 20,
+  "best_metrics": {
+    "agg_iou": 0.81543354364098,
+    "mean_iou": 0.5465919361825591,
+    "median_iou": 0.5746209098164405,
+    "tiny_n": 58,
+    "tiny_mean_iou": 0.16184486115399033,
+    "tiny_bias": 4.503391398180978,
+    "bias": 0.06006090276697707,
+    "area_abs_rel_median": 0.14015461090953402,
+    "score": 0.6810127399117696
+  },
+  "train_s": 578.3,
+  "split": {
+    "n_train": 739,
+    "n_val": 261,
+    "val_blocks": [
+      2,
+      6
+    ]
+  }
+}

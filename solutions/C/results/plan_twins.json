@@ -1,0 +1,1994 @@
+{
+ "pairs": [
+  {
+   "table": "108.0",
+   "prose": "108",
+   "prec": 1,
+   "file": "tab01.tex",
+   "line": 17,
+   "ctx": "F02 (Hz) & 44/44 & 40/40 & 0/24 & 84/108 & 108.0 & $3.53\\times10^{-24}$ & 1.000 \\\\"
+  },
+  {
+   "table": "1.000",
+   "prose": "01",
+   "prec": 3,
+   "file": "tab01.tex",
+   "line": 17,
+   "ctx": "F02 (Hz) & 44/44 & 40/40 & 0/24 & 84/108 & 108.0 & $3.53\\times10^{-24}$ & 1.000 \\\\"
+  },
+  {
+   "table": "1.000",
+   "prose": "1",
+   "prec": 3,
+   "file": "tab01.tex",
+   "line": 17,
+   "ctx": "F02 (Hz) & 44/44 & 40/40 & 0/24 & 84/108 & 108.0 & $3.53\\times10^{-24}$ & 1.000 \\\\"
+  },
+  {
+   "table": "0.850",
+   "prose": "0.85",
+   "prec": 3,
+   "file": "tab01.tex",
+   "line": 28,
+   "ctx": "B core 6 + indicators & LOGIT & 8 & 0.934 & [0.815, 1.000] & 0.850 & & \\\\"
+  },
+  {
+   "table": "0.950",
+   "prose": "0.95",
+   "prec": 3,
+   "file": "tab01.tex",
+   "line": 29,
+   "ctx": "C indicators only & RF & 2 & 0.950 & [0.884, 1.000] & 0.850 & & \\\\"
+  },
+  {
+   "table": "900.0",
+   "prose": "900",
+   "prec": 1,
+   "file": "tab02.tex",
+   "line": 16,
+   "ctx": "Q50 (Hz) & 908.0 [825.5, 937.0] & 864.5 [821.5, 900.0] & 844.5 [826.8, 891.5] \\\\"
+  },
+  {
+   "table": "1083.0",
+   "prose": "1083",
+   "prec": 1,
+   "file": "tab02.tex",
+   "line": 17,
+   "ctx": "Q75 (Hz) & 1099.0 [986.0, 1195.8] & 1097.5 [1030.2, 1151.0] & 1083.0 [1018.2, 1118.8] \\\\"
+  },
+  {
+   "table": "0.20",
+   "prose": "0.2",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.68",
+   "prose": "0.676",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.68",
+   "prose": "0.677",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.03",
+   "prose": "0.026",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.03",
+   "prose": "0.0264",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.03",
+   "prose": "0.0315",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.03",
+   "prose": "0.0348",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.30",
+   "prose": "0.299",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.30",
+   "prose": "0.300",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.08",
+   "prose": "0.0761",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.08",
+   "prose": "0.077",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.21",
+   "prose": "0.210",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.21",
+   "prose": "0.214",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.31",
+   "prose": "0.306",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.13",
+   "prose": "0.126",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.13",
+   "prose": "0.132",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.13",
+   "prose": "0.133",
+   "prec": 2,
+   "file": "tab02.tex",
+   "line": 19,
+   "ctx": "Bowley skewness & -0.20 [-0.68, -0.03] & -0.20 [-0.30, -0.08] & -0.21 [-0.31, -0.13] \\\\"
+  },
+  {
+   "table": "0.010",
+   "prose": "0.01",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 13,
+   "ctx": "F01 & 9.14 & 0.010 & 0.009 & flat--tv & 0.007 & 0.008 \\\\"
+  },
+  {
+   "table": "0.009",
+   "prose": "0.0088",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 13,
+   "ctx": "F01 & 9.14 & 0.010 & 0.009 & flat--tv & 0.007 & 0.008 \\\\"
+  },
+  {
+   "table": "0.007",
+   "prose": "0.0073",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 13,
+   "ctx": "F01 & 9.14 & 0.010 & 0.009 & flat--tv & 0.007 & 0.008 \\\\"
+  },
+  {
+   "table": "0.008",
+   "prose": "0.0079",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 13,
+   "ctx": "F01 & 9.14 & 0.010 & 0.009 & flat--tv & 0.007 & 0.008 \\\\"
+  },
+  {
+   "table": "0.013",
+   "prose": "0.0130",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 14,
+   "ctx": "F01 & 9.14 & 0.010 & 0.009 & mod--tv & 0.013 & 0.061 \\\\"
+  },
+  {
+   "table": "0.061",
+   "prose": "0.0612",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 14,
+   "ctx": "F01 & 9.14 & 0.010 & 0.009 & mod--tv & 0.013 & 0.061 \\\\"
+  },
+  {
+   "table": "0.002",
+   "prose": "0.0015",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 15,
+   "ctx": "Fpeak & 12.28 & 0.002 & 0.002 & flat--mod & 0.001 & 0.004 \\\\"
+  },
+  {
+   "table": "0.002",
+   "prose": "0.0016",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 15,
+   "ctx": "Fpeak & 12.28 & 0.002 & 0.002 & flat--mod & 0.001 & 0.004 \\\\"
+  },
+  {
+   "table": "0.002",
+   "prose": "0.0023",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 15,
+   "ctx": "Fpeak & 12.28 & 0.002 & 0.002 & flat--mod & 0.001 & 0.004 \\\\"
+  },
+  {
+   "table": "0.001",
+   "prose": "0.0009",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 15,
+   "ctx": "Fpeak & 12.28 & 0.002 & 0.002 & flat--mod & 0.001 & 0.004 \\\\"
+  },
+  {
+   "table": "0.001",
+   "prose": "0.0013",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 15,
+   "ctx": "Fpeak & 12.28 & 0.002 & 0.002 & flat--mod & 0.001 & 0.004 \\\\"
+  },
+  {
+   "table": "0.004",
+   "prose": "0.0038",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 15,
+   "ctx": "Fpeak & 12.28 & 0.002 & 0.002 & flat--mod & 0.001 & 0.004 \\\\"
+  },
+  {
+   "table": "0.004",
+   "prose": "0.0042",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 15,
+   "ctx": "Fpeak & 12.28 & 0.002 & 0.002 & flat--mod & 0.001 & 0.004 \\\\"
+  },
+  {
+   "table": "0.017",
+   "prose": "0.0173",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 16,
+   "ctx": "Fpeak & 12.28 & 0.002 & 0.002 & flat--tv & 0.010 & 0.017 \\\\"
+  },
+  {
+   "table": "0.040",
+   "prose": "0.0398",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 18,
+   "ctx": "Q50 & 6.43 & 0.040 & 0.133 & flat--tv & 0.026 & 0.063 \\\\"
+  },
+  {
+   "table": "0.026",
+   "prose": "0.0264",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 18,
+   "ctx": "Q50 & 6.43 & 0.040 & 0.133 & flat--tv & 0.026 & 0.063 \\\\"
+  },
+  {
+   "table": "0.063",
+   "prose": "0.0629",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 18,
+   "ctx": "Q50 & 6.43 & 0.040 & 0.133 & flat--tv & 0.026 & 0.063 \\\\"
+  },
+  {
+   "table": "0.063",
+   "prose": "0.0631",
+   "prec": 3,
+   "file": "tab03.tex",
+   "line": 18,
+   "ctx": "Q50 & 6.43 & 0.040 & 0.133 & flat--tv & 0.026 & 0.063 \\\\"
+  },
+  {
+   "table": "0.75",
+   "prose": "0.748",
+   "prec": 2,
+   "file": "tab03.tex",
+   "line": 20,
+   "ctx": "B & 0.75 & 0.687 & 0.540 & -- & -- & -- \\\\"
+  },
+  {
+   "table": "0.69",
+   "prose": "0.687",
+   "prec": 2,
+   "file": "tab03.tex",
+   "line": 21,
+   "ctx": "Bowley & 0.69 & 0.708 & 0.338 & -- & -- & -- \\\\"
+  },
+  {
+   "table": "0.69",
+   "prose": "0.689",
+   "prec": 2,
+   "file": "tab03.tex",
+   "line": 21,
+   "ctx": "Bowley & 0.69 & 0.708 & 0.338 & -- & -- & -- \\\\"
+  },
+  {
+   "table": "0.50",
+   "prose": "0.5",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.50",
+   "prose": "0.502",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.60",
+   "prose": "0.596",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.60",
+   "prose": "0.597",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.60",
+   "prose": "0.598",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.60",
+   "prose": "0.6",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.70",
+   "prose": "0.698",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.70",
+   "prose": "0.7",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.70",
+   "prose": "0.701",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.70",
+   "prose": "0.702",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.70",
+   "prose": "0.704",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.70",
+   "prose": "0.705",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 7,
+   "ctx": "thresholds $F=0.30,0.50,0.60,0.70$ with 500-resample block-bootstrap 95\\% intervals, and"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.005",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.0073",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.0079",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.0088",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.009",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.010",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.0105",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.0107",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.0130",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.0139",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.01",
+   "prose": "0.0145",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 8,
+   "ctx": "the change in threshold distance per 0.01 increase in $F$.}"
+  },
+  {
+   "table": "0.997",
+   "prose": "0.9968",
+   "prec": 3,
+   "file": "tab05.tex",
+   "line": 21,
+   "ctx": "flat & hill4 & 36.03 & 35.82 & 0.997 & 0.0348 & yes \\\\"
+  },
+  {
+   "table": "366.75",
+   "prose": "366.746",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 28,
+   "ctx": "tv & logit4 & 366.75 & 366.53 & 0.981 & 0.0911 & yes \\\\"
+  },
+  {
+   "table": "366.77",
+   "prose": "366.768",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 29,
+   "ctx": "tv & hill4 & 366.77 & 366.55 & 0.981 & 0.1164 &  \\\\"
+  },
+  {
+   "table": "65.0",
+   "prose": "65",
+   "prec": 1,
+   "file": "tab05.tex",
+   "line": 33,
+   "ctx": "flat & 152.5 [149.3, 155.4] & 85.3 [83.6, 87.4] & 63.3 [61.6, 65.0] & 42.8 [41.1, 44.6] & -2.74 & \\\\"
+  },
+  {
+   "table": "0.57",
+   "prose": "0.566",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 35,
+   "ctx": "tv & 147.7 [146.0, 239.8] & 134.8 [134.2, 173.8] & 130.8 [130.4, 147.0] & 124.4 [106.2, 124.8] & -0.57 & \\\\"
+  },
+  {
+   "table": "0.57",
+   "prose": "0.567",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 35,
+   "ctx": "tv & 147.7 [146.0, 239.8] & 134.8 [134.2, 173.8] & 130.8 [130.4, 147.0] & 124.4 [106.2, 124.8] & -0.57 & \\\\"
+  },
+  {
+   "table": "0.57",
+   "prose": "0.573",
+   "prec": 2,
+   "file": "tab05.tex",
+   "line": 35,
+   "ctx": "tv & 147.7 [146.0, 239.8] & 134.8 [134.2, 173.8] & 130.8 [130.4, 147.0] & 124.4 [106.2, 124.8] & -0.57 & \\\\"
+  },
+  {
+   "table": "73.0",
+   "prose": "73",
+   "prec": 1,
+   "file": "tab07.tex",
+   "line": 19,
+   "ctx": "Call: flat & 29/48 & 60.4 & [46.3, 73.0] & -- & -- & -- \\\\"
+  },
+  {
+   "table": "11.2",
+   "prose": "11.19",
+   "prec": 1,
+   "file": "tab07.tex",
+   "line": 24,
+   "ctx": "Any response & 16/74/2/47 & -- & -- & 37.0 [11.2, 180.6] & 1.134 & $7.75\\times10^{-20}$ \\\\"
+  },
+  {
+   "table": "15.0",
+   "prose": "15",
+   "prec": 1,
+   "file": "tab07.tex",
+   "line": 25,
+   "ctx": "Head up & 10/45/3/81 & -- & -- & 15.0 [5.3, 54.8] & 0.739 & $1.31\\times10^{-10}$ \\\\"
+  },
+  {
+   "table": "5.3",
+   "prose": "5.28",
+   "prec": 1,
+   "file": "tab07.tex",
+   "line": 25,
+   "ctx": "Head up & 10/45/3/81 & -- & -- & 15.0 [5.3, 54.8] & 0.739 & $1.31\\times10^{-10}$ \\\\"
+  },
+  {
+   "table": "5.3",
+   "prose": "5.35",
+   "prec": 1,
+   "file": "tab07.tex",
+   "line": 25,
+   "ctx": "Head up & 10/45/3/81 & -- & -- & 15.0 [5.3, 54.8] & 0.739 & $1.31\\times10^{-10}$ \\\\"
+  },
+  {
+   "table": "8.8",
+   "prose": "8.77",
+   "prec": 1,
+   "file": "tab07.tex",
+   "line": 26,
+   "ctx": "Approach & 0/23/0/116 & -- & -- & unbounded [8.8, 47351.2] & 0.838 & $2.38\\times10^{-7}$ \\\\"
+  },
+  {
+   "table": "8.8",
+   "prose": "8.78",
+   "prec": 1,
+   "file": "tab07.tex",
+   "line": 26,
+   "ctx": "Approach & 0/23/0/116 & -- & -- & unbounded [8.8, 47351.2] & 0.838 & $2.38\\times10^{-7}$ \\\\"
+  },
+  {
+   "table": "0.58",
+   "prose": "0.576",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.40",
+   "prose": "0.395",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.40",
+   "prose": "0.397",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.40",
+   "prose": "0.400",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.83",
+   "prose": "0.826",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.83",
+   "prose": "0.827",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.83",
+   "prose": "0.828",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.83",
+   "prose": "0.829",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.83",
+   "prose": "0.831",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.83",
+   "prose": "0.832",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.35",
+   "prose": "0.347",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.35",
+   "prose": "0.355",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.24",
+   "prose": "0.240",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.24",
+   "prose": "0.244",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 19,
+   "ctx": "Group size (+1 SD) & 0.58 [0.40, 0.83] & 0.35 [0.24, 0.50] & -0.546 (0.0139) \\\\"
+  },
+  {
+   "table": "0.88",
+   "prose": "0.875",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 20,
+   "ctx": "Distance (+1 SD) & 0.88 [0.71, 1.09] & 0.83 [0.59, 1.18] & -0.136 (0.5520) \\\\"
+  },
+  {
+   "table": "0.88",
+   "prose": "0.881",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 20,
+   "ctx": "Distance (+1 SD) & 0.88 [0.71, 1.09] & 0.83 [0.59, 1.18] & -0.136 (0.5520) \\\\"
+  },
+  {
+   "table": "0.88",
+   "prose": "0.884",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 20,
+   "ctx": "Distance (+1 SD) & 0.88 [0.71, 1.09] & 0.83 [0.59, 1.18] & -0.136 (0.5520) \\\\"
+  },
+  {
+   "table": "0.71",
+   "prose": "0.708",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 20,
+   "ctx": "Distance (+1 SD) & 0.88 [0.71, 1.09] & 0.83 [0.59, 1.18] & -0.136 (0.5520) \\\\"
+  },
+  {
+   "table": "0.71",
+   "prose": "0.710",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 20,
+   "ctx": "Distance (+1 SD) & 0.88 [0.71, 1.09] & 0.83 [0.59, 1.18] & -0.136 (0.5520) \\\\"
+  },
+  {
+   "table": "1.09",
+   "prose": "1.094",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 20,
+   "ctx": "Distance (+1 SD) & 0.88 [0.71, 1.09] & 0.83 [0.59, 1.18] & -0.136 (0.5520) \\\\"
+  },
+  {
+   "table": "0.59",
+   "prose": "0.591",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 20,
+   "ctx": "Distance (+1 SD) & 0.88 [0.71, 1.09] & 0.83 [0.59, 1.18] & -0.136 (0.5520) \\\\"
+  },
+  {
+   "table": "0.59",
+   "prose": "0.592",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 20,
+   "ctx": "Distance (+1 SD) & 0.88 [0.71, 1.09] & 0.83 [0.59, 1.18] & -0.136 (0.5520) \\\\"
+  },
+  {
+   "table": "0.5520",
+   "prose": "0.552",
+   "prec": 4,
+   "file": "tab09.tex",
+   "line": 20,
+   "ctx": "Distance (+1 SD) & 0.88 [0.71, 1.09] & 0.83 [0.59, 1.18] & -0.136 (0.5520) \\\\"
+  },
+  {
+   "table": "0.44",
+   "prose": "0.439",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 25,
+   "ctx": "Head up & 0.44 [0.26, 0.73] & -- & $p=0.0015$ \\\\"
+  },
+  {
+   "table": "0.26",
+   "prose": "0.264",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 25,
+   "ctx": "Head up & 0.44 [0.26, 0.73] & -- & $p=0.0015$ \\\\"
+  },
+  {
+   "table": "0.73",
+   "prose": "0.730",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 25,
+   "ctx": "Head up & 0.44 [0.26, 0.73] & -- & $p=0.0015$ \\\\"
+  },
+  {
+   "table": "1.65",
+   "prose": "1.649",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 26,
+   "ctx": "Approach & 0.70 [0.30, 1.65] & -- & $p=0.4166$ \\\\"
+  },
+  {
+   "table": "0.63",
+   "prose": "0.630",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 27,
+   "ctx": "Vocal & 0.63 [0.41, 0.97] & -- & $p=0.0373$ \\\\"
+  },
+  {
+   "table": "0.63",
+   "prose": "0.633",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 27,
+   "ctx": "Vocal & 0.63 [0.41, 0.97] & -- & $p=0.0373$ \\\\"
+  },
+  {
+   "table": "0.41",
+   "prose": "0.411",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 27,
+   "ctx": "Vocal & 0.63 [0.41, 0.97] & -- & $p=0.0373$ \\\\"
+  },
+  {
+   "table": "0.97",
+   "prose": "0.970",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 27,
+   "ctx": "Vocal & 0.63 [0.41, 0.97] & -- & $p=0.0373$ \\\\"
+  },
+  {
+   "table": "0.97",
+   "prose": "0.974",
+   "prec": 2,
+   "file": "tab09.tex",
+   "line": 27,
+   "ctx": "Vocal & 0.63 [0.41, 0.97] & -- & $p=0.0373$ \\\\"
+  },
+  {
+   "table": "87.0",
+   "prose": "87",
+   "prec": 1,
+   "file": "tab09.tex",
+   "line": 31,
+   "ctx": "1--4 & 54 & 47 & 87.0 [75.6, 93.6] \\\\"
+  },
+  {
+   "table": "29.0",
+   "prose": "29",
+   "prec": 1,
+   "file": "tab09.tex",
+   "line": 34,
+   "ctx": "20+ & 31 & 9 & 29.0 [16.1, 46.6] \\\\"
+  },
+  {
+   "table": "5.0",
+   "prose": "05",
+   "prec": 1,
+   "file": "tab_vocal.tex",
+   "line": 12,
+   "ctx": "Trials with any vocalisation & 56.1\\% & 5.0\\% & Mann--Whitney $U=14658.5$ & $5.83\\times10^{-20}$ \\\\"
+  },
+  {
+   "table": "5.0",
+   "prose": "4.979",
+   "prec": 1,
+   "file": "tab_vocal.tex",
+   "line": 12,
+   "ctx": "Trials with any vocalisation & 56.1\\% & 5.0\\% & Mann--Whitney $U=14658.5$ & $5.83\\times10^{-20}$ \\\\"
+  },
+  {
+   "table": "5.0",
+   "prose": "5",
+   "prec": 1,
+   "file": "tab_vocal.tex",
+   "line": 12,
+   "ctx": "Trials with any vocalisation & 56.1\\% & 5.0\\% & Mann--Whitney $U=14658.5$ & $5.83\\times10^{-20}$ \\\\"
+  },
+  {
+   "table": "0.17",
+   "prose": "0.173",
+   "prec": 2,
+   "file": "tab_vocal.tex",
+   "line": 13,
+   "ctx": "Mean tokens per trial & 2.10 & 0.17 & -- & -- \\\\"
+  },
+  {
+   "table": "1.11",
+   "prose": "1.109",
+   "prec": 2,
+   "file": "tab_vocal.tex",
+   "line": 17,
+   "ctx": "Type match: observed / expected & 97 / 87.47 & -- & lift 1.11 & 0.125 \\\\"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.173",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.176",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.182",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.187",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.189",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.19",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.210",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.214",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.222",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.2247",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.235",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.240",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.244",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.2",
+   "prose": "0.250",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 3,
+   "ctx": "\\caption{Integrated communication index for the three call types: effective radius at $E=0.2$ with 600-resample bootstra"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.452",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.453",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.456",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.46",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.467",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.468",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.47",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.478",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.50",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.502",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.505",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.527",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.537",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.538",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.539",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.543",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.546",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.547",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "0.5",
+   "prose": "0.548",
+   "prec": 1,
+   "file": "tab10.tex",
+   "line": 10,
+   "ctx": "Type & $R_{0.2}$ (m) & $R_{0.5}$ (m) & $S_T$ ctx & $S_T$ dist & $S_T$ grp"
+  },
+  {
+   "table": "1.14",
+   "prose": "1.144",
+   "prec": 2,
+   "file": "tab10.tex",
+   "line": 14,
+   "ctx": "& 3.13 & 1.87 & 1.14 & 0.75 \\\\"
+  },
+  {
+   "table": "3.00",
+   "prose": "03",
+   "prec": 2,
+   "file": "tab10.tex",
+   "line": 16,
+   "ctx": "& 3.95 & 3.00 & 2.04 & 1.32 \\\\"
+  },
+  {
+   "table": "3.00",
+   "prose": "3",
+   "prec": 2,
+   "file": "tab10.tex",
+   "line": 16,
+   "ctx": "& 3.95 & 3.00 & 2.04 & 1.32 \\\\"
+  },
+  {
+   "table": "95.0",
+   "prose": "95",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 16,
+   "ctx": "$q=0.5$ & 50.8 & 95.0 & 129.9 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.552",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.553",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.555",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.556",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.558",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.566",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.567",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.57",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.573",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.576",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.58",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.591",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.592",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.596",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.597",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.598",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.60",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.606",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.611",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.630",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.633",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.645",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.6",
+   "prose": "0.646",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 17,
+   "ctx": "$q=0.6$ & 69.9 & 122.4 & 134.0 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.66",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.664",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.670",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.676",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.677",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.687",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.689",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.698",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.70",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.701",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.702",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.704",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.705",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.708",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.710",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.719",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.730",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.739",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.7",
+   "prose": "0.748",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 18,
+   "ctx": "$q=0.7$ & 85.3 & 143.0 & 136.8 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.75",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.758",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.76",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.763",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.771",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.791",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.806",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.808",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.812",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.813",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.82",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.826",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.827",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.828",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.829",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.831",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.832",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.838",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.841",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.844",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.8",
+   "prose": "0.85",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 19,
+   "ctx": "$q=0.8$ & 98.6 & 159.8 & 139.3 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.869",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.875",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.881",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.884",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.886",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.915",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.934",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.941",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.95",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "0.9",
+   "prose": "0.950",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 20,
+   "ctx": "$q=0.9$ & 110.5 & 174.1 & 141.9 \\\\"
+  },
+  {
+   "table": "1.0",
+   "prose": "0.970",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 21,
+   "ctx": "$q=1.0$ & 121.5 & 186.6 & 145.0 \\\\"
+  },
+  {
+   "table": "1.0",
+   "prose": "0.974",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 21,
+   "ctx": "$q=1.0$ & 121.5 & 186.6 & 145.0 \\\\"
+  },
+  {
+   "table": "1.0",
+   "prose": "0.988",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 21,
+   "ctx": "$q=1.0$ & 121.5 & 186.6 & 145.0 \\\\"
+  },
+  {
+   "table": "1.0",
+   "prose": "0.9968",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 21,
+   "ctx": "$q=1.0$ & 121.5 & 186.6 & 145.0 \\\\"
+  },
+  {
+   "table": "1.0",
+   "prose": "01",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 21,
+   "ctx": "$q=1.0$ & 121.5 & 186.6 & 145.0 \\\\"
+  },
+  {
+   "table": "1.0",
+   "prose": "1",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 21,
+   "ctx": "$q=1.0$ & 121.5 & 186.6 & 145.0 \\\\"
+  },
+  {
+   "table": "1.0",
+   "prose": "1.000",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 21,
+   "ctx": "$q=1.0$ & 121.5 & 186.6 & 145.0 \\\\"
+  },
+  {
+   "table": "1.0",
+   "prose": "1.028",
+   "prec": 1,
+   "file": "tab_sens.tex",
+   "line": 21,
+   "ctx": "$q=1.0$ & 121.5 & 186.6 & 145.0 \\\\"
+  }
+ ],
+ "removable_table_strings": [
+  "0.001",
+  "0.002",
+  "0.004",
+  "0.007",
+  "0.008",
+  "0.009",
+  "0.01",
+  "0.010",
+  "0.013",
+  "0.017",
+  "0.026",
+  "0.03",
+  "0.040",
+  "0.061",
+  "0.063",
+  "0.08",
+  "0.13",
+  "0.17",
+  "0.2",
+  "0.20",
+  "0.21",
+  "0.24",
+  "0.26",
+  "0.30",
+  "0.31",
+  "0.35",
+  "0.40",
+  "0.41",
+  "0.44",
+  "0.5",
+  "0.50",
+  "0.5520",
+  "0.57",
+  "0.58",
+  "0.59",
+  "0.6",
+  "0.60",
+  "0.63",
+  "0.68",
+  "0.69",
+  "0.7",
+  "0.70",
+  "0.71",
+  "0.73",
+  "0.75",
+  "0.8",
+  "0.83",
+  "0.850",
+  "0.88",
+  "0.9",
+  "0.950",
+  "0.97",
+  "0.997",
+  "1.0",
+  "1.000",
+  "1.09",
+  "1.11",
+  "1.14",
+  "1.65",
+  "108.0",
+  "1083.0",
+  "11.2",
+  "15.0",
+  "29.0",
+  "3.00",
+  "366.75",
+  "366.77",
+  "5.0",
+  "5.3",
+  "65.0",
+  "73.0",
+  "8.8",
+  "87.0",
+  "900.0",
+  "95.0"
+ ],
+ "n_removable": 75
+}

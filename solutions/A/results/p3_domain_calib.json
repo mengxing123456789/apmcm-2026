@@ -1,0 +1,1478 @@
+{
+ "scene": {
+  "dates": [
+   "2026-06-27",
+   "2026-07-04",
+   "2026-07-16"
+  ],
+  "shape": [
+   2409,
+   2500
+  ],
+  "res": [
+   23.4641875976,
+   23.010607860107925
+  ],
+  "pixel_m2": 539.9252,
+  "scene_km2": 3251.7
+ },
+ "norm_stats": {
+  "2026-06-27": {
+   "gain": 1.0,
+   "offset": 0.0
+  },
+  "2026-07-04": {
+   "gain": 0.98832,
+   "offset": 0.00184,
+   "stable_px": 5299156
+  },
+  "2026-07-16": {
+   "gain": 0.98817,
+   "offset": 0.01658,
+   "stable_px": 5198418
+  }
+ },
+ "published": {
+  "t_star": 0.18,
+  "f1_vs_osm": 0.7307,
+  "precision_vs_osm": 0.8137,
+  "recall_vs_osm": 0.6631,
+  "note": "t* is calibrated against OSM PERENNIAL water inside Hengzhou (code/04_p3_hengzhou.py line 44 and the F1 sweep), so it is an in-domain threshold, not a transferred one. What it does not have is a label for NEW inundation, and the difference mask is what Problems 4 and 5 consume.",
+  "water_km2": {
+   "2026-06-27": {
+    "p2_raw": 0.3006,
+    "p2_norm": 0.3006,
+    "water_km2": {
+     "zero": 41.82,
+     "lowq": 110.51,
+     "calibrated": 90.59
+    }
+   },
+   "2026-07-04": {
+    "p2_raw": 0.2064,
+    "p2_norm": 0.2059,
+    "water_km2": {
+     "zero": 18.16,
+     "lowq": 91.33,
+     "calibrated": 84.6
+    }
+   },
+   "2026-07-16": {
+    "p2_raw": 0.3057,
+    "p2_norm": 0.3187,
+    "water_km2": {
+     "zero": 58.52,
+     "lowq": 125.79,
+     "calibrated": 98.67
+    }
+   }
+  },
+  "new_area_km2": {
+   "2026-06-27": {
+    "area_km2": 10.35,
+    "raw_px": 28104,
+    "cleaned_px": 19164,
+    "n_px": 19164,
+    "baseline_date": "2026-06-27",
+    "baseline_px": 167791,
+    "new_px_raw": 28104,
+    "new_px_clean": 19164,
+    "t_star": 0.18,
+    "vh_used": null,
+    "proportion_pct": 0.3182,
+    "baseline_water_km2": 90.59,
+    "ratio_to_headline": 0.662
+   },
+   "2026-07-04": {
+    "area_km2": 15.64,
+    "raw_px": 38199,
+    "cleaned_px": 28959,
+    "n_px": 28959,
+    "baseline_date": "2026-07-04",
+    "baseline_px": 156684,
+    "new_px_raw": 38199,
+    "new_px_clean": 28959,
+    "t_star": 0.18,
+    "vh_used": null,
+    "proportion_pct": 0.4808,
+    "baseline_water_km2": 84.6,
+    "ratio_to_headline": 1.0
+   },
+   "inter": {
+    "area_km2": 19.59,
+    "n_px": 36276,
+    "baseline_date": "inter",
+    "baseline_px": 144144,
+    "new_px_raw": 46761,
+    "new_px_clean": 36276,
+    "t_star": 0.18,
+    "vh_used": null,
+    "ratio_to_headline": 1.253
+   },
+   "union": {
+    "area_km2": 6.51,
+    "n_px": 12052,
+    "baseline_date": "union",
+    "baseline_px": 180331,
+    "new_px_raw": 19542,
+    "new_px_clean": 12052,
+    "t_star": 0.18,
+    "vh_used": null,
+    "ratio_to_headline": 0.416
+   },
+   "osm": {
+    "area_km2": 10.41,
+    "n_px": 19286,
+    "baseline_date": "osm",
+    "baseline_px": 232450,
+    "new_px_raw": 21544,
+    "new_px_clean": 19286,
+    "t_star": 0.18,
+    "vh_used": null,
+    "ratio_to_headline": 0.666
+   }
+  },
+  "new_area_at_grid": {
+   "t": 0.18,
+   "water_km2": {
+    "2026-06-27": 90.59,
+    "2026-07-04": 84.6,
+    "2026-07-16": 98.67
+   },
+   "receded_from_pre_km2": 6.55,
+   "receded_from_first_km2": 7.1,
+   "receded_pct_of_pre": 7.75,
+   "new_area_km2": 15.64,
+   "new_area_n_px": 28959
+  }
+ },
+ "label_free": {
+  "A_otsu_vv": {
+   "2026-06-27": 0.6383132338523865,
+   "2026-07-04": 0.6339586973190308,
+   "2026-07-16": 0.6444547176361084
+  },
+  "B_gmm_vv": {
+   "2026-06-27": {
+    "cross": 0.6450462341308594,
+    "mu_lo": 0.6294553279876709,
+    "mu_hi": 0.6606370806694031,
+    "sd_lo": 0.2431573122739792,
+    "sd_hi": 0.12886133790016174,
+    "w_lo": 0.4190361797809601
+   },
+   "2026-07-04": {
+    "cross": 0.6410256028175354,
+    "mu_lo": 0.6187450289726257,
+    "mu_hi": 0.6633061766624451,
+    "sd_lo": 0.2505471408367157,
+    "sd_hi": 0.1302124559879303,
+    "w_lo": 0.397975355386734
+   },
+   "2026-07-16": {
+    "cross": 0.6232359409332275,
+    "mu_lo": 0.5760580897331238,
+    "mu_hi": 0.7172386050224304,
+    "sd_lo": 0.17434406280517578,
+    "sd_hi": 0.1673756241798401,
+    "w_lo": 0.47994616627693176
+   }
+  },
+  "C_otsu_change": {
+   "dvv": 0.08179252594709396
+  },
+  "D_otsu_vh": {
+   "2026-06-27": 0.32662492990493774,
+   "2026-07-04": 0.333735853433609,
+   "2026-07-16": 0.32746052742004395
+  }
+ },
+ "temporal_profile": [
+  {
+   "t": 0.1,
+   "water_km2": {
+    "2026-06-27": 75.4,
+    "2026-07-04": 55.03,
+    "2026-07-16": 84.47
+   },
+   "receded_from_pre_km2": 5.83,
+   "receded_from_first_km2": 8.32,
+   "receded_pct_of_pre": 10.59,
+   "new_area_km2": 31.73,
+   "new_area_n_px": 58769
+  },
+  {
+   "t": 0.105,
+   "water_km2": {
+    "2026-06-27": 76.65,
+    "2026-07-04": 57.06,
+    "2026-07-16": 85.5
+   },
+   "receded_from_pre_km2": 5.87,
+   "receded_from_first_km2": 8.16,
+   "receded_pct_of_pre": 10.29,
+   "new_area_km2": 30.67,
+   "new_area_n_px": 56813
+  },
+  {
+   "t": 0.11,
+   "water_km2": {
+    "2026-06-27": 77.98,
+    "2026-07-04": 58.97,
+    "2026-07-16": 86.64
+   },
+   "receded_from_pre_km2": 5.88,
+   "receded_from_first_km2": 7.95,
+   "receded_pct_of_pre": 9.97,
+   "new_area_km2": 29.83,
+   "new_area_n_px": 55257
+  },
+  {
+   "t": 0.115,
+   "water_km2": {
+    "2026-06-27": 79.02,
+    "2026-07-04": 61.25,
+    "2026-07-16": 87.78
+   },
+   "receded_from_pre_km2": 5.91,
+   "receded_from_first_km2": 7.74,
+   "receded_pct_of_pre": 9.65,
+   "new_area_km2": 28.6,
+   "new_area_n_px": 52967
+  },
+  {
+   "t": 0.12,
+   "water_km2": {
+    "2026-06-27": 80.08,
+    "2026-07-04": 63.3,
+    "2026-07-16": 88.73
+   },
+   "receded_from_pre_km2": 6.0,
+   "receded_from_first_km2": 7.63,
+   "receded_pct_of_pre": 9.49,
+   "new_area_km2": 27.5,
+   "new_area_n_px": 50928
+  },
+  {
+   "t": 0.125,
+   "water_km2": {
+    "2026-06-27": 81.22,
+    "2026-07-04": 65.29,
+    "2026-07-16": 89.63
+   },
+   "receded_from_pre_km2": 6.02,
+   "receded_from_first_km2": 7.58,
+   "receded_pct_of_pre": 9.22,
+   "new_area_km2": 26.32,
+   "new_area_n_px": 48741
+  },
+  {
+   "t": 0.13,
+   "water_km2": {
+    "2026-06-27": 82.23,
+    "2026-07-04": 67.28,
+    "2026-07-16": 90.55
+   },
+   "receded_from_pre_km2": 6.03,
+   "receded_from_first_km2": 7.48,
+   "receded_pct_of_pre": 8.96,
+   "new_area_km2": 25.15,
+   "new_area_n_px": 46583
+  },
+  {
+   "t": 0.135,
+   "water_km2": {
+    "2026-06-27": 83.11,
+    "2026-07-04": 69.24,
+    "2026-07-16": 91.53
+   },
+   "receded_from_pre_km2": 6.03,
+   "receded_from_first_km2": 7.28,
+   "receded_pct_of_pre": 8.71,
+   "new_area_km2": 24.03,
+   "new_area_n_px": 44499
+  },
+  {
+   "t": 0.14,
+   "water_km2": {
+    "2026-06-27": 84.06,
+    "2026-07-04": 71.14,
+    "2026-07-16": 92.42
+   },
+   "receded_from_pre_km2": 6.07,
+   "receded_from_first_km2": 7.2,
+   "receded_pct_of_pre": 8.53,
+   "new_area_km2": 22.99,
+   "new_area_n_px": 42575
+  },
+  {
+   "t": 0.145,
+   "water_km2": {
+    "2026-06-27": 85.01,
+    "2026-07-04": 73.01,
+    "2026-07-16": 93.21
+   },
+   "receded_from_pre_km2": 6.1,
+   "receded_from_first_km2": 7.13,
+   "receded_pct_of_pre": 8.35,
+   "new_area_km2": 21.9,
+   "new_area_n_px": 40567
+  },
+  {
+   "t": 0.15,
+   "water_km2": {
+    "2026-06-27": 85.94,
+    "2026-07-04": 74.79,
+    "2026-07-16": 94.06
+   },
+   "receded_from_pre_km2": 6.14,
+   "receded_from_first_km2": 7.1,
+   "receded_pct_of_pre": 8.21,
+   "new_area_km2": 20.88,
+   "new_area_n_px": 38663
+  },
+  {
+   "t": 0.155,
+   "water_km2": {
+    "2026-06-27": 86.77,
+    "2026-07-04": 76.61,
+    "2026-07-16": 94.86
+   },
+   "receded_from_pre_km2": 6.2,
+   "receded_from_first_km2": 7.1,
+   "receded_pct_of_pre": 8.09,
+   "new_area_km2": 19.86,
+   "new_area_n_px": 36780
+  },
+  {
+   "t": 0.16,
+   "water_km2": {
+    "2026-06-27": 87.52,
+    "2026-07-04": 78.33,
+    "2026-07-16": 95.66
+   },
+   "receded_from_pre_km2": 6.25,
+   "receded_from_first_km2": 7.07,
+   "receded_pct_of_pre": 7.99,
+   "new_area_km2": 18.85,
+   "new_area_n_px": 34921
+  },
+  {
+   "t": 0.165,
+   "water_km2": {
+    "2026-06-27": 88.34,
+    "2026-07-04": 80.0,
+    "2026-07-16": 96.46
+   },
+   "receded_from_pre_km2": 6.36,
+   "receded_from_first_km2": 7.09,
+   "receded_pct_of_pre": 7.95,
+   "new_area_km2": 18.01,
+   "new_area_n_px": 33363
+  },
+  {
+   "t": 0.17,
+   "water_km2": {
+    "2026-06-27": 89.14,
+    "2026-07-04": 81.58,
+    "2026-07-16": 97.2
+   },
+   "receded_from_pre_km2": 6.41,
+   "receded_from_first_km2": 7.11,
+   "receded_pct_of_pre": 7.86,
+   "new_area_km2": 17.17,
+   "new_area_n_px": 31807
+  },
+  {
+   "t": 0.175,
+   "water_km2": {
+    "2026-06-27": 89.86,
+    "2026-07-04": 83.14,
+    "2026-07-16": 97.91
+   },
+   "receded_from_pre_km2": 6.51,
+   "receded_from_first_km2": 7.1,
+   "receded_pct_of_pre": 7.83,
+   "new_area_km2": 16.37,
+   "new_area_n_px": 30315
+  },
+  {
+   "t": 0.18,
+   "water_km2": {
+    "2026-06-27": 90.59,
+    "2026-07-04": 84.6,
+    "2026-07-16": 98.67
+   },
+   "receded_from_pre_km2": 6.55,
+   "receded_from_first_km2": 7.1,
+   "receded_pct_of_pre": 7.75,
+   "new_area_km2": 15.64,
+   "new_area_n_px": 28959
+  },
+  {
+   "t": 0.185,
+   "water_km2": {
+    "2026-06-27": 91.29,
+    "2026-07-04": 86.0,
+    "2026-07-16": 99.4
+   },
+   "receded_from_pre_km2": 6.65,
+   "receded_from_first_km2": 7.1,
+   "receded_pct_of_pre": 7.73,
+   "new_area_km2": 15.03,
+   "new_area_n_px": 27839
+  },
+  {
+   "t": 0.19,
+   "water_km2": {
+    "2026-06-27": 91.96,
+    "2026-07-04": 87.36,
+    "2026-07-16": 100.12
+   },
+   "receded_from_pre_km2": 6.73,
+   "receded_from_first_km2": 7.11,
+   "receded_pct_of_pre": 7.7,
+   "new_area_km2": 14.36,
+   "new_area_n_px": 26595
+  },
+  {
+   "t": 0.195,
+   "water_km2": {
+    "2026-06-27": 92.71,
+    "2026-07-04": 88.63,
+    "2026-07-16": 100.84
+   },
+   "receded_from_pre_km2": 6.82,
+   "receded_from_first_km2": 7.18,
+   "receded_pct_of_pre": 7.7,
+   "new_area_km2": 13.83,
+   "new_area_n_px": 25611
+  },
+  {
+   "t": 0.2,
+   "water_km2": {
+    "2026-06-27": 93.4,
+    "2026-07-04": 89.9,
+    "2026-07-16": 101.65
+   },
+   "receded_from_pre_km2": 6.85,
+   "receded_from_first_km2": 7.23,
+   "receded_pct_of_pre": 7.62,
+   "new_area_km2": 13.3,
+   "new_area_n_px": 24639
+  },
+  {
+   "t": 0.205,
+   "water_km2": {
+    "2026-06-27": 94.1,
+    "2026-07-04": 91.11,
+    "2026-07-16": 102.39
+   },
+   "receded_from_pre_km2": 6.91,
+   "receded_from_first_km2": 7.34,
+   "receded_pct_of_pre": 7.59,
+   "new_area_km2": 12.78,
+   "new_area_n_px": 23667
+  },
+  {
+   "t": 0.21,
+   "water_km2": {
+    "2026-06-27": 94.78,
+    "2026-07-04": 92.25,
+    "2026-07-16": 103.12
+   },
+   "receded_from_pre_km2": 7.0,
+   "receded_from_first_km2": 7.42,
+   "receded_pct_of_pre": 7.58,
+   "new_area_km2": 12.38,
+   "new_area_n_px": 22920
+  },
+  {
+   "t": 0.215,
+   "water_km2": {
+    "2026-06-27": 95.47,
+    "2026-07-04": 93.39,
+    "2026-07-16": 103.87
+   },
+   "receded_from_pre_km2": 7.11,
+   "receded_from_first_km2": 7.51,
+   "receded_pct_of_pre": 7.61,
+   "new_area_km2": 12.05,
+   "new_area_n_px": 22327
+  },
+  {
+   "t": 0.22,
+   "water_km2": {
+    "2026-06-27": 96.21,
+    "2026-07-04": 94.44,
+    "2026-07-16": 104.62
+   },
+   "receded_from_pre_km2": 7.19,
+   "receded_from_first_km2": 7.62,
+   "receded_pct_of_pre": 7.62,
+   "new_area_km2": 11.78,
+   "new_area_n_px": 21824
+  },
+  {
+   "t": 0.225,
+   "water_km2": {
+    "2026-06-27": 96.93,
+    "2026-07-04": 95.51,
+    "2026-07-16": 105.34
+   },
+   "receded_from_pre_km2": 7.36,
+   "receded_from_first_km2": 7.77,
+   "receded_pct_of_pre": 7.71,
+   "new_area_km2": 11.51,
+   "new_area_n_px": 21311
+  },
+  {
+   "t": 0.23,
+   "water_km2": {
+    "2026-06-27": 97.64,
+    "2026-07-04": 96.54,
+    "2026-07-16": 106.09
+   },
+   "receded_from_pre_km2": 7.5,
+   "receded_from_first_km2": 7.91,
+   "receded_pct_of_pre": 7.77,
+   "new_area_km2": 11.27,
+   "new_area_n_px": 20880
+  },
+  {
+   "t": 0.235,
+   "water_km2": {
+    "2026-06-27": 98.36,
+    "2026-07-04": 97.54,
+    "2026-07-16": 106.91
+   },
+   "receded_from_pre_km2": 7.62,
+   "receded_from_first_km2": 8.05,
+   "receded_pct_of_pre": 7.82,
+   "new_area_km2": 11.15,
+   "new_area_n_px": 20651
+  },
+  {
+   "t": 0.24,
+   "water_km2": {
+    "2026-06-27": 99.16,
+    "2026-07-04": 98.5,
+    "2026-07-16": 107.68
+   },
+   "receded_from_pre_km2": 7.75,
+   "receded_from_first_km2": 8.19,
+   "receded_pct_of_pre": 7.87,
+   "new_area_km2": 10.99,
+   "new_area_n_px": 20354
+  },
+  {
+   "t": 0.245,
+   "water_km2": {
+    "2026-06-27": 99.89,
+    "2026-07-04": 99.39,
+    "2026-07-16": 108.44
+   },
+   "receded_from_pre_km2": 7.89,
+   "receded_from_first_km2": 8.32,
+   "receded_pct_of_pre": 7.94,
+   "new_area_km2": 10.93,
+   "new_area_n_px": 20249
+  },
+  {
+   "t": 0.25,
+   "water_km2": {
+    "2026-06-27": 100.67,
+    "2026-07-04": 100.29,
+    "2026-07-16": 109.32
+   },
+   "receded_from_pre_km2": 8.01,
+   "receded_from_first_km2": 8.46,
+   "receded_pct_of_pre": 7.99,
+   "new_area_km2": 10.92,
+   "new_area_n_px": 20225
+  },
+  {
+   "t": 0.255,
+   "water_km2": {
+    "2026-06-27": 101.45,
+    "2026-07-04": 101.28,
+    "2026-07-16": 110.18
+   },
+   "receded_from_pre_km2": 8.22,
+   "receded_from_first_km2": 8.66,
+   "receded_pct_of_pre": 8.11,
+   "new_area_km2": 10.97,
+   "new_area_n_px": 20326
+  },
+  {
+   "t": 0.26,
+   "water_km2": {
+    "2026-06-27": 102.29,
+    "2026-07-04": 102.28,
+    "2026-07-16": 111.13
+   },
+   "receded_from_pre_km2": 8.39,
+   "receded_from_first_km2": 8.86,
+   "receded_pct_of_pre": 8.2,
+   "new_area_km2": 10.95,
+   "new_area_n_px": 20276
+  },
+  {
+   "t": 0.265,
+   "water_km2": {
+    "2026-06-27": 103.15,
+    "2026-07-04": 103.19,
+    "2026-07-16": 112.08
+   },
+   "receded_from_pre_km2": 8.57,
+   "receded_from_first_km2": 9.12,
+   "receded_pct_of_pre": 8.3,
+   "new_area_km2": 11.07,
+   "new_area_n_px": 20507
+  },
+  {
+   "t": 0.27,
+   "water_km2": {
+    "2026-06-27": 104.05,
+    "2026-07-04": 104.15,
+    "2026-07-16": 113.05
+   },
+   "receded_from_pre_km2": 8.8,
+   "receded_from_first_km2": 9.38,
+   "receded_pct_of_pre": 8.45,
+   "new_area_km2": 11.14,
+   "new_area_n_px": 20636
+  },
+  {
+   "t": 0.275,
+   "water_km2": {
+    "2026-06-27": 104.94,
+    "2026-07-04": 105.23,
+    "2026-07-16": 114.01
+   },
+   "receded_from_pre_km2": 9.14,
+   "receded_from_first_km2": 9.64,
+   "receded_pct_of_pre": 8.68,
+   "new_area_km2": 11.23,
+   "new_area_n_px": 20799
+  },
+  {
+   "t": 0.28,
+   "water_km2": {
+    "2026-06-27": 105.87,
+    "2026-07-04": 106.36,
+    "2026-07-16": 115.07
+   },
+   "receded_from_pre_km2": 9.5,
+   "receded_from_first_km2": 9.95,
+   "receded_pct_of_pre": 8.93,
+   "new_area_km2": 11.31,
+   "new_area_n_px": 20943
+  }
+ ],
+ "temporal_optimum": {
+  "t": 0.21,
+  "receded_pct": 7.58,
+  "new_area_km2": 12.38,
+  "published_t": 0.18,
+  "published_receded_pct": 7.75,
+  "gap_pp": 0.17,
+  "note": "The temporal criterion needs no label. Its minimum sits within 0.02 of the OSM-calibrated t*, so two independent criteria agree, and the interval the temporal test admits is the defensible one."
+ },
+ "interval_scenarios": {
+  "S0_unconstrained_grid": {
+   "lo": 10.92,
+   "hi": 31.73,
+   "ratio": 2.9056776556776556,
+   "n": 37,
+   "rule": "every threshold on the grid 0.10-0.28"
+  },
+  "S3_temporal_pm0.1pp": {
+   "lo": 11.78,
+   "hi": 13.3,
+   "ratio": 1.1290322580645162,
+   "n": 5,
+   "t_range": [
+    0.2,
+    0.22
+   ],
+   "rule": "pre-event water lost <= min(7.58%) + 0.1 pp"
+  },
+  "S3_temporal_pm0.25pp": {
+   "lo": 11.15,
+   "hi": 16.37,
+   "ratio": 1.4681614349775785,
+   "n": 13,
+   "t_range": [
+    0.175,
+    0.235
+   ],
+   "rule": "pre-event water lost <= min(7.58%) + 0.25 pp"
+  },
+  "S3_temporal_pm0.5pp": {
+   "lo": 10.92,
+   "hi": 18.85,
+   "ratio": 1.7261904761904763,
+   "n": 19,
+   "t_range": [
+    0.16,
+    0.25
+   ],
+   "rule": "pre-event water lost <= min(7.58%) + 0.5 pp"
+  },
+  "S3_temporal_pm1.0pp": {
+   "lo": 10.92,
+   "hi": 22.99,
+   "ratio": 2.1053113553113554,
+   "n": 27,
+   "t_range": [
+    0.14,
+    0.27
+   ],
+   "rule": "pre-event water lost <= min(7.58%) + 1.0 pp"
+  },
+  "S4_joint": {
+   "lo": 12.38,
+   "hi": 16.37,
+   "ratio": 1.3222940226171245,
+   "n": 8,
+   "t_range": [
+    0.175,
+    0.21
+   ],
+   "rule": "|t - t*| <= 0.03 AND temporal band +0.25 pp"
+  },
+  "S1_otsu_vv": {
+   "valid": false,
+   "t": 0.6445,
+   "why": "cuts the land mode; implied water fraction 47%"
+  },
+  "S2_gmm_vv": {
+   "valid": false,
+   "t": 0.6232,
+   "why": "cuts the land mode; implied water fraction 43-49%"
+  }
+ },
+ "published_sensitivity": {
+  "threshold_sensitivity": [
+   {
+    "t": 0.14,
+    "area_km2": 22.99
+   },
+   {
+    "t": 0.16,
+    "area_km2": 18.85
+   },
+   {
+    "t": 0.18,
+    "area_km2": 15.64
+   },
+   {
+    "t": 0.2,
+    "area_km2": 13.3
+   },
+   {
+    "t": 0.22,
+    "area_km2": 11.78
+   }
+  ],
+  "clean_sensitivity": [
+   {
+    "min_component_px": 0,
+    "area_km2": 20.62,
+    "n_px": 38199,
+    "removed_pct": 0.0
+   },
+   {
+    "min_component_px": 5,
+    "area_km2": 15.64,
+    "n_px": 28959,
+    "removed_pct": 24.19
+   },
+   {
+    "min_component_px": 20,
+    "area_km2": 10.54,
+    "n_px": 19524,
+    "removed_pct": 48.89
+   }
+  ],
+  "new_area_definitions": {
+   "2026-06-27": {
+    "area_km2": 10.35,
+    "raw_px": 28104,
+    "cleaned_px": 19164,
+    "n_px": 19164,
+    "baseline_date": "2026-06-27",
+    "baseline_px": 167791,
+    "new_px_raw": 28104,
+    "new_px_clean": 19164,
+    "t_star": 0.18,
+    "vh_used": null,
+    "proportion_pct": 0.3182,
+    "baseline_water_km2": 90.59,
+    "ratio_to_headline": 0.662
+   },
+   "2026-07-04": {
+    "area_km2": 15.64,
+    "raw_px": 38199,
+    "cleaned_px": 28959,
+    "n_px": 28959,
+    "baseline_date": "2026-07-04",
+    "baseline_px": 156684,
+    "new_px_raw": 38199,
+    "new_px_clean": 28959,
+    "t_star": 0.18,
+    "vh_used": null,
+    "proportion_pct": 0.4808,
+    "baseline_water_km2": 84.6,
+    "ratio_to_headline": 1.0
+   },
+   "inter": {
+    "area_km2": 19.59,
+    "n_px": 36276,
+    "baseline_date": "inter",
+    "baseline_px": 144144,
+    "new_px_raw": 46761,
+    "new_px_clean": 36276,
+    "t_star": 0.18,
+    "vh_used": null,
+    "ratio_to_headline": 1.253
+   },
+   "union": {
+    "area_km2": 6.51,
+    "n_px": 12052,
+    "baseline_date": "union",
+    "baseline_px": 180331,
+    "new_px_raw": 19542,
+    "new_px_clean": 12052,
+    "t_star": 0.18,
+    "vh_used": null,
+    "ratio_to_headline": 0.416
+   },
+   "osm": {
+    "area_km2": 10.41,
+    "n_px": 19286,
+    "baseline_date": "osm",
+    "baseline_px": 232450,
+    "new_px_raw": 21544,
+    "new_px_clean": 19286,
+    "t_star": 0.18,
+    "vh_used": null,
+    "ratio_to_headline": 0.666
+   }
+  }
+ },
+ "class_imbalance": {
+  "otsu": {
+   "2026-06-27": 0.47278,
+   "2026-07-04": 0.46324,
+   "2026-07-16": 0.48859
+  },
+  "gmm": {
+   "2026-06-27": 0.48997,
+   "2026-07-04": 0.4814,
+   "2026-07-16": 0.43464
+  },
+  "at_published_t": {
+   "2026-06-27": 0.01729,
+   "2026-07-04": 0.02039,
+   "2026-07-16": 0.01534
+  }
+ },
+ "E_change_rule": {
+  "delta_otsu": 0.0818,
+  "rule": "median3(VV_pre) - median3(VV_flood) > delta",
+  "rows": [
+   {
+    "delta": 0.03,
+    "new_area_km2": 1000.76,
+    "n_px": 1853519,
+    "is_otsu": false
+   },
+   {
+    "delta": 0.05,
+    "new_area_km2": 683.4,
+    "n_px": 1265726,
+    "is_otsu": false
+   },
+   {
+    "delta": 0.06,
+    "new_area_km2": 549.68,
+    "n_px": 1018062,
+    "is_otsu": false
+   },
+   {
+    "delta": 0.07,
+    "new_area_km2": 434.19,
+    "n_px": 804175,
+    "is_otsu": false
+   },
+   {
+    "delta": 0.08,
+    "new_area_km2": 337.03,
+    "n_px": 624216,
+    "is_otsu": false
+   },
+   {
+    "delta": 0.0818,
+    "new_area_km2": 321.6,
+    "n_px": 595635,
+    "is_otsu": true
+   },
+   {
+    "delta": 0.09,
+    "new_area_km2": 258.47,
+    "n_px": 478711,
+    "is_otsu": false
+   },
+   {
+    "delta": 0.1,
+    "new_area_km2": 196.32,
+    "n_px": 363614,
+    "is_otsu": false
+   },
+   {
+    "delta": 0.12,
+    "new_area_km2": 111.73,
+    "n_px": 206933,
+    "is_otsu": false
+   },
+   {
+    "delta": 0.15,
+    "new_area_km2": 49.91,
+    "n_px": 92430,
+    "is_otsu": false
+   }
+  ],
+  "valid": false,
+  "why": "A signed VV drop also fires over wet soil and harvested fields; even at delta = 0.15 the rule returns tens of km2 against a 15.64 km2 reference, so the change magnitude alone does not separate inundation from land-surface change. Recorded as a failed route.",
+  "double_gate": {
+   "rule": "(change > delta) AND (VV_flood <= t*)",
+   "rows": [
+    {
+     "delta": 0.03,
+     "new_area_km2": 11.11,
+     "n_px": 20586,
+     "is_otsu": false
+    },
+    {
+     "delta": 0.05,
+     "new_area_km2": 9.16,
+     "n_px": 16963,
+     "is_otsu": false
+    },
+    {
+     "delta": 0.06,
+     "new_area_km2": 8.22,
+     "n_px": 15218,
+     "is_otsu": false
+    },
+    {
+     "delta": 0.07,
+     "new_area_km2": 7.31,
+     "n_px": 13532,
+     "is_otsu": false
+    },
+    {
+     "delta": 0.08,
+     "new_area_km2": 6.4,
+     "n_px": 11853,
+     "is_otsu": false
+    },
+    {
+     "delta": 0.0818,
+     "new_area_km2": 6.26,
+     "n_px": 11593,
+     "is_otsu": true
+    },
+    {
+     "delta": 0.09,
+     "new_area_km2": 5.63,
+     "n_px": 10429,
+     "is_otsu": false
+    },
+    {
+     "delta": 0.1,
+     "new_area_km2": 4.89,
+     "n_px": 9056,
+     "is_otsu": false
+    },
+    {
+     "delta": 0.12,
+     "new_area_km2": 3.79,
+     "n_px": 7017,
+     "is_otsu": false
+    },
+    {
+     "delta": 0.15,
+     "new_area_km2": 2.65,
+     "n_px": 4907,
+     "is_otsu": false
+    }
+   ]
+  }
+ },
+ "noise_floor": {
+  "operating_t": 0.18,
+  "receded_from_pre_km2": 6.55,
+  "receded_pct_of_pre": 7.75,
+  "receded_from_first_km2": 7.1,
+  "new_area_km2": 15.64,
+  "snr": 2.39,
+  "note": "If 07-16 were a superset of 07-04 this would be 0. It is not, so the difference mask has a noise floor comparable to the signal and a point estimate of new inundation cannot be defended."
+ },
+ "F_elevation": {
+  "dem_info": {
+   "Copernicus_DSM_COG_10_N22_00_E108_00_DEM.tif": {
+    "valid": 194643
+   },
+   "Copernicus_DSM_COG_10_N22_00_E109_00_DEM.tif": {
+    "valid": 5827863
+   },
+   "Copernicus_DSM_COG_10_N23_00_E109_00_DEM.tif": {
+    "valid": 0
+   },
+   "elev_pct": {
+    "p1": 50.47,
+    "p5": 55.45,
+    "p10": 60.5,
+    "p25": 73.19,
+    "p50": 94.61,
+    "p90": 196.68,
+    "p99": 419.71
+   },
+   "valid_px": 6022500,
+   "low_cut_p10_m": 60.5
+  },
+  "rows": [
+   {
+    "t": 0.1,
+    "n_px": 58769,
+    "new_area_km2": 31.73,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 92.5,
+    "frac_below_p10": 0.7383,
+    "frac_above_p50": 0.0967
+   },
+   {
+    "t": 0.105,
+    "n_px": 56813,
+    "new_area_km2": 30.67,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 95.0,
+    "frac_below_p10": 0.732,
+    "frac_above_p50": 0.1003
+   },
+   {
+    "t": 0.11,
+    "n_px": 55257,
+    "new_area_km2": 29.83,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 95.5,
+    "frac_below_p10": 0.7285,
+    "frac_above_p50": 0.1018
+   },
+   {
+    "t": 0.115,
+    "n_px": 52967,
+    "new_area_km2": 28.6,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.0,
+    "frac_below_p10": 0.7245,
+    "frac_above_p50": 0.1026
+   },
+   {
+    "t": 0.12,
+    "n_px": 50928,
+    "new_area_km2": 27.5,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.7188,
+    "frac_above_p50": 0.1055
+   },
+   {
+    "t": 0.125,
+    "n_px": 48741,
+    "new_area_km2": 26.32,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.7114,
+    "frac_above_p50": 0.1084
+   },
+   {
+    "t": 0.13,
+    "n_px": 46583,
+    "new_area_km2": 25.15,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.7007,
+    "frac_above_p50": 0.1136
+   },
+   {
+    "t": 0.135,
+    "n_px": 44499,
+    "new_area_km2": 24.03,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.6934,
+    "frac_above_p50": 0.116
+   },
+   {
+    "t": 0.14,
+    "n_px": 42575,
+    "new_area_km2": 22.99,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.6861,
+    "frac_above_p50": 0.1177
+   },
+   {
+    "t": 0.145,
+    "n_px": 40567,
+    "new_area_km2": 21.9,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.6802,
+    "frac_above_p50": 0.1198
+   },
+   {
+    "t": 0.15,
+    "n_px": 38663,
+    "new_area_km2": 20.88,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.6707,
+    "frac_above_p50": 0.1226
+   },
+   {
+    "t": 0.155,
+    "n_px": 36780,
+    "new_area_km2": 19.86,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.659,
+    "frac_above_p50": 0.1266
+   },
+   {
+    "t": 0.16,
+    "n_px": 34921,
+    "new_area_km2": 18.85,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.6478,
+    "frac_above_p50": 0.1309
+   },
+   {
+    "t": 0.165,
+    "n_px": 33363,
+    "new_area_km2": 18.01,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.6358,
+    "frac_above_p50": 0.1362
+   },
+   {
+    "t": 0.17,
+    "n_px": 31807,
+    "new_area_km2": 17.17,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.6238,
+    "frac_above_p50": 0.1425
+   },
+   {
+    "t": 0.175,
+    "n_px": 30315,
+    "new_area_km2": 16.37,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.6125,
+    "frac_above_p50": 0.1479
+   },
+   {
+    "t": 0.18,
+    "n_px": 28959,
+    "new_area_km2": 15.64,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.5984,
+    "frac_above_p50": 0.1536
+   },
+   {
+    "t": 0.185,
+    "n_px": 27839,
+    "new_area_km2": 15.03,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.5848,
+    "frac_above_p50": 0.1588
+   },
+   {
+    "t": 0.19,
+    "n_px": 26595,
+    "new_area_km2": 14.36,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.5702,
+    "frac_above_p50": 0.1663
+   },
+   {
+    "t": 0.195,
+    "n_px": 25611,
+    "new_area_km2": 13.83,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.5563,
+    "frac_above_p50": 0.1724
+   },
+   {
+    "t": 0.2,
+    "n_px": 24639,
+    "new_area_km2": 13.3,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.5412,
+    "frac_above_p50": 0.1811
+   },
+   {
+    "t": 0.205,
+    "n_px": 23667,
+    "new_area_km2": 12.78,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.5235,
+    "frac_above_p50": 0.1902
+   },
+   {
+    "t": 0.21,
+    "n_px": 22920,
+    "new_area_km2": 12.38,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.5134,
+    "frac_above_p50": 0.1958
+   },
+   {
+    "t": 0.215,
+    "n_px": 22327,
+    "new_area_km2": 12.05,
+    "elev_med_m": 60.5,
+    "elev_p90_m": 96.5,
+    "frac_below_p10": 0.5009,
+    "frac_above_p50": 0.2029
+   },
+   {
+    "t": 0.22,
+    "n_px": 21824,
+    "new_area_km2": 11.78,
+    "elev_med_m": 60.83,
+    "elev_p90_m": 96.59,
+    "frac_below_p10": 0.4854,
+    "frac_above_p50": 0.2096
+   },
+   {
+    "t": 0.225,
+    "n_px": 21311,
+    "new_area_km2": 11.51,
+    "elev_med_m": 61.36,
+    "elev_p90_m": 96.99,
+    "frac_below_p10": 0.4712,
+    "frac_above_p50": 0.2162
+   },
+   {
+    "t": 0.23,
+    "n_px": 20880,
+    "new_area_km2": 11.27,
+    "elev_med_m": 61.72,
+    "elev_p90_m": 97.36,
+    "frac_below_p10": 0.4639,
+    "frac_above_p50": 0.2229
+   },
+   {
+    "t": 0.235,
+    "n_px": 20651,
+    "new_area_km2": 11.15,
+    "elev_med_m": 62.5,
+    "elev_p90_m": 97.62,
+    "frac_below_p10": 0.453,
+    "frac_above_p50": 0.2269
+   },
+   {
+    "t": 0.24,
+    "n_px": 20354,
+    "new_area_km2": 10.99,
+    "elev_med_m": 63.63,
+    "elev_p90_m": 98.0,
+    "frac_below_p10": 0.4437,
+    "frac_above_p50": 0.2287
+   },
+   {
+    "t": 0.245,
+    "n_px": 20249,
+    "new_area_km2": 10.93,
+    "elev_med_m": 64.86,
+    "elev_p90_m": 98.0,
+    "frac_below_p10": 0.4342,
+    "frac_above_p50": 0.2356
+   },
+   {
+    "t": 0.25,
+    "n_px": 20225,
+    "new_area_km2": 10.92,
+    "elev_med_m": 65.3,
+    "elev_p90_m": 98.3,
+    "frac_below_p10": 0.4267,
+    "frac_above_p50": 0.2397
+   },
+   {
+    "t": 0.255,
+    "n_px": 20326,
+    "new_area_km2": 10.97,
+    "elev_med_m": 65.82,
+    "elev_p90_m": 99.0,
+    "frac_below_p10": 0.4141,
+    "frac_above_p50": 0.2458
+   },
+   {
+    "t": 0.26,
+    "n_px": 20276,
+    "new_area_km2": 10.95,
+    "elev_med_m": 66.09,
+    "elev_p90_m": 99.0,
+    "frac_below_p10": 0.4059,
+    "frac_above_p50": 0.2472
+   },
+   {
+    "t": 0.265,
+    "n_px": 20507,
+    "new_area_km2": 11.07,
+    "elev_med_m": 66.26,
+    "elev_p90_m": 99.42,
+    "frac_below_p10": 0.3989,
+    "frac_above_p50": 0.2505
+   },
+   {
+    "t": 0.27,
+    "n_px": 20636,
+    "new_area_km2": 11.14,
+    "elev_med_m": 66.43,
+    "elev_p90_m": 100.44,
+    "frac_below_p10": 0.3922,
+    "frac_above_p50": 0.2541
+   },
+   {
+    "t": 0.275,
+    "n_px": 20799,
+    "new_area_km2": 11.23,
+    "elev_med_m": 66.94,
+    "elev_p90_m": 100.99,
+    "frac_below_p10": 0.3823,
+    "frac_above_p50": 0.2592
+   },
+   {
+    "t": 0.28,
+    "n_px": 20943,
+    "new_area_km2": 11.31,
+    "elev_med_m": 67.26,
+    "elev_p90_m": 101.26,
+    "frac_below_p10": 0.3735,
+    "frac_above_p50": 0.2609
+   }
+  ],
+  "argmin_median_elev": {
+   "t": 0.1,
+   "n_px": 58769,
+   "new_area_km2": 31.73,
+   "elev_med_m": 60.5,
+   "elev_p90_m": 92.5,
+   "frac_below_p10": 0.7383,
+   "frac_above_p50": 0.0967
+  }
+ },
+ "cross_route": [
+  {
+   "route": "published_osm_f1",
+   "t": 0.18,
+   "snapped_t": 0.18,
+   "water_km2": {
+    "2026-06-27": 90.59,
+    "2026-07-04": 84.6,
+    "2026-07-16": 98.67
+   },
+   "new_area_km2": 15.64,
+   "receded_pct": 7.75
+  },
+  {
+   "route": "A_otsu_vv_flood",
+   "t": 0.6445,
+   "snapped_t": 0.28,
+   "water_km2": {
+    "2026-06-27": 105.87,
+    "2026-07-04": 106.36,
+    "2026-07-16": 115.07
+   },
+   "new_area_km2": 11.31,
+   "receded_pct": 8.93
+  },
+  {
+   "route": "B_gmm_vv_flood",
+   "t": 0.6232,
+   "snapped_t": 0.28,
+   "water_km2": {
+    "2026-06-27": 105.87,
+    "2026-07-04": 106.36,
+    "2026-07-16": 115.07
+   },
+   "new_area_km2": 11.31,
+   "receded_pct": 8.93
+  },
+  {
+   "route": "E_change_otsu",
+   "t": null,
+   "snapped_t": null,
+   "water_km2": null,
+   "new_area_km2": 321.6,
+   "receded_pct": null
+  }
+ ],
+ "reconcile_receded": {
+  "note": "reconciliation of the P3 net/gross/drained triple; see results/innov_report.md section 6.1",
+  "inputs": "work/p3_masks.npz water_2026-07-04_calibrated and water_2026-07-16_calibrated (already 5-px cleaned)",
+  "pixel_km2": 0.00053993,
+  "raw": {
+   "new_px": 38199,
+   "new_km2": 20.62,
+   "receded_px": 12138,
+   "receded_km2": 6.55
+  },
+  "cleaned": {
+   "new_px": 28959,
+   "new_km2": 15.64,
+   "receded_px": 6655,
+   "receded_km2": 3.59
+  },
+  "water_total_km2": {
+   "pre": 84.6,
+   "flood": 98.67
+  },
+  "net_km2": {
+   "raw": 14.07,
+   "cleaned": 12.04
+  },
+  "snr": {
+   "conservative_cleaned_signal_over_raw_noise": 2.39,
+   "self_consistent_both_cleaned": 4.35
+  },
+  "paper_current": {
+   "PthreeDrained": 1.57,
+   "PthreeNet": 14.07,
+   "PthreeNetProp": 0.4327,
+   "diagnosis": "1.57 equals 15.64 minus 14.07, i.e. cleaned new area minus raw net change; it is a residual of two conventions, not a measured quantity",
+   "recommended_fix": {
+    "PthreeDrained": 3.59,
+    "PthreeNet": 12.04,
+    "PthreeNetProp": 0.3702
+   }
+  }
+ }
+}

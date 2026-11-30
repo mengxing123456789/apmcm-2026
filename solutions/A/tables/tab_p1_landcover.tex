@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\caption{Problem 1 error stratified by land cover of the pre-event optical patch. The stratum is assigned from the optical bands themselves (rule in the text), because no land-cover product is released with the data. FP/FN is the ratio of false-positive to false-negative pixels over the stratum; $|\mathrm{ARE}|$ is the absolute relative area error per patch.}
+\label{tab:p1lc}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Land cover & $n$ & Share (\%) & Prec. & Rec. & F1 & FP/FN & $|\mathrm{ARE}|$ med.\ (\%) \\
+\midrule
+Water & 8 & 3.1 & 0.774 & 0.933 & 0.846 & 4.05 & 661.2 \\
+Vegetation & 68 & 26.1 & 0.923 & 0.976 & 0.949 & 3.43 & 48.6 \\
+Built / bare & 185 & 70.9 & 0.886 & 0.899 & 0.892 & 1.14 & 10.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

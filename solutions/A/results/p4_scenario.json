@@ -1,0 +1,696 @@
+{
+  "design": {
+    "thresholds": [
+      0.14,
+      0.16,
+      0.18,
+      0.2,
+      0.22
+    ],
+    "baselines": [
+      "pre",
+      "first",
+      "union",
+      "inter"
+    ],
+    "baseline_meaning": {
+      "pre": "flood-dated water not present on 2026-07-04",
+      "first": "flood-dated water not present on 2026-06-27",
+      "union": "water absent from both earlier scenes (strictest)",
+      "inter": "water absent from at least one earlier scene (loosest)"
+    },
+    "n_scenarios": 20,
+    "min_component_px": 5,
+    "note": "Every scenario is recomputed from the raw Sentinel-1 VV scenes with the same de-speckle, normalisation and small-component filter as the published chain, so the scenario grid is exact rather than interpolated from the published sensitivity table."
+  },
+  "layers": {
+    "pop_total": 1024802.0,
+    "built_total_m2": 53765096.0,
+    "road_km_total": 2052.79,
+    "scene_km2": 3251.7,
+    "grid": [
+      59,
+      56
+    ],
+    "cell_km2": 1.0
+  },
+  "radiometry": {
+    "gains": {
+      "2026-07-04": {
+        "gain": 0.98832,
+        "offset": 0.00184,
+        "stable_px": 5299156
+      },
+      "2026-07-16": {
+        "gain": 0.98817,
+        "offset": 0.01658,
+        "stable_px": 5198418
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "t0.14_pre",
+      "threshold": 0.14,
+      "baseline": "pre",
+      "flood_km2": 22.987,
+      "pop": 1785.5,
+      "built_m2": 16381.0,
+      "road_km": 0.0,
+      "cells": 611
+    },
+    {
+      "scenario": "t0.14_first",
+      "threshold": 0.14,
+      "baseline": "first",
+      "flood_km2": 10.966,
+      "pop": 1447.2,
+      "built_m2": 11160.0,
+      "road_km": 0.023,
+      "cells": 595
+    },
+    {
+      "scenario": "t0.14_union",
+      "threshold": 0.14,
+      "baseline": "union",
+      "flood_km2": 6.635,
+      "pop": 1250.7,
+      "built_m2": 9211.0,
+      "road_km": 0.0,
+      "cells": 437
+    },
+    {
+      "scenario": "t0.14_inter",
+      "threshold": 0.14,
+      "baseline": "inter",
+      "flood_km2": 27.434,
+      "pop": 1990.8,
+      "built_m2": 18405.0,
+      "road_km": 0.094,
+      "cells": 702
+    },
+    {
+      "scenario": "t0.16_pre",
+      "threshold": 0.16,
+      "baseline": "pre",
+      "flood_km2": 18.855,
+      "pop": 1795.5,
+      "built_m2": 16294.0,
+      "road_km": 0.0,
+      "cells": 604
+    },
+    {
+      "scenario": "t0.16_first",
+      "threshold": 0.16,
+      "baseline": "first",
+      "flood_km2": 10.52,
+      "pop": 1541.7,
+      "built_m2": 12111.0,
+      "road_km": 0.047,
+      "cells": 588
+    },
+    {
+      "scenario": "t0.16_union",
+      "threshold": 0.16,
+      "baseline": "union",
+      "flood_km2": 6.445,
+      "pop": 1342.3,
+      "built_m2": 9886.0,
+      "road_km": 0.0,
+      "cells": 424
+    },
+    {
+      "scenario": "t0.16_inter",
+      "threshold": 0.16,
+      "baseline": "inter",
+      "flood_km2": 23.021,
+      "pop": 2010.3,
+      "built_m2": 18859.0,
+      "road_km": 0.047,
+      "cells": 699
+    },
+    {
+      "scenario": "t0.18_pre",
+      "threshold": 0.18,
+      "baseline": "pre",
+      "flood_km2": 15.636,
+      "pop": 1905.9,
+      "built_m2": 17780.0,
+      "road_km": 0.047,
+      "cells": 616
+    },
+    {
+      "scenario": "t0.18_first",
+      "threshold": 0.18,
+      "baseline": "first",
+      "flood_km2": 10.347,
+      "pop": 1707.5,
+      "built_m2": 13084.0,
+      "road_km": 0.117,
+      "cells": 594
+    },
+    {
+      "scenario": "t0.18_union",
+      "threshold": 0.18,
+      "baseline": "union",
+      "flood_km2": 6.507,
+      "pop": 1442.4,
+      "built_m2": 10479.0,
+      "road_km": 0.047,
+      "cells": 424
+    },
+    {
+      "scenario": "t0.18_inter",
+      "threshold": 0.18,
+      "baseline": "inter",
+      "flood_km2": 19.586,
+      "pop": 2168.8,
+      "built_m2": 20323.0,
+      "road_km": 0.117,
+      "cells": 713
+    },
+    {
+      "scenario": "t0.20_pre",
+      "threshold": 0.2,
+      "baseline": "pre",
+      "flood_km2": 13.303,
+      "pop": 1910.4,
+      "built_m2": 17609.0,
+      "road_km": 0.164,
+      "cells": 638
+    },
+    {
+      "scenario": "t0.20_first",
+      "threshold": 0.2,
+      "baseline": "first",
+      "flood_km2": 10.41,
+      "pop": 1805.9,
+      "built_m2": 14334.0,
+      "road_km": 0.235,
+      "cells": 617
+    },
+    {
+      "scenario": "t0.20_union",
+      "threshold": 0.2,
+      "baseline": "union",
+      "flood_km2": 6.718,
+      "pop": 1552.9,
+      "built_m2": 11696.0,
+      "road_km": 0.164,
+      "cells": 463
+    },
+    {
+      "scenario": "t0.20_inter",
+      "threshold": 0.2,
+      "baseline": "inter",
+      "flood_km2": 17.096,
+      "pop": 2180.3,
+      "built_m2": 20348.0,
+      "road_km": 0.235,
+      "cells": 734
+    },
+    {
+      "scenario": "t0.22_pre",
+      "threshold": 0.22,
+      "baseline": "pre",
+      "flood_km2": 11.783,
+      "pop": 2021.6,
+      "built_m2": 17810.0,
+      "road_km": 0.328,
+      "cells": 656
+    },
+    {
+      "scenario": "t0.22_first",
+      "threshold": 0.22,
+      "baseline": "first",
+      "flood_km2": 10.654,
+      "pop": 1956.7,
+      "built_m2": 16269.0,
+      "road_km": 0.375,
+      "cells": 650
+    },
+    {
+      "scenario": "t0.22_union",
+      "threshold": 0.22,
+      "baseline": "union",
+      "flood_km2": 6.973,
+      "pop": 1694.4,
+      "built_m2": 12337.0,
+      "road_km": 0.305,
+      "cells": 482
+    },
+    {
+      "scenario": "t0.22_inter",
+      "threshold": 0.22,
+      "baseline": "inter",
+      "flood_km2": 15.565,
+      "pop": 2302.4,
+      "built_m2": 22005.0,
+      "road_km": 0.399,
+      "cells": 772
+    }
+  ],
+  "interval": {
+    "pop_min": 1250.7,
+    "pop_max": 2302.4,
+    "pop_ratio": 1.841,
+    "area_min": 6.445,
+    "area_max": 27.434,
+    "area_ratio": 4.257,
+    "built_min_m2": 9211.0,
+    "built_max_m2": 22005.0,
+    "built_ratio": 2.389
+  },
+  "published_point": {
+    "pop": 1906,
+    "area_km2": 15.64,
+    "source": "results/p4_exposure.json",
+    "note": "the paper reports this single value; it is one cell of the grid above"
+  },
+  "robust_core": {
+    "km2": 4.266,
+    "share_of_union_pct": 12.6,
+    "share_of_mean_scenario_pct": 31.44,
+    "pop": 1054.8,
+    "built_m2": 6315.0,
+    "pop_share_of_union_pct": 34.75,
+    "cells": 280
+  },
+  "core_only_dispatch": {
+    "union_pop": 3034.9,
+    "missed_pop_min": 195.9,
+    "missed_pop_max": 1247.6,
+    "missed_pop_median": 745.9,
+    "missed_share_max": 0.5419,
+    "rows": [
+      {
+        "scenario": "t0.14_pre",
+        "pop": 1785.5,
+        "missed_pop": 730.7,
+        "missed_share": 0.4093
+      },
+      {
+        "scenario": "t0.14_first",
+        "pop": 1447.2,
+        "missed_pop": 392.4,
+        "missed_share": 0.2712
+      },
+      {
+        "scenario": "t0.14_union",
+        "pop": 1250.7,
+        "missed_pop": 195.9,
+        "missed_share": 0.1567
+      },
+      {
+        "scenario": "t0.14_inter",
+        "pop": 1990.8,
+        "missed_pop": 936.0,
+        "missed_share": 0.4702
+      },
+      {
+        "scenario": "t0.16_pre",
+        "pop": 1795.5,
+        "missed_pop": 740.7,
+        "missed_share": 0.4126
+      },
+      {
+        "scenario": "t0.16_first",
+        "pop": 1541.7,
+        "missed_pop": 486.9,
+        "missed_share": 0.3159
+      },
+      {
+        "scenario": "t0.16_union",
+        "pop": 1342.3,
+        "missed_pop": 287.5,
+        "missed_share": 0.2142
+      },
+      {
+        "scenario": "t0.16_inter",
+        "pop": 2010.3,
+        "missed_pop": 955.5,
+        "missed_share": 0.4753
+      },
+      {
+        "scenario": "t0.18_pre",
+        "pop": 1905.9,
+        "missed_pop": 851.1,
+        "missed_share": 0.4466
+      },
+      {
+        "scenario": "t0.18_first",
+        "pop": 1707.5,
+        "missed_pop": 652.7,
+        "missed_share": 0.3823
+      },
+      {
+        "scenario": "t0.18_union",
+        "pop": 1442.4,
+        "missed_pop": 387.6,
+        "missed_share": 0.2688
+      },
+      {
+        "scenario": "t0.18_inter",
+        "pop": 2168.8,
+        "missed_pop": 1114.0,
+        "missed_share": 0.5137
+      },
+      {
+        "scenario": "t0.20_pre",
+        "pop": 1910.4,
+        "missed_pop": 855.6,
+        "missed_share": 0.4479
+      },
+      {
+        "scenario": "t0.20_first",
+        "pop": 1805.9,
+        "missed_pop": 751.1,
+        "missed_share": 0.4159
+      },
+      {
+        "scenario": "t0.20_union",
+        "pop": 1552.9,
+        "missed_pop": 498.1,
+        "missed_share": 0.3208
+      },
+      {
+        "scenario": "t0.20_inter",
+        "pop": 2180.3,
+        "missed_pop": 1125.5,
+        "missed_share": 0.5162
+      },
+      {
+        "scenario": "t0.22_pre",
+        "pop": 2021.6,
+        "missed_pop": 966.8,
+        "missed_share": 0.4783
+      },
+      {
+        "scenario": "t0.22_first",
+        "pop": 1956.7,
+        "missed_pop": 901.9,
+        "missed_share": 0.461
+      },
+      {
+        "scenario": "t0.22_union",
+        "pop": 1694.4,
+        "missed_pop": 639.6,
+        "missed_share": 0.3775
+      },
+      {
+        "scenario": "t0.22_inter",
+        "pop": 2302.4,
+        "missed_pop": 1247.6,
+        "missed_share": 0.5419
+      }
+    ]
+  },
+  "grid_core": {
+    "n_scenarios": 20,
+    "cells_core": 297,
+    "cells_any": 900,
+    "core_share_pct": 33.0,
+    "pop_in_core_cells": 90974.7,
+    "pop_in_any_cells": 259020.0,
+    "pop_core_share_pct": 35.12,
+    "stability_sweep": [
+      {
+        "min_area_km2": 0.0,
+        "cells": 297,
+        "share_of_any_pct": 33.0,
+        "pop": 90974.7,
+        "pop_share_of_any_pct": 35.12,
+        "built_m2": 4954337.0
+      },
+      {
+        "min_area_km2": 0.05,
+        "cells": 22,
+        "share_of_any_pct": 2.44,
+        "pop": 7086.4,
+        "pop_share_of_any_pct": 2.74,
+        "built_m2": 363034.0
+      },
+      {
+        "min_area_km2": 0.1,
+        "cells": 8,
+        "share_of_any_pct": 0.89,
+        "pop": 3991.9,
+        "pop_share_of_any_pct": 1.54,
+        "built_m2": 169719.0
+      },
+      {
+        "min_area_km2": 0.2,
+        "cells": 1,
+        "share_of_any_pct": 0.11,
+        "pop": 821.0,
+        "pop_share_of_any_pct": 0.32,
+        "built_m2": 7986.0
+      },
+      {
+        "min_area_km2": 0.3,
+        "cells": 0,
+        "share_of_any_pct": 0.0,
+        "pop": 0.0,
+        "pop_share_of_any_pct": 0.0,
+        "built_m2": 0.0
+      },
+      {
+        "min_area_km2": 0.5,
+        "cells": 0,
+        "share_of_any_pct": 0.0,
+        "pop": 0.0,
+        "pop_share_of_any_pct": 0.0,
+        "built_m2": 0.0
+      },
+      {
+        "min_area_km2": 0.75,
+        "cells": 0,
+        "share_of_any_pct": 0.0,
+        "pop": 0.0,
+        "pop_share_of_any_pct": 0.0,
+        "built_m2": 0.0
+      }
+    ],
+    "note": "decision-unit view. cells_core = the 1-km cell is touched by the flood in every one of the scenarios. stability_sweep then requires at least min_area_km2 of the cell to be flooded in every scenario, which removes cells that one scenario merely clips at the edge."
+  },
+  "fragile_cells": {
+    "cells": 5,
+    "pop": 806.1,
+    "pop_share_of_any_pct": 0.31,
+    "built_m2": 51024.0,
+    "mean_area_min_km2": 0.0,
+    "note": "cells flooded by exactly one of the scenarios; the exposure there is not reproducible"
+  },
+  "scenario_count_sweep": [
+    {
+      "min_scenarios": 1,
+      "cells": 900,
+      "pop": 259020.0,
+      "pop_share_pct": 100.0,
+      "built_m2": 13992438.0,
+      "mean_area_min_km2": 0.006
+    },
+    {
+      "min_scenarios": 2,
+      "cells": 895,
+      "pop": 258213.9,
+      "pop_share_pct": 99.69,
+      "built_m2": 13941414.0,
+      "mean_area_min_km2": 0.006
+    },
+    {
+      "min_scenarios": 3,
+      "cells": 836,
+      "pop": 242075.0,
+      "pop_share_pct": 93.46,
+      "built_m2": 12851352.0,
+      "mean_area_min_km2": 0.006
+    },
+    {
+      "min_scenarios": 4,
+      "cells": 831,
+      "pop": 240769.7,
+      "pop_share_pct": 92.95,
+      "built_m2": 12788067.0,
+      "mean_area_min_km2": 0.006
+    },
+    {
+      "min_scenarios": 5,
+      "cells": 752,
+      "pop": 214514.8,
+      "pop_share_pct": 82.82,
+      "built_m2": 11082040.0,
+      "mean_area_min_km2": 0.007
+    },
+    {
+      "min_scenarios": 6,
+      "cells": 742,
+      "pop": 211842.3,
+      "pop_share_pct": 81.79,
+      "built_m2": 10919152.0,
+      "mean_area_min_km2": 0.007
+    },
+    {
+      "min_scenarios": 7,
+      "cells": 708,
+      "pop": 206467.8,
+      "pop_share_pct": 79.71,
+      "built_m2": 10727406.0,
+      "mean_area_min_km2": 0.007
+    },
+    {
+      "min_scenarios": 8,
+      "cells": 697,
+      "pop": 202611.0,
+      "pop_share_pct": 78.22,
+      "built_m2": 10501060.0,
+      "mean_area_min_km2": 0.007
+    },
+    {
+      "min_scenarios": 9,
+      "cells": 636,
+      "pop": 186267.8,
+      "pop_share_pct": 71.91,
+      "built_m2": 9669481.0,
+      "mean_area_min_km2": 0.008
+    },
+    {
+      "min_scenarios": 10,
+      "cells": 629,
+      "pop": 185714.9,
+      "pop_share_pct": 71.7,
+      "built_m2": 9647141.0,
+      "mean_area_min_km2": 0.008
+    },
+    {
+      "min_scenarios": 11,
+      "cells": 569,
+      "pop": 168872.3,
+      "pop_share_pct": 65.2,
+      "built_m2": 8854726.0,
+      "mean_area_min_km2": 0.009
+    },
+    {
+      "min_scenarios": 12,
+      "cells": 553,
+      "pop": 165035.0,
+      "pop_share_pct": 63.72,
+      "built_m2": 8743095.0,
+      "mean_area_min_km2": 0.009
+    },
+    {
+      "min_scenarios": 13,
+      "cells": 505,
+      "pop": 144126.4,
+      "pop_share_pct": 55.64,
+      "built_m2": 7670029.0,
+      "mean_area_min_km2": 0.01
+    },
+    {
+      "min_scenarios": 14,
+      "cells": 490,
+      "pop": 139260.5,
+      "pop_share_pct": 53.76,
+      "built_m2": 7395870.0,
+      "mean_area_min_km2": 0.01
+    },
+    {
+      "min_scenarios": 15,
+      "cells": 460,
+      "pop": 130142.3,
+      "pop_share_pct": 50.24,
+      "built_m2": 6965722.0,
+      "mean_area_min_km2": 0.011
+    },
+    {
+      "min_scenarios": 16,
+      "cells": 433,
+      "pop": 121161.6,
+      "pop_share_pct": 46.78,
+      "built_m2": 6460848.0,
+      "mean_area_min_km2": 0.011
+    },
+    {
+      "min_scenarios": 17,
+      "cells": 391,
+      "pop": 110656.7,
+      "pop_share_pct": 42.72,
+      "built_m2": 5887916.0,
+      "mean_area_min_km2": 0.013
+    },
+    {
+      "min_scenarios": 18,
+      "cells": 369,
+      "pop": 107646.6,
+      "pop_share_pct": 41.56,
+      "built_m2": 5743104.0,
+      "mean_area_min_km2": 0.013
+    },
+    {
+      "min_scenarios": 19,
+      "cells": 326,
+      "pop": 97612.5,
+      "pop_share_pct": 37.69,
+      "built_m2": 5260010.0,
+      "mean_area_min_km2": 0.015
+    },
+    {
+      "min_scenarios": 20,
+      "cells": 297,
+      "pop": 90974.7,
+      "pop_share_pct": 35.12,
+      "built_m2": 4954337.0,
+      "mean_area_min_km2": 0.017
+    }
+  ],
+  "cell_exposure_spread": {
+    "rows": [
+      {
+        "max_ratio": 1.05,
+        "cells": 5,
+        "share_of_any_pct": 0.56,
+        "pop_median_sum": 15.3,
+        "pop_max_sum": 15.3
+      },
+      {
+        "max_ratio": 1.2,
+        "cells": 12,
+        "share_of_any_pct": 1.33,
+        "pop_median_sum": 327.7,
+        "pop_max_sum": 354.3
+      },
+      {
+        "max_ratio": 1.5,
+        "cells": 25,
+        "share_of_any_pct": 2.78,
+        "pop_median_sum": 996.7,
+        "pop_max_sum": 1086.3
+      },
+      {
+        "max_ratio": 2.0,
+        "cells": 32,
+        "share_of_any_pct": 3.56,
+        "pop_median_sum": 1161.4,
+        "pop_max_sum": 1292.0
+      },
+      {
+        "max_ratio": 3.0,
+        "cells": 41,
+        "share_of_any_pct": 4.56,
+        "pop_median_sum": 1329.8,
+        "pop_max_sum": 1538.4
+      },
+      {
+        "max_ratio": "inf",
+        "cells": 900,
+        "share_of_any_pct": 100.0,
+        "pop_median_sum": 1679.2,
+        "pop_max_sum": 2784.8
+      }
+    ],
+    "pop_any_max_sum": 2784.8,
+    "pop_any_median_sum": 1679.2,
+    "median_ratio_where_any": 1.496,
+    "note": "per-cell exposure across the 20 scenarios. max_ratio = max/min of the exposed population of a cell; cells whose min is below 1 person are counted as inf."
+  }
+}

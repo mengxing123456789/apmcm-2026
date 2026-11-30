@@ -1,0 +1,79 @@
+[
+ {
+  "figure": "fig01_missingness.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig02_descriptives.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig03_classifier.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig04_importance.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig05_decay.png",
+  "status": "FAIL",
+  "worst": "All text in the figure falls below the ~6 pt readability threshold once scaled to the 415 pt column width, so the figure needs to be regenerated at the target size with larger fonts.",
+  "defects": [
+   {
+    "kind": "tiny_text",
+    "where": "tick labels, axis titles ('Distance (m)', 'Fidelity F') and legend entries all scale to roughly 5 pt when the figure is reduced to 415 pt width"
+   }
+  ]
+ },
+ {
+  "figure": "fig06_thresholds.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig07_model_comparison.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig08_physical.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig09_response.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig10_group_size.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig11_combinations.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ },
+ {
+  "figure": "fig13_index.png",
+  "status": "PASS",
+  "worst": "none",
+  "defects": []
+ }
+]

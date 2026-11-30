@@ -1,0 +1,239 @@
+{
+  "source": "Supplementary5 audio recordings (3 WAV)",
+  "data_dir": "<workspace>\\2026apmcm官方文件\\2026 APMCM Problems\\2026 APMCM Problem C\\date",
+  "n_wav": 3,
+  "method": {
+    "f0": "harmonic product spectrum on the most energetic 4096-sample block, 80-500 Hz",
+    "harmonics": "Welch long-term spectrum, peaks within 12 Hz of an integer multiple of f0",
+    "band": "welch PSD, -3 dB edges around the spectral peak, 40-6000 Hz",
+    "am": "squared envelope decimated to 2 kHz; Welch PSD searched over 8-70 Hz (a 1-150 Hz search returns 1-1.7 Hz DC leakage and is not used); cross-checked by the autocorrelation of the 8-70 Hz band-limited envelope",
+    "noise": "RMS of the quietest 20 % of 20 ms frames, relative to the peak"
+  },
+  "calls": {
+    "flat": {
+      "file": "Supplementary5_Audio_recordings_of_African_penguins’_sea-surfacecalls_flat.wav",
+      "fs": 12000,
+      "n_samples": 14535,
+      "dur_s": 1.2112,
+      "peak_dbfs": -21.64,
+      "rms_dbfs": -33.89,
+      "rms_rel_peak_db": -12.25,
+      "f0_hz": 326.0,
+      "harmonics_hz": [
+        978.52,
+        325.2,
+        1303.71,
+        1630.37,
+        651.86
+      ],
+      "harmonics_rel_db": [
+        0.0,
+        -5.63,
+        -9.15,
+        -15.92,
+        -16.43
+      ],
+      "harmonics_h": [
+        3,
+        1,
+        4,
+        5,
+        2
+      ],
+      "band_lo_hz": 966.8,
+      "band_hi_hz": 988.0,
+      "bw_3db_hz": 21.2,
+      "f_peak_hz": 977.1,
+      "noise_rms_rel_peak_db": -25.14,
+      "am_hz": 8.06,
+      "am_hz_ac": 9.9,
+      "am_prominence": 12.85,
+      "am_lines_hz": [
+        8.06,
+        8.3,
+        8.54
+      ],
+      "am_depth": 0.553,
+      "am_peak_share": 0.0405,
+      "am_band_lo_hz": 580.1,
+      "am_band_hi_hz": 1482.1,
+      "synth_harmonics": [
+        {
+          "hz": 978.52,
+          "rel_db": 0.0,
+          "amp_rel": 1.0
+        },
+        {
+          "hz": 325.2,
+          "rel_db": -5.63,
+          "amp_rel": 0.523
+        },
+        {
+          "hz": 1303.71,
+          "rel_db": -9.15,
+          "amp_rel": 0.34874
+        },
+        {
+          "hz": 1630.37,
+          "rel_db": -15.92,
+          "amp_rel": 0.15996
+        },
+        {
+          "hz": 651.86,
+          "rel_db": -16.43,
+          "amp_rel": 0.15083
+        }
+      ]
+    },
+    "mod": {
+      "file": "Supplementary5_Audio_recordings_of_African_penguins’_sea-surfacecalls_modulated.wav",
+      "fs": 12000,
+      "n_samples": 12000,
+      "dur_s": 1.0,
+      "peak_dbfs": -19.16,
+      "rms_dbfs": -31.81,
+      "rms_rel_peak_db": -12.66,
+      "f0_hz": 261.75,
+      "harmonics_hz": [
+        260.01,
+        793.21,
+        776.37,
+        1051.03,
+        1310.3,
+        533.94
+      ],
+      "harmonics_rel_db": [
+        0.0,
+        -0.07,
+        -2.94,
+        -4.34,
+        -8.34,
+        -9.22
+      ],
+      "harmonics_h": [
+        1,
+        3,
+        3,
+        4,
+        5,
+        2
+      ],
+      "band_lo_hz": 246.1,
+      "band_hi_hz": 826.9,
+      "bw_3db_hz": 580.8,
+      "f_peak_hz": 258.5,
+      "noise_rms_rel_peak_db": -23.17,
+      "am_hz": 11.23,
+      "am_hz_ac": 10.99,
+      "am_prominence": 10.19,
+      "am_lines_hz": [
+        10.99,
+        11.23,
+        11.47
+      ],
+      "am_depth": 0.568,
+      "am_peak_share": 0.0171,
+      "am_band_lo_hz": 147.7,
+      "am_band_hi_hz": 1240.4,
+      "synth_harmonics": [
+        {
+          "hz": 260.01,
+          "rel_db": 0.0,
+          "amp_rel": 1.0
+        },
+        {
+          "hz": 793.21,
+          "rel_db": -0.07,
+          "amp_rel": 0.99197
+        },
+        {
+          "hz": 776.37,
+          "rel_db": -2.94,
+          "amp_rel": 0.71285
+        },
+        {
+          "hz": 1051.03,
+          "rel_db": -4.34,
+          "amp_rel": 0.60674
+        },
+        {
+          "hz": 1310.3,
+          "rel_db": -8.34,
+          "amp_rel": 0.38282
+        },
+        {
+          "hz": 533.94,
+          "rel_db": -9.22,
+          "amp_rel": 0.34594
+        }
+      ]
+    },
+    "tv": {
+      "file": "Supplementary5_Audio_recordings_of_African_penguins’_sea-surfacecalls_two-voice.wav",
+      "fs": 12000,
+      "n_samples": 12000,
+      "dur_s": 1.0,
+      "peak_dbfs": -17.33,
+      "rms_dbfs": -29.19,
+      "rms_rel_peak_db": -11.86,
+      "f0_hz": 281.75,
+      "harmonics_hz": [
+        845.21,
+        281.25,
+        1125.0,
+        564.7
+      ],
+      "harmonics_rel_db": [
+        0.0,
+        -0.81,
+        -6.94,
+        -9.7
+      ],
+      "harmonics_h": [
+        3,
+        1,
+        4,
+        2
+      ],
+      "band_lo_hz": 273.9,
+      "band_hi_hz": 963.1,
+      "bw_3db_hz": 689.2,
+      "f_peak_hz": 847.4,
+      "noise_rms_rel_peak_db": -26.79,
+      "am_hz": 64.21,
+      "am_hz_ac": 33.33,
+      "am_prominence": 24.59,
+      "am_lines_hz": [
+        63.96,
+        64.21,
+        64.45
+      ],
+      "am_depth": 0.539,
+      "am_peak_share": 0.0216,
+      "am_band_lo_hz": 164.4,
+      "am_band_hi_hz": 1444.7,
+      "synth_harmonics": [
+        {
+          "hz": 845.21,
+          "rel_db": 0.0,
+          "amp_rel": 1.0
+        },
+        {
+          "hz": 281.25,
+          "rel_db": -0.81,
+          "amp_rel": 0.91096
+        },
+        {
+          "hz": 1125.0,
+          "rel_db": -6.94,
+          "amp_rel": 0.44978
+        },
+        {
+          "hz": 564.7,
+          "rel_db": -9.7,
+          "amp_rel": 0.32734
+        }
+      ]
+    }
+  }
+}

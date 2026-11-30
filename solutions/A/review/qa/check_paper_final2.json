@@ -1,0 +1,497 @@
+{
+ "metrics": {
+  "pages": 40,
+  "body_pages": 25,
+  "submitted": 27,
+  "front_pages": 2,
+  "appendix_pages": 0,
+  "body_nos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "abstract_words": 449,
+  "body_words": 8493,
+  "distinct_numbers": 552,
+  "cjk_body": 0,
+  "cjk_all": 0,
+  "figures": 13,
+  "tables": 23,
+  "references": 13,
+  "equations": 15,
+  "listings": 2,
+  "font_sizes": {
+   "10.5": 45661,
+   "9.0": 10192,
+   "7.0": 813,
+   "12.0": 735,
+   "8.5": 479,
+   "7.5": 390,
+   "15.0": 373,
+   "7.2": 331,
+   "6.5": 264,
+   "9.2": 25,
+   "6.0": 23,
+   "8.0": 20,
+   "7.6": 14,
+   "5.3": 9,
+   "5.0": 3
+  },
+  "page_table": [
+   {
+    "i": 1,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nTeam Number:\napmcm00000000\nProblem Chosen:\nA\n2026 APMCM summary sheet\nFlood response needs a traceable path from satellite pixels to siting decisions. We build and validate\nthat path for the 2026 APMCM Problem A, with every reported number tied to a released result file.\nFor Problem 1, a one-channel SAR encoder and a six-channel optical encoder exchange infor-\nmation through bidirectional cross-attention at three scales. Ten spatial blocks, not random patches,\ndefine the split: 739 patches train and 261 from two held-out blocks validate. A six-member en-\nsemble reaches an aggregate IoU of 0.8413 and a Brier score of 0.0186, against 0.5681 for SAR\nalone and 0.3642 for optical alone. It gains 0.42 points over the best single checkpoint; individual\ncheckpoints span 4.11 points, while the three architecture means differ by 0.77 points, so we claim",
+    "head_text": "Team # apmcm00000000\nTeam Number:\napmcm00000000\nProblem Chosen:\nA\n2026 APMCM summary sheet\nFlood response needs a traceable path from satellite pixels to siting decisions. We build and validate\nthat path for the 2026 APMCM Problem A, with every reported number tied to a released result file."
+   },
+   {
+    "i": 2,
+    "page_no": null,
+    "page_of": null,
+    "team": false,
+    "first_line": "Contents",
+    "text_head": "Contents\n1\nIntroduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\n2\nProblem Analysis and Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n2\n3\nAssumptions and Notation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n3\n4\nProblem 1: Dual-Branch Flood Recognition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n5\n5",
+    "head_text": "Contents\n1\nIntroduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\n2\nProblem Analysis and Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n2\n3"
+   },
+   {
+    "i": 3,
+    "page_no": 1,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 1 of 25\nI. Introduction\n1 . 1 Background\nFloods are the most frequent natural hazard in China and account for the largest share of\ndisaster-related economic loss. Satellite synthetic aperture radar (SAR) is the workhorse of flood\nmapping because it observes the ground through cloud and at night. Sentinel-1 C-band imagery,\nin particular, provides a 12-day revisit and global coverage. The physical signal is simple: open\nwater acts as a specular reflector, so calm water returns little backscatter and appears dark in VV\nand VH polarisations. Operational mapping, however, is not simple. Urban surfaces also return low\nbackscatter when geometry directs energy away from the sensor; wet soil, shadow and radar layover\nconfuse the boundary; and a single threshold cannot separate permanent water from a transient flood\nincrement.\nOptical imagery supplies complementary evidence. Pre-event Sentinel-2 bands delineate per-",
+    "head_text": "Team # apmcm00000000\nPage 1 of 25\nI. Introduction\n1 . 1 Background\nFloods are the most frequent natural hazard in China and account for the largest share of\ndisaster-related economic loss. Satellite synthetic aperture radar (SAR) is the workhorse of flood\nmapping because it observes the ground through cloud and at night. Sentinel-1 C-band imagery,\nin particular, provides a 12-day revisit and global coverage. The physical signal is simple: open"
+   },
+   {
+    "i": 4,
+    "page_no": 2,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 2 of 25\nwhich produce per-pixel variance that is rarely propagated downstream.\nFacility location under uncertainty is classical: the p-median minimises demand-weighted dis-\ntance and is solvable by mixed-integer programming at this scale. Equity enters through a second\nobjective, because a total-distance optimum can leave a remote district with long travel times, and\nrobust optimization replaces the point demand estimate with scenarios at a small expected cost.\n1 . 3 Contributions\nThis paper makes four contributions. (i) A strictly spatial block protocol (ten blocks; 739 train-\ning and 261 held-out patches) under which a dual-branch cross-attention design is compared with\nfour ablations; the architecture-family spread is smaller than the ensemble gain. (ii) A cost-sensitive\ndynamic-programming grading rule that replaces arbitrary quantiles with an explicit asymmetric\nloss, with a Monte Carlo report including the probability that a grade disappears. (iii) A Hengzhou\ntransfer pipeline that tests radiometric comparability before calibrating the water threshold against",
+    "head_text": "Team # apmcm00000000\nPage 2 of 25\nwhich produce per-pixel variance that is rarely propagated downstream.\nFacility location under uncertainty is classical: the p-median minimises demand-weighted dis-\ntance and is solvable by mixed-integer programming at this scale. Equity enters through a second\nobjective, because a total-distance optimum can leave a remote district with long travel times, and\nrobust optimization replaces the point demand estimate with scenarios at a small expected cost.\n1 . 3 Contributions"
+   },
+   {
+    "i": 5,
+    "page_no": 3,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 3 of 25\n0\n5\n10\n15\n20\n0\n10\n20\n30\nPatch row\n(a) Spatial block split\n10−4",
+    "head_text": "Team # apmcm00000000\nPage 3 of 25\n0\n5\n10\n15\n20\n0"
+   },
+   {
+    "i": 6,
+    "page_no": 4,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 4 of 25\n300\n320\n340\nEasting (km)\n2500\n2520\nNorthing (km)\n2026-06-27\n300\n320\n340\nEasting (km)",
+    "head_text": "Team # apmcm00000000\nPage 4 of 25\n300\n320\n340\nEasting (km)\n2500\n2520"
+   },
+   {
+    "i": 7,
+    "page_no": 5,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 5 of 25\nTable 1\nPrincipal notation.\nSymbol\nMeaning\npi\npredicted flood probability at pixel i\nσi\npredictive standard deviation at pixel i\nSi\ncomposite intensity score at pixel i\nTi\nterrain susceptibility factor at pixel i",
+    "head_text": "Team # apmcm00000000\nPage 5 of 25\nTable 1\nPrincipal notation.\nSymbol\nMeaning\npi\npredicted flood probability at pixel i"
+   },
+   {
+    "i": 8,
+    "page_no": 6,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 6 of 25\nSAR VV (1 ch)\nOptical B/G/R/NIR\n+ NDWI + NDVI\nSAR encoder\n4 scales\nOptical encoder\n4 scales\nCross-attention\n(3 scales)\nFusion\n+ decoder\nDropout 0.2",
+    "head_text": "Team # apmcm00000000\nPage 6 of 25\nSAR VV (1 ch)\nOptical B/G/R/NIR\n+ NDWI + NDVI\nSAR encoder\n4 scales\nOptical encoder"
+   },
+   {
+    "i": 9,
+    "page_no": 7,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 7 of 25\n0\n10\n20\n30\nEpoch\n0.2\n0.4\n0.6\n0.8\nValidation IoU\n(a) Validation IoU\n0",
+    "head_text": "Team # apmcm00000000\nPage 7 of 25\n0\n10\n20\n30\nEpoch\n0.2"
+   },
+   {
+    "i": 10,
+    "page_no": 8,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 8 of 25\nEF-7ch\nSAR\nOptical\nDual-C\nDual-X\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nAggregate IoU",
+    "head_text": "Team # apmcm00000000\nPage 8 of 25\nEF-7ch\nSAR\nOptical\nDual-C\nDual-X\n0.0"
+   },
+   {
+    "i": 11,
+    "page_no": 9,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 9 of 25\nP1375\nSAR VV\nReference\nPrediction\nUncertainty\nError\nP1006\nP1374\nP1090\nFigure 6 Qualitative validation examples, ordered from high to low reference water fraction (0.69, 0.45, 0.15,\n0.02). Columns are SAR VV, reference label, predicted probability, MC-dropout standard deviation\nand the error map: white is correct, the dark hatched region is a false negative and the light hatched",
+    "head_text": "Team # apmcm00000000\nPage 9 of 25\nP1375\nSAR VV\nReference\nPrediction\nUncertainty\nError"
+   },
+   {
+    "i": 12,
+    "page_no": 10,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 10 of 25\nTable 4\nProblem 1 area-error decomposition by true positive-rate bucket (cross-attention model, seed 2026).\nAll error columns are percentages of the true area; the mean is signed.\nPositive rate\nn\nMean IoU\nMedian |ARE| (%)\np90 |ARE| (%)\nMean signed error (%)\n0–1%\n58\n0.1670",
+    "head_text": "Team # apmcm00000000\nPage 10 of 25\nTable 4\nProblem 1 area-error decomposition by true positive-rate bucket (cross-attention model, seed 2026).\nAll error columns are percentages of the true area; the mean is signed.\nPositive rate\nn\nMean IoU"
+   },
+   {
+    "i": 13,
+    "page_no": 11,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 11 of 25\n0.8422, hysteresis with a weak threshold of 0.5 and a strong threshold of 0.8 gives 0.8438 with a\nmean area error of 192.7 percent, and the best uncertainty-adaptive rule gives 0.8422, which is only\n0.05 thousandths of a point above the global rule. The adaptive rule fails for a measurable reason:\nacross the 261 validation patches the per-image mean posterior standard deviation runs from 0.0031\nto 0.0102. Those values are roughly ninety times smaller than the threshold they are supposed to\nmodulate, so a rule of the form tk = t0 + b (uk −median u) shifts the decision boundary by less\nthan 0.02 in probability whatever the sign of b: the whole family is a no-op on this data. Every\noperating point was chosen and scored on the same 261 patches, so a nested split would lower all\nthree numbers together. We report it as a negative result; the argument extends to any rule keyed on\nposterior variance.\nThird, area can be estimated from the probability map, but the gain sits only in the tail of the\nerror distribution. Calibrating ˆA = a + b ∑",
+    "head_text": "Team # apmcm00000000\nPage 11 of 25\n0.8422, hysteresis with a weak threshold of 0.5 and a strong threshold of 0.8 gives 0.8438 with a\nmean area error of 192.7 percent, and the best uncertainty-adaptive rule gives 0.8422, which is only\n0.05 thousandths of a point above the global rule. The adaptive rule fails for a measurable reason:\nacross the 261 validation patches the per-image mean posterior standard deviation runs from 0.0031\nto 0.0102. Those values are roughly ninety times smaller than the threshold they are supposed to\nmodulate, so a rule of the form tk = t0 + b (uk −median u) shifts the decision boundary by less"
+   },
+   {
+    "i": 14,
+    "page_no": 12,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 12 of 25\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nMean predicted probability\n0.0\n0.2\n0.4\n0.6\n0.8",
+    "head_text": "Team # apmcm00000000\nPage 12 of 25\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0"
+   },
+   {
+    "i": 15,
+    "page_no": 13,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 13 of 25\nTable 6\nThe same cost-sensitive grading rule applied to three probability fields. Flips are measured against\nthe fused grading on flooded pixels.\nProbability field\nTotal area (km2)\nGrade-3/4 share (%)\nFlips vs fusion (%)\nSAR only\n150.99\n0.00\n69.1\nOptical only",
+    "head_text": "Team # apmcm00000000\nPage 13 of 25\nTable 6\nThe same cost-sensitive grading rule applied to three probability fields. Flips are measured against\nthe fused grading on flooded pixels.\nProbability field\nTotal area (km2)\nGrade-3/4 share (%)"
+   },
+   {
+    "i": 16,
+    "page_no": 14,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 14 of 25\n5 . 4 Results\nThe optimal thresholds are 0.5000, 0.7200, 0.8281 and 0.8544 on the composite score. They\nare score thresholds, not the area or area-share thresholds the problem asks for, so the areas they\nimply are reported below. The map covers the 261 held-out patches, 1355.5 km2 (5.193 km2 each);\nthis is deliberately not the 3,251.70 km2 of Problem 3, which uses different scenes, and mixing the\ndenominators would make the shares look smaller than they are. Within this footprint the grades\noccupy 59.82, 29.06, 17.77 and 15.77 km2 (4.41, 2.14, 1.31 and 1.16 percent). The extremely strong\nclass is small but concentrated in the lowest parts of the river corridor, exactly where the terrain factor\nis highest.\nThe four score cuts give cumulative areas of 122.43, 62.61, 33.55 and 15.77 km2; the graded\ntotal, 122.43, is 35.6 percent below the 190.05 km2 of true water (Appendix 13 . 12). This is a known\ndownward bias of score-threshold grading; we report it rather than hiding it.",
+    "head_text": "Team # apmcm00000000\nPage 14 of 25\n5 . 4 Results\nThe optimal thresholds are 0.5000, 0.7200, 0.8281 and 0.8544 on the composite score. They\nare score thresholds, not the area or area-share thresholds the problem asks for, so the areas they\nimply are reported below. The map covers the 261 held-out patches, 1355.5 km2 (5.193 km2 each);\nthis is deliberately not the 3,251.70 km2 of Problem 3, which uses different scenes, and mixing the\ndenominators would make the shares look smaller than they are. Within this footprint the grades"
+   },
+   {
+    "i": 17,
+    "page_no": 15,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 15 of 25\npatch columns 0-99\npatch rows 0-4860\n(a) Cost-optimal grade (held-out patches)\n0.0\n0.5\n1.0\nCV\n0.19\n0.61\n0.69\n1.05\n(b) Area uncertainty by grade",
+    "head_text": "Team # apmcm00000000\nPage 15 of 25\npatch columns 0-99\npatch rows 0-4860\n(a) Cost-optimal grade (held-out patches)\n0.0\n0.5\n1.0"
+   },
+   {
+    "i": 18,
+    "page_no": 16,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 16 of 25\n6 . 3 Processing Chain\nThe final chain is: read VV, apply a 3×3 median filter to suppress speckle, map the 4 July and\n16 July quantiles onto the 27 June reference, threshold VV at 0.18, remove connected components\nsmaller than five pixels, and subtract the 4 July water mask from the 16 July mask. The 4 July scene\nis the primary baseline because it is the closest pre-event acquisition, two days before the flood peak.\nThe 27 June scene, the intersection and the union of the two pre-event masks are used as alternative\ndefinitions in the sensitivity analysis.\n6 . 4 Results\nThe 4 July water area is 84.60 km2 and the 16 July water area is 98.67 km2 on the raw masks.\nThe gross new inundation is 20.62 km2, the receded area is 6.55 km2, and the raw net increase is\n14.07 km2; the three close arithmetically, 84.60+20.62−6.55 = 98.67. The five-pixel rule removes\n24.19 percent of new and 45.2 percent of receded pixels, leaving 15.64 km2 cleaned gross and 3.59",
+    "head_text": "Team # apmcm00000000\nPage 16 of 25\n6 . 3 Processing Chain\nThe final chain is: read VV, apply a 3×3 median filter to suppress speckle, map the 4 July and\n16 July quantiles onto the 27 June reference, threshold VV at 0.18, remove connected components\nsmaller than five pixels, and subtract the 4 July water mask from the 16 July mask. The 4 July scene\nis the primary baseline because it is the closest pre-event acquisition, two days before the flood peak.\nThe 27 June scene, the intersection and the union of the two pre-event masks are used as alternative"
+   },
+   {
+    "i": 19,
+    "page_no": 17,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 17 of 25\nWater 2026-06-27\nWater 2026-07-04\nWater 2026-07-16\nNew water (black) vs 4 July (grey)\nFigure 9 Hengzhou water maps (central sub-area). Panels show the 27 June, 4 July and 16 July water masks.\nThe fourth panel shows the new inundation in black over the 4 July water mask in grey; the new\nmask is dilated by one pixel for display only.\n0.150\n0.175\n0.200\nVV threshold\n12.5",
+    "head_text": "Team # apmcm00000000\nPage 17 of 25\nWater 2026-06-27\nWater 2026-07-04\nWater 2026-07-16\nNew water (black) vs 4 July (grey)\nFigure 9 Hengzhou water maps (central sub-area). Panels show the 27 June, 4 July and 16 July water masks.\nThe fourth panel shows the new inundation in black over the 4 July water mask in grey; the new"
+   },
+   {
+    "i": 20,
+    "page_no": 18,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 18 of 25\nThree limitations must be stated plainly. The F1 of 0.7307 is water-mask accuracy, not flood-\nincrement accuracy, because Hengzhou has no flood ground truth. The five-pixel cleaning rule is the\nlargest discretionary choice: it removes a quarter of the raw increment pixels, all small speckle, and\na stricter 20-pixel rule lowers the estimate from 15.64 to 10.54 km2, a 32.6 percent reduction rather\nthan a halving. The scenes are stretched products with identical bands, so their absolute values are\nnot physical backscatter and cannot be compared with thresholds published for true gamma0 data.\nA fourth limitation is structural. The three baselines answer three different questions: 27 June\nmeasures the whole monsoon season, 4 July the immediate pre-flood change, and the union of both\npre-event masks only water new relative to both. None is wrong, and none can be chosen without\nan external flood chronology the public data do not provide. We report 4 July as the operational\nestimate and the envelope as the uncertainty a user carries into Problem 4; any recommendation that\ndepends on the upper bound is a precautionary scenario, not a forecast.",
+    "head_text": "Team # apmcm00000000\nPage 18 of 25\nThree limitations must be stated plainly. The F1 of 0.7307 is water-mask accuracy, not flood-\nincrement accuracy, because Hengzhou has no flood ground truth. The five-pixel cleaning rule is the\nlargest discretionary choice: it removes a quarter of the raw increment pixels, all small speckle, and\na stricter 20-pixel rule lowers the estimate from 15.64 to 10.54 km2, a 32.6 percent reduction rather\nthan a halving. The scenes are stretched products with identical bands, so their absolute values are\nnot physical backscatter and cannot be compared with thresholds published for true gamma0 data."
+   },
+   {
+    "i": 21,
+    "page_no": 19,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 19 of 25\ncomponents:\nEc = 0.35 ˜Pc + 0.25 ˜Bc + 0.15 ˜Rc + 0.15˜Ic + 0.10Fc,\n(10)\nwhere the tilde is a percentile rank across flooded cells, so a component measured in people, in square\nmetres, in kilometres of road, in decibels, and a flooded fraction enter on a common scale. Here Fc\nis the flooded share of cell c; the other four terms are percentile ranks. A rank transform is invariant\nto increasing rescaling, so only the weight sensitivity is meaningful. The intensity component is the\nmedian relative backscatter drop over the flooded pixels of the cell:\nIc = max\n(\n0, 1 −mediani∈c, mi=1 VVpost\ni",
+    "head_text": "Team # apmcm00000000\nPage 19 of 25\ncomponents:\nEc = 0.35 ˜Pc + 0.25 ˜Bc + 0.15 ˜Rc + 0.15˜Ic + 0.10Fc,\n(10)\nwhere the tilde is a percentile rank across flooded cells, so a component measured in people, in square\nmetres, in kilometres of road, in decibels, and a flooded fraction enter on a common scale. Here Fc\nis the flooded share of cell c; the other four terms are percentile ranks. A rank transform is invariant"
+   },
+   {
+    "i": 22,
+    "page_no": 20,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 20 of 25\n109.0\n109.2\n109.4\nLongitude\n22.5\n22.6\n22.7\n22.8\n22.9\nLatitude\n(a) 1-km exposure grid\ncomposite index",
+    "head_text": "Team # apmcm00000000\nPage 20 of 25\n109.0\n109.2\n109.4\nLongitude\n22.5\n22.6"
+   },
+   {
+    "i": 23,
+    "page_no": 21,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 21 of 25\nThe exact p-median for f1 is solved by CBC in 120 seconds. Because f1 and f2 trade off only\nweakly here, all eleven points of a weighted-sum alpha sweep are dominated in the final objective\nplane, so we report the exact p-median plus four fairness points and the sweep separately: from the\nexact p-median, single-site exchanges are accepted when they reduce f2 per unit of f1 increase. The\nPareto filter is applied on (f1, f2) after deduplicating identical site sets.\n8 . 2 Pareto Results\nThe exact p-median has f1 = 7.749 million person-km, f2 = 8.04 km, coverage 0.7318 within\n10 km and worst-zone coverage 0.6415. The front contains 5 non-dominated solutions: in this\ninstance total distance and worst-zone mean distance trade off against each other, so the front is short\nbut genuinely two-dimensional, and we also report the full eleven-point alpha sweep. The fairness\npath adds four non-dominated solutions to the exact optimum. The recommended compromise is the\nsecond fairness point: f1 = 7.799 million person-km, a mean of 7.56 km per person, f2 = 7.90 km",
+    "head_text": "Team # apmcm00000000\nPage 21 of 25\nThe exact p-median for f1 is solved by CBC in 120 seconds. Because f1 and f2 trade off only\nweakly here, all eleven points of a weighted-sum alpha sweep are dominated in the final objective\nplane, so we report the exact p-median plus four fairness points and the sweep separately: from the\nexact p-median, single-site exchanges are accepted when they reduce f2 per unit of f1 increase. The\nPareto filter is applied on (f1, f2) after deduplicating identical site sets.\n8 . 2 Pareto Results"
+   },
+   {
+    "i": 24,
+    "page_no": 22,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 22 of 25\n8\n10\n12\n14\nTotal weighted distance (106 person-km)\n10\n12\n14\n16\n18\nWorst-zone mean distance (km)\n(a) Efficiency-equity trade-off",
+    "head_text": "Team # apmcm00000000\nPage 22 of 25\n8\n10\n12\n14\nTotal weighted distance (106 person-km)\n10"
+   },
+   {
+    "i": 25,
+    "page_no": 23,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 23 of 25\nTable 12\nPopulation-based and exposure-weighted demand plans (P = 10). Both use the same candidate\nset and circuity.\nDemand weighting\nTotal dist. (106 person-km)\n10-km coverage\nMin zone cov.\nShared sites\nPopulation\n7.799\n0.729\n0.641",
+    "head_text": "Team # apmcm00000000\nPage 23 of 25\nTable 12\nPopulation-based and exposure-weighted demand plans (P = 10). Both use the same candidate\nset and circuity.\nDemand weighting\nTotal dist. (106 person-km)\n10-km coverage"
+   },
+   {
+    "i": 26,
+    "page_no": 24,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 24 of 25\nwater and emergency power at the three sites closest to the river corridor, and holding\nthe remaining seven sites as distribution hubs.\nTwo operational conditions must accompany this plan. First, the flood map should\nbe refreshed with the next available SAR acquisition; the uncertainty analysis shows\nthat the extremely strong grade can disappear entirely under plausible perturbations,\nso a single map should not be used to lock resource levels. Second, the road network\ninside the inundation must be validated by field teams before convoy routing, because\nour model assumes all roads outside the water mask remain passable.\nThe method is transferable to other monsoon basins with three conditions: a pre-\nevent and a post-event SAR scene from the same processing chain, an independent\npermanent-water mask for threshold calibration, and a population raster at 100 m or\nfiner. Under these conditions the pipeline can deliver a first exposure estimate within",
+    "head_text": "Team # apmcm00000000\nPage 24 of 25\nwater and emergency power at the three sites closest to the river corridor, and holding\nthe remaining seven sites as distribution hubs.\nTwo operational conditions must accompany this plan. First, the flood map should\nbe refreshed with the next available SAR acquisition; the uncertainty analysis shows\nthat the extremely strong grade can disappear entirely under plausible perturbations,\nso a single map should not be used to lock resource levels. Second, the road network"
+   },
+   {
+    "i": 27,
+    "page_no": 25,
+    "page_of": 25,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nPage 25 of 25\nbound is a precautionary scenario. Facilities are largely absent from OpenStreetMap [11], with\ntwo hospitals, no shelters and no clinics recorded, so the facility term is an incomplete count, not\na coverage measure. The p-median model [12] treats travel as Euclidean with a constant circuity\nfactor and ignores road capacity, bridge failure and dynamic demand.\nFuture work. One Sentinel-1 acquisition inside the flood window, with a few hundred sur-\nveyed pixels, would replace that envelope with a measured area and validate the transfer at pixel\nlevel.\nXI. Conclusions\nThe weakest link is measured, not hidden. Area is reported as a distribution, not a mean: the\nweighted MAPE is 0.0794 and the median per-patch error 0.1341, with the 58 patches under one\nper cent water dominating the mean. The Hengzhou transfer yields 15.64 km2 inside a 6.51–22.99\nkm2 interval that no available ground truth can narrow, and the exposure and siting results inherit",
+    "head_text": "Team # apmcm00000000\nPage 25 of 25\nbound is a precautionary scenario. Facilities are largely absent from OpenStreetMap [11], with\ntwo hospitals, no shelters and no clinics recorded, so the facility term is an incomplete count, not\na coverage measure. The p-median model [12] treats travel as Euclidean with a constant circuity\nfactor and ignores road capacity, bridge failure and dynamic demand.\nFuture work. One Sentinel-1 acquisition inside the flood window, with a few hundred sur-\nveyed pixels, would replace that envelope with a measured area and validate the transfer at pixel"
+   },
+   {
+    "i": 28,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-1\nXIII. Appendix\n13 . 1 Report on Use of AI Tools\nA large language model coding assistant (DeepSeek-V4-Pro, GLM-5.3 and Kimi-K3.1-Pro,\n2026-11 API versions) [13] was used only for repetitive tool work: code scaffolding, debugging,\nformat checking and language polishing. The models, algorithms, experimental design and the\nwriting of this paper were conceived and carried out by the authors. Every number reported here is\nproduced by a script in code/ and stored in results/; no value was generated or estimated by a\nlanguage model.\nTable 13\nRepetitive tool tasks performed with the AI assistant. Each returned artefact was inspected, cor-\nrected where necessary, and re-run by the authors.\n#",
+    "head_text": "Team # apmcm00000000\nA-1\nXIII. Appendix\n13 . 1 Report on Use of AI Tools\nA large language model coding assistant (DeepSeek-V4-Pro, GLM-5.3 and Kimi-K3.1-Pro,\n2026-11 API versions) [13] was used only for repetitive tool work: code scaffolding, debugging,\nformat checking and language polishing. The models, algorithms, experimental design and the\nwriting of this paper were conceived and carried out by the authors. Every number reported here is"
+   },
+   {
+    "i": 29,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-2\nTable 14\nWater/non-water thresholds on the three Sentinel-1 scenes. Water area is over the whole scene;\nprecision, recall, F1 and IoU are against the OSM permanent-water polygons, which never enter\nthe mixture fit. “Anchor” is the display value v; dB is 20(v −1).\nDate\nRule\nAnchor\ndB\nWater (km2)\nF1\nIoU\n2026-06-27",
+    "head_text": "Team # apmcm00000000\nA-2\nTable 14\nWater/non-water thresholds on the three Sentinel-1 scenes. Water area is over the whole scene;\nprecision, recall, F1 and IoU are against the OSM permanent-water polygons, which never enter\nthe mixture fit. “Anchor” is the display value v; dB is 20(v −1).\nDate\nRule"
+   },
+   {
+    "i": 30,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-3\nTable 15\nUncertainty budget across the five stages. Every entry is read from a released result file; the table\nstates how each stage’s input uncertainty reaches the next stage.\nStage\nInput uncertainty\nPropagation\nOutput range\nDownstream\neffect\nP1 probability\nconformal, patch level\nlog-ratio score",
+    "head_text": "Team # apmcm00000000\nA-3\nTable 15\nUncertainty budget across the five stages. Every entry is read from a released result file; the table\nstates how each stage’s input uncertainty reaches the next stage.\nStage\nInput uncertainty\nPropagation"
+   },
+   {
+    "i": 31,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-4\nTable 18\nData dictionary, part B: auxiliary layers. Resolutions are the native grid; reprojection is described\nin the text.\nLayer\nProduct and content\nNative support\nUsed in\nGHSL built-up surface, R2023A\nBuilt-up surface in m2 per cell\n100 m\nP4\nexposed",
+    "head_text": "Team # apmcm00000000\nA-4\nTable 18\nData dictionary, part B: auxiliary layers. Resolutions are the native grid; reprojection is described\nin the text.\nLayer\nProduct and content\nNative support"
+   },
+   {
+    "i": 32,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-5\nTable 20\nTraining and solver settings (part B). Values are the ones actually written to the released result\nfiles.\nSetting\nValue\nApplies to\nTraining cost\n4,108 s in total (1.14 GPU-hours) on one RTX 4060 Laptop\nGPU with 8 GB\nP1\nGrade search\nFour contiguous grades over 800 equal-frequency score bins;",
+    "head_text": "Team # apmcm00000000\nA-5\nTable 20\nTraining and solver settings (part B). Values are the ones actually written to the released result\nfiles.\nSetting\nValue\nApplies to"
+   },
+   {
+    "i": 33,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-6\n13 . 9 Why the Sparse-Water Gap Survives Loss Reweighting\nThree training arms on the same split (BCE-Dice, Tversky with β = 0.7 penalising omissions,\nand Tversky with α = 0.7 penalising false detections) leave the sparse-water bucket essentially\nunchanged, at a mean IoU between 0.15 and 0.18. The failure is therefore in the representation of a\nfew dozen flooded pixels, not in the class balance of the loss. A second-stage classifier on connected\ncomponents, using fourteen shape, texture and context features and a validation block never seen\nduring fitting, raises sparse-bucket IoU from 0.1732 to 0.1823 and reduces its area bias from 4.59 to\n4.26, with component-level cross-validated AUC 0.789. The gain is real but small; we report it as\na limit rather than as a solution, and the abstention rule in Section 4 remains the practical response\nwhen the water fraction falls below four per cent.\nTable 21\nWhat each problem reports and what independently checks it (part A). The check column names",
+    "head_text": "Team # apmcm00000000\nA-6\n13 . 9 Why the Sparse-Water Gap Survives Loss Reweighting\nThree training arms on the same split (BCE-Dice, Tversky with β = 0.7 penalising omissions,\nand Tversky with α = 0.7 penalising false detections) leave the sparse-water bucket essentially\nunchanged, at a mean IoU between 0.15 and 0.18. The failure is therefore in the representation of a\nfew dozen flooded pixels, not in the class balance of the loss. A second-stage classifier on connected\ncomponents, using fourteen shape, texture and context features and a validation block never seen"
+   },
+   {
+    "i": 34,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-7\nchain does not reproduce the submitted raster bit for bit: the mean absolute slope difference is 1.18\ndegrees, the 95th percentile is 3.84 degrees, and 3.87 per cent of cells move across the 15-degree\ncandidate cut. We therefore reran the optimiser end to end on the rebuilt raster. The reported ten sites\nare unchanged (ten of ten), and the minimum total population-weighted distance is identical in both\nruns. The candidate mask is sensitive to resampling, but the selected facilities are not: the conclusion\nrests on population geometry rather than on a marginal slope threshold. The sensitivity artefacts are\nwritten to results/p5_dem_sens.json and results/p5_opt_dem_rebuilt.json.\n13 . 12 Reconciliation Notes\nFrom score thresholds to area thresholds.\nThe problem asks for area and area-share thresholds;\nour decision variable is a score threshold, and the mapping between the two is not one-to-one because\nthe score is not uniform over the footprint. The four score cuts imply cumulative areas of 122.43,",
+    "head_text": "Team # apmcm00000000\nA-7\nchain does not reproduce the submitted raster bit for bit: the mean absolute slope difference is 1.18\ndegrees, the 95th percentile is 3.84 degrees, and 3.87 per cent of cells move across the 15-degree\ncandidate cut. We therefore reran the optimiser end to end on the rebuilt raster. The reported ten sites\nare unchanged (ten of ten), and the minimum total population-weighted distance is identical in both\nruns. The candidate mask is sensitive to resampling, but the selected facilities are not: the conclusion\nrests on population geometry rather than on a marginal slope threshold. The sensitivity artefacts are"
+   },
+   {
+    "i": 35,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-8\nOpenStreetMap in this rural county (two hospitals inside the bounding box, neither inside the inun-\ndation, no shelters or clinics), so a facility term would be a constant zero and is omitted rather than\npretended. The index is a ranking of human and built exposure among flooded cells, not an absolute\ndamage estimate.\n13 . 13 Software and Source Code\nAll experiments were run on a Windows workstation with an NVIDIA RTX 4060 Laptop GPU\n(8 GB), Python 3.11, PyTorch 2.14, NumPy, SciPy, scikit-learn, PuLP with the CBC solver, rasterio,\nand Matplotlib. The manuscript was compiled with XeLaTeX and the apmcmthesis class. The\ncore training entry point is listed below; all source files are included in the submission archive, and\nTable 23 lists each claim.\nListing 1: Core training configuration (01_p1_train.py, first 40 lines)\n# -*- coding: utf-8 -*-",
+    "head_text": "Team # apmcm00000000\nA-8\nOpenStreetMap in this rural county (two hospitals inside the bounding box, neither inside the inun-\ndation, no shelters or clinics), so a facility term would be a constant zero and is omitted rather than\npretended. The index is a ranking of human and built exposure among flooded cells, not an absolute\ndamage estimate.\n13 . 13 Software and Source Code\nAll experiments were run on a Windows workstation with an NVIDIA RTX 4060 Laptop GPU"
+   },
+   {
+    "i": 36,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-9\nclass DoubleConv(nn.Module):\ndef __init__(self, cin, cout):\nsuper().__init__()\nself.net = nn.Sequential(conv_bn(cin, cout), conv_bn(cout, cout))\ndef forward(self, x): return self.net(x)\nListing 2: Cost-optimal grading dynamic program (03_p2_grading.py, first 35 lines)\n# -*- coding: utf-8 -*-\n\"\"\"P2: cost-sensitive optimal four-level inundation grading with uncertainty weighting.\nScore S = p * (0.4 + 0.6 T) * exp(-lambda * sigma)\nThresholds are chosen by dynamic programming minimizing an asymmetric cost matrix\n(under-estimating a severe level is penalised; extremely-strong -> general costs\n4x the reverse direction). 100 Monte-Carlo runs propagate probability, terrain",
+    "head_text": "Team # apmcm00000000\nA-9\nclass DoubleConv(nn.Module):\ndef __init__(self, cin, cout):\nsuper().__init__()\nself.net = nn.Sequential(conv_bn(cin, cout), conv_bn(cout, cout))\ndef forward(self, x): return self.net(x)\nListing 2: Cost-optimal grading dynamic program (03_p2_grading.py, first 35 lines)"
+   },
+   {
+    "i": 37,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-10\nTable 23\nKey numerical claims and their source files. Every value is produced by the script named in the\nsource file and re-checked by numbers_check.py.\nClaim\nValue\nSource\nP1 dual-cross seed 2026 aggregate IoU\n0.8285\np1_metrics_dual_cross_\ns2026.json\nP1 dual-cross seed 2026 mean image IoU\n0.5536",
+    "head_text": "Team # apmcm00000000\nA-10\nTable 23\nKey numerical claims and their source files. Every value is produced by the script named in the\nsource file and re-checked by numbers_check.py.\nClaim\nValue\nSource"
+   },
+   {
+    "i": 38,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-11\nClaim\nValue\nSource\nP4 exposed built-up share (percent)\n0.033\np4_exposure.json\nP4 exposed road length (km)\n0.05\np4_exposure.json\nP4 population density in flood (per km2)\n121.9\np4_exposure.json",
+    "head_text": "Team # apmcm00000000\nA-11\nClaim\nValue\nSource\nP4 exposed built-up share (percent)\n0.033\np4_exposure.json"
+   },
+   {
+    "i": 39,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-12\nClaim\nValue\nSource\nP5 mean absolute slope difference after DEM\nrebuild (degrees)\n1.18\np5_dem_sens.json\nP5 95th percentile slope difference after DEM\nrebuild (degrees)\n3.84\np5_dem_sens.json\nP5 share of cells crossing the 15-degree cut",
+    "head_text": "Team # apmcm00000000\nA-12\nClaim\nValue\nSource\nP5 mean absolute slope difference after DEM\nrebuild (degrees)\n1.18"
+   },
+   {
+    "i": 40,
+    "page_no": null,
+    "page_of": null,
+    "team": true,
+    "first_line": "Team # apmcm00000000",
+    "text_head": "Team # apmcm00000000\nA-13\nClaim\nValue\nSource\nP3 censored-mixture IoU against OSM water\non 27 June\n0.510\np3_censored.json\nP3 Otsu precision against OSM water on 27\nJune\n0.084\np3_censored.json\nP3 Otsu IoU against OSM water on 27 June",
+    "head_text": "Team # apmcm00000000\nA-13\nClaim\nValue\nSource\nP3 censored-mixture IoU against OSM water\non 27 June\n0.510"
+   }
+  ]
+ },
+ "rows": [
+  [
+   "C1 摘要页",
+   true,
+   "summary page words=449 target 300-400"
+  ],
+  [
+   "C2 目录页",
+   true,
+   "page 2 must be the contents page"
+  ],
+  [
+   "C3 正文页数",
+   true,
+   "numbered body pages=25 (limit 25; front 2 unnumbered, appendix 0 p. free)"
+  ],
+  [
+   "C4 页眉",
+   true,
+   "every numbered page needs a 'Team ...' line with the team number"
+  ],
+  [
+   "C5 页码连续",
+   true,
+   "body page numbers=[1, 2, 3]..[23, 24, 25] vs 1..25"
+  ],
+  [
+   "C6 无中文",
+   true,
+   "CJK chars in whole PDF=0"
+  ],
+  [
+   "C7 正文词数",
+   true,
+   "body words=8493 target (6000, 8500)"
+  ],
+  [
+   "C8 数字密度",
+   true,
+   "distinct numbers=552 target >=140"
+  ],
+  [
+   "C9 图数",
+   true,
+   "figures=13 target >=10"
+  ],
+  [
+   "C10 表数",
+   true,
+   "tables=23 target >=6"
+  ],
+  [
+   "C11 公式数",
+   true,
+   "equations=15 target >=15"
+  ],
+  [
+   "C12 参考文献",
+   true,
+   "references=13 target >=10"
+  ],
+  [
+   "C13 附录源码",
+   true,
+   "\\lstinputlisting count=2 (official: all source in appendix)"
+  ],
+  [
+   "C14 字号",
+   true,
+   "dominant body size=10.5pt (official demo=10.5, award papers=12.0); chars below 7pt=299/59332 (0.50%, limit 1%)"
+  ]
+ ]
+}

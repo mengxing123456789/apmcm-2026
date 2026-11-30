@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks,bookmarks=true]{hyperref}
+\hypersetup{pdftitle={Report on the Use of AI Tools — Capmcm00000000},pdfauthor={Team Capmcm00000000}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newcommand{\hd}[1]{\vspace{6pt}\textbf{#1}\par}
+\begin{document}
+\begin{center}
+{\Large\bfseries Report on the Use of AI Tools}\\[4pt]
+Team Capmcm00000000 \quad|\quad 2026 APMCM, Problem C \quad|\quad 2026-11-27
+\end{center}
+\vspace{2pt}
+This document accompanies the submitted paper \texttt{Capmcm00000000.pdf}. It is the
+standalone version of the report that also appears as Appendix 12.1 of the paper.
+
+\hd{1. Tools used}
+\begin{center}
+\begin{tabular}{@{}p{4.6cm}p{4.2cm}p{6.4cm}@{}}
+\toprule
+Tool & Version / route & Role \\
+\midrule
+DeepSeek Harness (DSH) agent & local installation, 2026-11 & drafting, editing, code review, format checking \\
+XeLaTeX (MiKTeX) & 25.12 & typesetting \\
+Python & 3.11.18 (NumPy, pandas, SciPy, scikit-learn, statsmodels, SALib, Matplotlib) & all numerical computation and figures \\
+\bottomrule
+\end{tabular}
+\end{center}
+No other generative service produced text, images or numbers in the manuscript.
+
+\hd{2. What the AI tools did}
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \textbf{Language editing.} Rewriting sentences for grammar, register and concision,
+and removing repetitive phrasing. The technical content, the modelling choices and the
+claims are the authors'.
+\item \textbf{Code review.} Reading the analysis scripts for indexing errors, unit errors
+and silent fallbacks, and proposing patches that the authors inspected and ran.
+\item \textbf{Format checking.} Verifying page limits, figure font sizes, reference style,
+header and footer form, and cross-reference integrity against the official APMCM
+specification and template.
+\item \textbf{Figure review.} Checking rendered figures for overlapping labels and clipped
+text; every figure was regenerated from the scripts and re-inspected.
+\end{enumerate}
+
+\hd{3. What the AI tools did not do}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item No numerical value in the paper was generated, estimated or filled in by a language
+model. Every number is emitted by a script in \texttt{code/} and stored in \texttt{results/}.
+\item No reference was invented. Every bibliography entry is a real, checkable publication
+or dataset, with the access date recorded for web resources.
+\item No experimental result was altered to look better. Negative results are reported as
+negative (see Sections 2.4, 3.5 and 6.6 on the unidentifiable detection model, the non-anchored fidelity ladder and the null hierarchical gain).
+\end{itemize}
+
+\hd{4. Verification protocol}
+\begin{center}
+\begin{tabular}{@{}p{8.2cm}p{7.0cm}@{}}
+\toprule
+Check & Result \\
+\midrule
+Numeric claims re-derived from \texttt{results/*.json} & \textbf{332 claims, 0 mismatches} \\
+Figures re-rendered from source data & \textbf{12 figures, 0 orphaned} \\
+References cited in first-appearance order & pass \\
+Body page count within the official limit & \textbf{23 pages} (limit 25, excludes summary and contents) \\
+Chinese characters in body or figures & 0 \\
+Personal identifying information & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The verification scripts are \texttt{code/verify\_numbers.py} (numeric ledger) and the
+figure scripts in \texttt{code/} (figure regeneration).
+
+\hd{5. Responsibility}
+The authors designed the models, chose the methods, ran every script, read every output
+and take full responsibility for the content of the paper. AI output was treated as a
+draft to be checked, not as an authority.
+\end{document}

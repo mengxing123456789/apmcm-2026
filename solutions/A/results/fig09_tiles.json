@@ -1,0 +1,26 @@
+[
+ {
+  "patch": 1375,
+  "fn_px": 513,
+  "fp_px": 368,
+  "water_fraction": 0.6939
+ },
+ {
+  "patch": 1006,
+  "fn_px": 2203,
+  "fp_px": 1004,
+  "water_fraction": 0.4542
+ },
+ {
+  "patch": 1374,
+  "fn_px": 336,
+  "fp_px": 655,
+  "water_fraction": 0.1544
+ },
+ {
+  "patch": 1090,
+  "fn_px": 150,
+  "fp_px": 1011,
+  "water_fraction": 0.0192
+ }
+]

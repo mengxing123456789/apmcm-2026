@@ -1,0 +1,2435 @@
+[
+ {
+  "a": 910,
+  "b": 924,
+  "words": 234,
+  "distinct": 43,
+  "in_tab": 8,
+  "only_prose": [
+   "1081",
+   "1083",
+   "1087",
+   "1108",
+   "111",
+   "181",
+   "1977",
+   "1993",
+   "2000",
+   "2002",
+   "2005",
+   "2007",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2015",
+   "2019",
+   "2020",
+   "2024",
+   "205",
+   "218",
+   "245",
+   "259",
+   "260",
+   "267",
+   "27",
+   "270",
+   "38",
+   "42324",
+   "56",
+   "620",
+   "80",
+   "855",
+   "869"
+  ],
+  "all": [
+   "1",
+   "1081",
+   "1083",
+   "1087",
+   "1108",
+   "111",
+   "139",
+   "15",
+   "18",
+   "181",
+   "1977",
+   "1993",
+   "2000",
+   "2002",
+   "2005",
+   "2007",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2015",
+   "2019",
+   "2020",
+   "2024",
+   "205",
+   "218",
+   "24",
+   "245",
+   "259",
+   "260",
+   "267",
+   "27",
+   "270",
+   "30",
+   "38",
+   "42324",
+   "45",
+   "56",
+   "620",
+   "7",
+   "80",
+   "855",
+   "869"
+  ],
+  "text": "\\bibitem{aubin2000} Aubin, T., Jouventin, P., Hildebrand, C. (2000). Penguins use the two-voice system to recognize each other. \\emph{Proc. R. Soc. B}, 267, 1081--1087 [J].\n\\bibitem{jouventin2002} Jouventin, P., Aubin, T. (2002). Acoustic systems in birds: a review. \\emph{Behaviour}, 139, 1083--1108 [J].\n\\bibitem{favaro2015} Favaro, L., Gili, C., Rugna, C., et al. (2015). Vocal individuality and s"
+ },
+ {
+  "a": 523,
+  "b": 533,
+  "words": 109,
+  "distinct": 34,
+  "in_tab": 7,
+  "only_prose": [
+   "0.0009",
+   "0.0029",
+   "0.0107",
+   "0.126",
+   "0.252",
+   "0.400",
+   "0.547",
+   "0.552",
+   "0.566",
+   "0.576",
+   "0.710",
+   "0.812",
+   "0.828",
+   "0.869",
+   "0.881",
+   "1.094",
+   "1.19",
+   "1.67",
+   "12.08",
+   "14.12",
+   "1993",
+   "2.27",
+   "2.689",
+   "2007",
+   "2009",
+   "24.50",
+   "7.46"
+  ],
+  "all": [
+   "0.0009",
+   "0.0029",
+   "0.0107",
+   "0.126",
+   "0.252",
+   "0.344",
+   "0.394",
+   "0.400",
+   "0.547",
+   "0.552",
+   "0.566",
+   "0.576",
+   "0.710",
+   "0.812",
+   "0.828",
+   "0.869",
+   "0.881",
+   "1.094",
+   "1.19",
+   "1.67",
+   "12.08",
+   "14.12",
+   "14.72",
+   "18.13",
+   "1993",
+   "2.27",
+   "2.689",
+   "2007",
+   "2009",
+   "22.33",
+   "24.50",
+   "7.46",
+   "9.71",
+   "95"
+  ],
+  "text": "Table~\\ref{tab:models} compares GEE \\cite{hardin2007}, GLMM \\cite{zuur2009} and Firth \\cite{firth1993} estimates. In the all-row GEE with\nplayback track as the cluster, the natural-call coefficient is 2.689 (OR 14.72, 95\\% CI\n9.71--22.33). Group size is negative and significant: coefficient $-0.552$ per standard\ndeviation, OR 0.576 (0.400--0.828), $p=0.0029$. Distance is not significant:\ncoefficie"
+ },
+ {
+  "a": 255,
+  "b": 266,
+  "words": 111,
+  "distinct": 33,
+  "in_tab": 7,
+  "only_prose": [
+   "0.0013",
+   "0.0042",
+   "0.0073",
+   "0.0079",
+   "0.0105",
+   "0.0130",
+   "0.0173",
+   "0.0264",
+   "0.0612",
+   "0.0631",
+   "0.19",
+   "0.329",
+   "0.397",
+   "0.47",
+   "0.538",
+   "0.555",
+   "0.592",
+   "0.66",
+   "0.664",
+   "0.689",
+   "0.698",
+   "0.705",
+   "0.791",
+   "0.806",
+   "0.808",
+   "0.813"
+  ],
+  "all": [
+   "0.0013",
+   "0.0042",
+   "0.0073",
+   "0.0079",
+   "0.0105",
+   "0.0130",
+   "0.0173",
+   "0.0264",
+   "0.0612",
+   "0.0631",
+   "0.19",
+   "0.329",
+   "0.397",
+   "0.47",
+   "0.538",
+   "0.546",
+   "0.555",
+   "0.592",
+   "0.66",
+   "0.664",
+   "0.687",
+   "0.689",
+   "0.698",
+   "0.70",
+   "0.705",
+   "0.791",
+   "0.806",
+   "0.808",
+   "0.813",
+   "01",
+   "25",
+   "50",
+   "75"
+  ],
+  "text": "Pairwise Mann--Whitney tests with Holm correction sharpen the picture. For F01, flat\nversus tv has CLES 0.698 and rank-biserial 0.397 at raw\n$p=0.0073$, Holm $p=0.0079$; mod versus tv has CLES 0.687 (0.546--0.791) at raw\n$p=0.0130$, but Holm $p=0.0612$ and therefore does not survive the family correction.\nFor peak frequency, flat versus mod has CLES 0.705 (0.592--0.808) at raw $p=0.0013$\n(Holm 0.0"
+ },
+ {
+  "a": 466,
+  "b": 480,
+  "words": 153,
+  "distinct": 32,
+  "in_tab": 3,
+  "only_prose": [
+   "1.028",
+   "1.144",
+   "1.245",
+   "10.18",
+   "11.19",
+   "128",
+   "13.44",
+   "14.4",
+   "155.2",
+   "2.8",
+   "2.91",
+   "230.3",
+   "24.5",
+   "256",
+   "26.42",
+   "3.85",
+   "328.8",
+   "37.71",
+   "39.14",
+   "4.46",
+   "5.28",
+   "55.97",
+   "6.02",
+   "6.19",
+   "6.89",
+   "7.49",
+   "7.54",
+   "8.686",
+   "8.78"
+  ],
+  "all": [
+   "1",
+   "1.028",
+   "1.144",
+   "1.245",
+   "10.18",
+   "11.19",
+   "128",
+   "13.44",
+   "14.4",
+   "155.2",
+   "2.8",
+   "2.91",
+   "230.3",
+   "24.5",
+   "256",
+   "26.42",
+   "3.85",
+   "328.8",
+   "37.71",
+   "39.14",
+   "4",
+   "4.46",
+   "5",
+   "5.28",
+   "55.97",
+   "6.02",
+   "6.19",
+   "6.89",
+   "7.49",
+   "7.54",
+   "8.686",
+   "8.78"
+  ],
+  "text": "The empirical fits tell a different story. The exponential-equivalent decay scale $b$\nis 155.2~m for flat, 230.3~m for mod and 328.8~m for tv. The corresponding effective\nattenuation $\\alpha_{\\mathrm{eff}}=8.686/b$ is 55.97, 37.71 and 26.42~dB/km, which is\n11.19, 7.54 and 5.28 times the 5~dB/km atmospheric benchmark. Over the far octave\n128--256~m the observed loss per doubling is 6.19, 6.89 and 7"
+ },
+ {
+  "a": 575,
+  "b": 585,
+  "words": 119,
+  "distinct": 32,
+  "in_tab": 26,
+  "only_prose": [
+   "0.0038",
+   "0.210",
+   "0.371",
+   "1.075",
+   "1.456",
+   "246"
+  ],
+  "all": [
+   "0.0038",
+   "0.210",
+   "0.371",
+   "1",
+   "1.075",
+   "1.456",
+   "10",
+   "12",
+   "16.1",
+   "19",
+   "20",
+   "21",
+   "22",
+   "246",
+   "29.0",
+   "31",
+   "33",
+   "4",
+   "4.979",
+   "46.6",
+   "47",
+   "5",
+   "54",
+   "57.1",
+   "6.40",
+   "66.7",
+   "7",
+   "75.6",
+   "87.0",
+   "9",
+   "93.6",
+   "95"
+  ],
+  "text": "The negative group-size effect is our second main result. Table~\\ref{tab:group} and\nFigure~\\ref{fig:group} show the binned rates. Response is 87.0\\% (47/54, 95\\% CI\n75.6--93.6) in groups of 1--4, 57.1\\% (12/21) in groups of 5--9, 66.7\\% (22/33) in\ngroups of 10--19 and 29.0\\% (9/31, 16.1--46.6) in groups of 20 or more. We describe an\noverall negative trend rather than a monotonic decline: the middl"
+ },
+ {
+  "a": 139,
+  "b": 149,
+  "words": 119,
+  "distinct": 31,
+  "in_tab": 19,
+  "only_prose": [
+   "10.73",
+   "130",
+   "1492",
+   "278",
+   "39",
+   "52",
+   "63",
+   "64.75",
+   "72",
+   "76",
+   "80",
+   "9.64"
+  ],
+  "all": [
+   "02",
+   "1",
+   "10.73",
+   "100",
+   "130",
+   "139",
+   "1492",
+   "150",
+   "16",
+   "17",
+   "20",
+   "200",
+   "278",
+   "29",
+   "33",
+   "39",
+   "40",
+   "48",
+   "5",
+   "50",
+   "52",
+   "58",
+   "60",
+   "63",
+   "64.75",
+   "72",
+   "76",
+   "8",
+   "80",
+   "9.64",
+   "90"
+  ],
+  "text": "Data02 has 278 rows and 40 columns: 139 experiments each contribute one natural-call row\nand one control row. Call-type counts among natural-call rows are flat 48, mod 33 and tv\n58. Context is commuting (130 rows), searching (76) and after (72). Nominal distances span\n5--200~m but the design is strongly unbalanced: 63 rows are at 80~m, 52 at 100~m, 40 at\n50~m and 39 at 60~m, whereas 150~m has 16 r"
+ },
+ {
+  "a": 493,
+  "b": 499,
+  "words": 62,
+  "distinct": 30,
+  "in_tab": 21,
+  "only_prose": [
+   "278",
+   "35",
+   "36",
+   "38",
+   "38.8",
+   "52.8",
+   "53.8",
+   "65",
+   "94.7"
+  ],
+  "all": [
+   "108",
+   "12.9",
+   "139",
+   "18",
+   "19",
+   "19.5",
+   "21",
+   "278",
+   "29",
+   "33",
+   "35",
+   "36",
+   "38",
+   "38.8",
+   "40",
+   "48",
+   "52.8",
+   "53.8",
+   "56.5",
+   "58",
+   "60.4",
+   "63.6",
+   "64.7",
+   "65",
+   "69.0",
+   "72.2",
+   "8.4",
+   "90",
+   "94.7",
+   "95"
+  ],
+  "text": "Table~\\ref{tab:response} reports response rates. Across all 278 rows the rate is 38.8\\%\n(108/278). Natural calls elicit a response in 64.7\\% of 139 trials (90/139, 95\\% CI\n56.5--72.2), controls in 12.9\\% (18/139, 8.4--19.5). Among natural calls, flat is 60.4\\%\n(29/48), mod 63.6\\% (21/33) and tv 69.0\\% (40/58). Context matters much more than call\ntype: commuting is 53.8\\% (35/65), after 52.8\\% (19/"
+ },
+ {
+  "a": 683,
+  "b": 695,
+  "words": 19,
+  "distinct": 30,
+  "in_tab": 5,
+  "only_prose": [
+   "0.505",
+   "0.548",
+   "0.556",
+   "0.598",
+   "0.630",
+   "0.646",
+   "0.676",
+   "0.719",
+   "12.14",
+   "14.70",
+   "16.65",
+   "2.27",
+   "2.89",
+   "2.91",
+   "20.54",
+   "24.88",
+   "3.22",
+   "3.69",
+   "3.72",
+   "4.13",
+   "4.73",
+   "5.82",
+   "7.17",
+   "8.69",
+   "9.84"
+  ],
+  "all": [
+   "0.505",
+   "0.548",
+   "0.556",
+   "0.598",
+   "0.606",
+   "0.630",
+   "0.646",
+   "0.676",
+   "0.719",
+   "100",
+   "12.14",
+   "14.70",
+   "150",
+   "16.65",
+   "2.27",
+   "2.52",
+   "2.89",
+   "2.91",
+   "20.54",
+   "24.88",
+   "3.22",
+   "3.69",
+   "3.72",
+   "4.13",
+   "4.73",
+   "5.82",
+   "50",
+   "7.17",
+   "8.69",
+   "9.84"
+  ],
+  "text": "\\toprule\nType & Distance (m) & $P$(response) & Approach median (s) & Vocal median (s) \\\\\n\\midrule\nflat & 50 & 0.606 & 8.69 & 2.52 \\\\\nflat & 100 & 0.556 & 14.70 & 3.22 \\\\\nflat & 150 & 0.505 & 24.88 & 4.13 \\\\\nmod & 50 & 0.646 & 7.17 & 2.27 \\\\\nmod & 100 & 0.598 & 12.14 & 2.91 \\\\\nmod & 150 & 0.548 & 20.54 & 3.72 \\\\\ntv & 50 & 0.719 & 5.82 & 2.89 \\\\\ntv & 100 & 0.676 & 9.84 & 3.69 \\\\\ntv & 150 & 0.630 & 1"
+ },
+ {
+  "a": 797,
+  "b": 805,
+  "words": 94,
+  "distinct": 30,
+  "in_tab": 18,
+  "only_prose": [
+   "10.2",
+   "137.9",
+   "146.9",
+   "15.1",
+   "17.5",
+   "20.8",
+   "4.0",
+   "42.7",
+   "65.9",
+   "70.6",
+   "89.9",
+   "91.7"
+  ],
+  "all": [
+   "0.2",
+   "0.5",
+   "0.7",
+   "0.8",
+   "10.2",
+   "116.1",
+   "124.5",
+   "129.9",
+   "137.9",
+   "139.3",
+   "143.3",
+   "146.9",
+   "15.1",
+   "159.8",
+   "17.5",
+   "180.5",
+   "20",
+   "20.8",
+   "4.0",
+   "42.7",
+   "42.8",
+   "5",
+   "50.8",
+   "65.9",
+   "70.6",
+   "82.2",
+   "89.9",
+   "91.7",
+   "95.0",
+   "98.6"
+  ],
+  "text": "Table~\\ref{tab:sens} and Figure~\\ref{fig:tornado} vary the three ingredients that a\nmanager cannot control perfectly. A multiplier $q$ on the response probability is the\nmost consequential for ranking: at $q=0.5$ the $E=0.2$ radii are 50.8, 95.0 and 129.9~m,\nso tv leads; at $q=0.8$ they are 98.6, 159.8 and 139.3~m, so mod leads. Uniform fidelity\nloss preserves the order mod, tv, flat (5\\%: 116.1, "
+ },
+ {
+  "a": 504,
+  "b": 514,
+  "words": 103,
+  "distinct": 26,
+  "in_tab": 22,
+  "only_prose": [
+   "351",
+   "47.0",
+   "5.35",
+   "8.77"
+  ],
+  "all": [
+   "0.739",
+   "0.838",
+   "1.134",
+   "1.283",
+   "10",
+   "11.1",
+   "15.0",
+   "16",
+   "178.1",
+   "2",
+   "20",
+   "23",
+   "3",
+   "351",
+   "36.5",
+   "37.0",
+   "45",
+   "47",
+   "47.0",
+   "5.0",
+   "5.35",
+   "54.8",
+   "7.75",
+   "73",
+   "74",
+   "8.77"
+  ],
+  "text": "Table~\\ref{tab:mcnemar} gives the McNemar results. For any response, the discordant\ncells are 74 call-only and 2 control-only against 16 both-yes and 47 both-no. The exact\nodds ratio is 37.0, risk ratio 5.0 and Cohen's $h=1.134$; the\nexact $p$ is $7.75\\times10^{-20}$. Head-up has 45 call-only and 3 control-only responses\n(OR 15.0, 5.35--54.8, $h=0.739$). Vocalisation has 73 call-only and 2 control"
+ },
+ {
+  "a": 246,
+  "b": 253,
+  "words": 57,
+  "distinct": 25,
+  "in_tab": 23,
+  "only_prose": [
+   "0.068",
+   "0.098"
+  ],
+  "all": [
+   "0.002",
+   "0.009",
+   "0.010",
+   "0.040",
+   "0.068",
+   "0.098",
+   "0.133",
+   "0.147",
+   "0.222",
+   "0.283",
+   "0.340",
+   "0.687",
+   "0.708",
+   "0.771",
+   "000",
+   "01",
+   "10",
+   "12.28",
+   "2",
+   "2.52",
+   "25",
+   "50",
+   "6.43",
+   "75",
+   "9.14"
+  ],
+  "text": "Table~\\ref{tab:kruskal} reports Kruskal--Wallis tests together with a 10,000-permutation\nANOVA and the pairwise Mann--Whitney raw and Holm values. Duration is not significant\n($H=2.52$, $p=0.283$, permutation $p=0.147$). F01 is significant with a small effect\n($H=9.14$, $p=0.010$, permutation $p=0.009$, $\\varepsilon^2=0.068$), and peak frequency\nis significant with a small-to-moderate effect ($H=1"
+ },
+ {
+  "a": 627,
+  "b": 636,
+  "words": 104,
+  "distinct": 24,
+  "in_tab": 20,
+  "only_prose": [
+   "0.173",
+   "14",
+   "292",
+   "658.5"
+  ],
+  "all": [
+   "0.173",
+   "0.306",
+   "02",
+   "1",
+   "1.88",
+   "10",
+   "11",
+   "139",
+   "14",
+   "19",
+   "2",
+   "2.10",
+   "20",
+   "24",
+   "292",
+   "3",
+   "3.43",
+   "3.74",
+   "45.09",
+   "47",
+   "5.0",
+   "5.83",
+   "56.1",
+   "658.5"
+  ],
+  "text": "Data02 also records the individual vocal tokens emitted during a trial (VR1--VR19), which\nlets us ask whether playback changes only the probability of calling or also the\ncomposition of the resulting sequence. Natural calls produce 292 tokens across 139 trials\nagainst 24 tokens across 139 controls (mean 2.10 versus 0.173); the share of trials with\nany vocalisation is 56.1\\% versus 5.0\\% (Mann--Whi"
+ },
+ {
+  "a": 271,
+  "b": 280,
+  "words": 101,
+  "distinct": 22,
+  "in_tab": 7,
+  "only_prose": [
+   "0.300",
+   "0.356",
+   "0.467",
+   "0.553",
+   "0.566",
+   "0.611",
+   "0.645",
+   "0.670",
+   "0.676",
+   "0.704",
+   "0.832",
+   "0.844",
+   "0.886",
+   "0.988",
+   "64"
+  ],
+  "all": [
+   "0.300",
+   "0.356",
+   "0.467",
+   "0.468",
+   "0.553",
+   "0.566",
+   "0.611",
+   "0.645",
+   "0.670",
+   "0.676",
+   "0.704",
+   "0.832",
+   "0.844",
+   "0.875",
+   "0.886",
+   "0.988",
+   "02",
+   "1.000",
+   "108",
+   "24",
+   "40",
+   "64"
+  ],
+  "text": "Because a three-class problem can hide a clean binary split, we also fit two hierarchical\nrandom-forest classifiers. Flat versus non-flat reaches AUC 0.704\nand balanced accuracy 0.670 on 108 recordings. Among the non-flat calls, mod versus tv\nusing the six acoustic features reaches AUC 0.611 (0.300--0.844) and balanced accuracy\n0.553 on 64 recordings. Adding the missing indicators produces AUC 1.0"
+ },
+ {
+  "a": 670,
+  "b": 678,
+  "words": 92,
+  "distinct": 22,
+  "in_tab": 5,
+  "only_prose": [
+   "0.505",
+   "0.548",
+   "0.556",
+   "0.598",
+   "0.630",
+   "0.646",
+   "0.676",
+   "0.719",
+   "12.14",
+   "14.70",
+   "16.65",
+   "20.54",
+   "24.88",
+   "5.82",
+   "7.17",
+   "8.69",
+   "9.84"
+  ],
+  "all": [
+   "0.505",
+   "0.548",
+   "0.556",
+   "0.598",
+   "0.606",
+   "0.630",
+   "0.646",
+   "0.676",
+   "0.719",
+   "100",
+   "12.14",
+   "14.70",
+   "150",
+   "16.65",
+   "20.54",
+   "24.88",
+   "5.82",
+   "50",
+   "7.17",
+   "8",
+   "8.69",
+   "9.84"
+  ],
+  "text": "Table~\\ref{tab:pred} gives predicted values at Npenguins equal to its median of 8, in\nthe commuting context. For flat, the response probabilities at 50, 100 and 150~m are\n0.606, 0.556 and 0.505; approach medians are 8.69, 14.70 and 24.88~s. For mod they are\n0.646, 0.598 and 0.548 with approach medians 7.17, 12.14 and 20.54~s. For tv they are\n0.719, 0.676 and 0.630 with approach medians 5.82, 9.84 "
+ },
+ {
+  "a": 419,
+  "b": 425,
+  "words": 65,
+  "distinct": 21,
+  "in_tab": 20,
+  "only_prose": [
+   "124.9"
+  ],
+  "all": [
+   "0.5",
+   "0.7",
+   "106.2",
+   "124.4",
+   "124.9",
+   "134.2",
+   "134.8",
+   "143.7",
+   "147.6",
+   "152.0",
+   "173.8",
+   "41.1",
+   "42.8",
+   "44.6",
+   "78.5",
+   "82.0",
+   "83.6",
+   "85.3",
+   "86.7",
+   "87.4",
+   "95"
+  ],
+  "text": "At the potential-recognition threshold $F=0.5$ the distances are 85.3~m (95\\% CI\n83.6--87.4) for flat, 147.6~m (143.7--152.0) for mod and 134.8~m (134.2--173.8) for tv.\nAt the reliable-recognition threshold $F=0.7$ they fall to 42.8~m (41.1--44.6), 82.0~m\n(78.5--86.7) and 124.4~m (106.2--124.9). The ordering at $F=0.7$ is tv, mod, flat, while\nat $F=0.5$ mod slightly exceeds tv. The practical concl"
+ },
+ {
+  "a": 638,
+  "b": 647,
+  "words": 118,
+  "distinct": 21,
+  "in_tab": 13,
+  "only_prose": [
+   "0.051",
+   "0.356",
+   "0.453",
+   "0.548",
+   "0.677",
+   "0.710",
+   "1.109",
+   "1.848"
+  ],
+  "all": [
+   "0.040",
+   "0.051",
+   "0.125",
+   "0.356",
+   "0.453",
+   "0.478",
+   "0.548",
+   "0.677",
+   "0.710",
+   "1",
+   "1.109",
+   "1.848",
+   "10",
+   "2.65",
+   "20",
+   "21.7",
+   "4",
+   "60",
+   "87.47",
+   "9",
+   "97"
+  ],
+  "text": "Sequence length tracks the group-size effect: Spearman $\\rho=-0.478$ ($p=2.65\\times10^{-9}$)\nbetween tokens and group size, with mean 1.848 tokens in groups of 1--4 and 0.710 in\ngroups of 20 or more. Distance has no detectable effect on token count ($\\rho=0.051$,\n$p=0.548$). Call-type matching is weak: 97 observed matches versus 87.47 expected under\nrandom type choice, a lift of 1.109 ($p=0.125$)."
+ },
+ {
+  "a": 367,
+  "b": 378,
+  "words": 141,
+  "distinct": 20,
+  "in_tab": 15,
+  "only_prose": [
+   "0.0088",
+   "0.9968",
+   "366.746",
+   "366.768",
+   "67.59"
+  ],
+  "all": [
+   "0.0088",
+   "0.0348",
+   "0.0398",
+   "0.0629",
+   "0.0717",
+   "0.0761",
+   "0.0911",
+   "0.1164",
+   "0.2247",
+   "0.9968",
+   "185.70",
+   "2",
+   "36.03",
+   "366.746",
+   "366.768",
+   "435.05",
+   "502.64",
+   "6195.06",
+   "67.59",
+   "69.84"
+  ],
+  "text": "Table~\\ref{tab:p2fit} reports the comparison. For flat, Hill is best on every criterion:\nAIC 36.03 versus 69.84 for logit, 185.70 for exponential and 6195.06 for power; LODO-RMSE\n0.0348 versus 0.0398, 0.0761 and 0.2247; $R^2=0.9968$. For mod, AIC prefers logit\n(435.05) over Hill (502.64), but LODO prefers Hill (0.0629) over logit (0.0717). The\nconflict is exactly the one anticipated: AIC rewards t"
+ },
+ {
+  "a": 195,
+  "b": 200,
+  "words": 56,
+  "distinct": 19,
+  "in_tab": 19,
+  "only_prose": [],
+  "all": [
+   "0",
+   "0.829",
+   "02",
+   "1.000",
+   "10",
+   "108",
+   "108.0",
+   "17",
+   "2",
+   "24",
+   "3.53",
+   "4",
+   "40",
+   "44",
+   "54",
+   "6",
+   "7.47",
+   "74.27",
+   "84"
+  ],
+  "text": "Table~\\ref{tab:audit} reports the audit. F02 is missing in 84/108 recordings, with a\nperfect three-group separation: 44/44 flat, 40/40 mod and 0/24 tv ($\\chi^2=108.0$,\n$p=3.53\\times10^{-24}$, Cram\\'er's $V=1.000$). Pulse rate is missing in 54/108: 44/44\nflat, 6/40 mod and 4/24 tv ($\\chi^2=74.27$, $p=7.47\\times10^{-17}$, $V=0.829$). These are\nnot mild imbalances: F02 is a deterministic function of "
+ },
+ {
+  "a": 731,
+  "b": 740,
+  "words": 107,
+  "distinct": 19,
+  "in_tab": 14,
+  "only_prose": [
+   "0.047",
+   "0.049",
+   "0.119",
+   "0.182",
+   "0.573"
+  ],
+  "all": [
+   "0.047",
+   "0.049",
+   "0.063",
+   "0.119",
+   "0.145",
+   "0.182",
+   "0.187",
+   "0.189",
+   "0.282",
+   "0.339",
+   "0.426",
+   "0.456",
+   "0.546",
+   "0.573",
+   "0.701",
+   "0.748",
+   "0.763",
+   "1",
+   "4"
+  ],
+  "text": "Table~\\ref{tab:p4} reports total-order Sobol indices. Context dominates in every call\ntype: 0.701 for flat, 0.763 for mod and 0.748 for tv. Distance is second: 0.426, 0.282\nand 0.339. Group size is third: 0.187, 0.189 and 0.145. The first-order indices show the\nsame ordering: context 0.456, 0.573 and 0.546; distance 0.182, 0.119 and 0.145; group\n0.047, 0.063 and 0.049. The sum of first-order indic"
+ },
+ {
+  "a": 652,
+  "b": 660,
+  "words": 85,
+  "distinct": 17,
+  "in_tab": 6,
+  "only_prose": [
+   "0.0023",
+   "0.0159",
+   "0.036",
+   "0.087",
+   "0.116",
+   "0.132",
+   "0.214",
+   "0.389",
+   "0.841",
+   "1.58",
+   "28"
+  ],
+  "all": [
+   "0.0023",
+   "0.0159",
+   "0.036",
+   "0.087",
+   "0.116",
+   "0.132",
+   "0.133",
+   "0.214",
+   "0.389",
+   "0.456",
+   "0.841",
+   "1.24",
+   "1.58",
+   "28",
+   "47",
+   "5",
+   "78"
+  ],
+  "text": "For responders only, we fit lognormal models to head-up latency ($n=47$), approach\nlatency ($n=28$) and vocal-latency ($n=78$). Head-up latency has no significant\ncovariate: the distance coefficient is 0.116 (SE 0.133, $p=0.389$) and the group-size\ncoefficient is $-0.036$ ($p=0.841$). Approach latency increases with distance:\ncoefficient 0.456 (SE 0.132, $p=0.0023$), so each standard deviation of "
+ },
+ {
+  "a": 152,
+  "b": 159,
+  "words": 77,
+  "distinct": 16,
+  "in_tab": 5,
+  "only_prose": [
+   "0.527",
+   "0.591",
+   "0.82",
+   "128",
+   "256",
+   "300",
+   "32",
+   "350",
+   "64",
+   "7.1",
+   "900"
+  ],
+  "all": [
+   "0.527",
+   "0.591",
+   "0.82",
+   "1",
+   "128",
+   "16",
+   "18",
+   "256",
+   "300",
+   "32",
+   "350",
+   "4",
+   "64",
+   "7.1",
+   "8",
+   "900"
+  ],
+  "text": "The nine propagation files correspond to three call types and three correlation measures\n(spectrogram, amplitude spectrum and amplitude envelope). Each has 300 rows and seven\ncolumns for distances 4, 8, 16, 32, 64, 128 and 256~m, giving 18{,}900 values of which\n1{,}350 (7.1\\%) are missing. A row is an individual recording, not a repeated-measures\nsubject: the cross-distance correlation for flat sp"
+ },
+ {
+  "a": 607,
+  "b": 615,
+  "words": 95,
+  "distinct": 15,
+  "in_tab": 6,
+  "only_prose": [
+   "0.355",
+   "0.596",
+   "121",
+   "14",
+   "28",
+   "35.5",
+   "49",
+   "5.90",
+   "98.83"
+  ],
+  "all": [
+   "0.355",
+   "0.596",
+   "1.88",
+   "10",
+   "121",
+   "14",
+   "18",
+   "2",
+   "28",
+   "33",
+   "35.5",
+   "49",
+   "5.90",
+   "7",
+   "98.83"
+  ],
+  "text": "The eight binary combinations of head-up, approach and vocalisation are not uniformly\ndistributed: $\\chi^2=98.83$ with 7 degrees of freedom, $p=1.88\\times10^{-18}$ and\nCram\\'er's $V=0.596$. The all-absent combination is 49 call trials versus 121 control\ntrials. The full triple response (head-up, approach and vocalisation) occurs in 14 call\ntrials and zero control trials. Head-up plus vocalisation "
+ },
+ {
+  "a": 129,
+  "b": 136,
+  "words": 93,
+  "distinct": 14,
+  "in_tab": 14,
+  "only_prose": [],
+  "all": [
+   "01",
+   "02",
+   "108",
+   "11",
+   "24",
+   "25",
+   "4",
+   "40",
+   "44",
+   "50",
+   "54",
+   "6",
+   "75",
+   "84"
+  ],
+  "text": "Data01 has 108 rows and 11 columns: date, location, call type, duration, F01, F02, peak\nfrequency, three spectral quartiles (Q25, Q50, Q75) and pulse rate. The call types are\nflat (44 recordings), mod (40) and tv (24). Duration, F01, peak frequency and the three\nquartiles are complete. F02 is missing in 84 of 108 rows and pulse rate in 54 of 108.\nThe missingness is not scattered: F02 is missing fo"
+ },
+ {
+  "a": 380,
+  "b": 394,
+  "words": 179,
+  "distinct": 14,
+  "in_tab": 7,
+  "only_prose": [
+   "0.0538",
+   "0.1482",
+   "1.63",
+   "147.9",
+   "148.1",
+   "4.2",
+   "95.8"
+  ],
+  "all": [
+   "0.0348",
+   "0.0538",
+   "0.0629",
+   "0.1482",
+   "0.2",
+   "1.63",
+   "100",
+   "147.9",
+   "148.1",
+   "4.2",
+   "50",
+   "500",
+   "7",
+   "95.8"
+  ],
+  "text": "The endpoint behaviour matters for extrapolation. LODO-RMSE restricted to the two\nendpoint distances is 0.0348 for flat Hill (the full-range value), 0.0538 for mod Hill\n(better than its full-range 0.0629) and 0.1482 for tv logit, which is 1.63 times its\nfull-range value. The tv fit is therefore the least reliable when asked to extrapolate\nbeyond the observed grid, even though it has the best raw l"
+ },
+ {
+  "a": 427,
+  "b": 434,
+  "words": 95,
+  "distinct": 14,
+  "in_tab": 12,
+  "only_prose": [
+   "1.571",
+   "600.6"
+  ],
+  "all": [
+   "0.01",
+   "0.222",
+   "0.57",
+   "0.6",
+   "1.571",
+   "111.7",
+   "120.1",
+   "130.4",
+   "147.0",
+   "2.74",
+   "3.65",
+   "600.6",
+   "61.6",
+   "65.0"
+  ],
+  "text": "The sensitivity of the threshold distance to the recognition criterion is the slope\n$\\Delta d/\\Delta F$ per 0.01 change in $F$. The selected slopes are $-2.74$~m for flat,\n$-3.65$~m for mod and $-0.57$~m for tv. The tv slope is the smallest, so tv loses the\nleast range when the criterion is tightened, but its logit curvature parameter\n$k=0.222$ has standard error 600.6 and is weakly identified; th"
+ },
+ {
+  "a": 231,
+  "b": 237,
+  "words": 77,
+  "distinct": 13,
+  "in_tab": 12,
+  "only_prose": [
+   "23.5"
+  ],
+  "all": [
+   "0.367",
+   "0.383",
+   "0.394",
+   "01",
+   "23.5",
+   "25",
+   "274.5",
+   "287.0",
+   "298.0",
+   "75",
+   "829.5",
+   "831.0",
+   "916.0"
+  ],
+  "text": "Table~\\ref{tab:descriptive} gives medians and interquartile ranges. The three call types\nare much more similar than a naive inspection suggests. Duration medians are 0.367~s\n(flat), 0.394~s (mod) and 0.383~s (tv). F01 medians are 298.0, 287.0 and 274.5~Hz, a\ngradient of about 23.5~Hz from flat to tv; peak-frequency medians are 916.0, 831.0 and\n829.5~Hz. Q25, Q75, bandwidth and Bowley skewness are "
+ },
+ {
+  "a": 543,
+  "b": 554,
+  "words": 122,
+  "distinct": 13,
+  "in_tab": 7,
+  "only_prose": [
+   "0.0049",
+   "0.240",
+   "0.347",
+   "0.502",
+   "0.543",
+   "1.6"
+  ],
+  "all": [
+   "0.0049",
+   "0.0139",
+   "0.0145",
+   "0.240",
+   "0.347",
+   "0.502",
+   "0.543",
+   "0.546",
+   "1.6",
+   "1.821",
+   "10.39",
+   "16.19",
+   "6.67"
+  ],
+  "text": "The GLMM is a Bayesian mixed model with random intercepts for playback track and\nexperiment. It gives a natural-call OR of 10.39 (6.67--16.19) and a group-size OR of\n0.347 (0.240--0.502). The group-size effect is therefore about 1.6 times larger on the\nlog-odds scale than the GEE estimate. This is an estimand difference, not instability:\nthe GEE is population-averaged and only corrects standard er"
+ },
+ {
+  "a": 556,
+  "b": 562,
+  "words": 79,
+  "distinct": 13,
+  "in_tab": 2,
+  "only_prose": [
+   "0.037",
+   "0.264",
+   "0.299",
+   "0.411",
+   "0.417",
+   "0.439",
+   "0.633",
+   "0.702",
+   "0.730",
+   "0.974",
+   "1.649"
+  ],
+  "all": [
+   "0.0015",
+   "0.037",
+   "0.264",
+   "0.299",
+   "0.411",
+   "0.417",
+   "0.439",
+   "0.633",
+   "0.702",
+   "0.730",
+   "0.974",
+   "1.649",
+   "23"
+  ],
+  "text": "The group-size effect is not confined to the composite response. Fitting the same GEE\nseparately to each behaviour gives group-size odds ratios of 0.439 (0.264--0.730,\n$p=0.0015$) for head-up, 0.702 (0.299--1.649, $p=0.417$) for approach and 0.633\n(0.411--0.974, $p=0.037$) for vocalisation. Head-up and vocalisation therefore carry the\ngroup-size signal, whereas approach is rare enough ($n=23$ posi"
+ },
+ {
+  "a": 662,
+  "b": 668,
+  "words": 67,
+  "distinct": 13,
+  "in_tab": 0,
+  "only_prose": [
+   "0.0016",
+   "0.0073",
+   "0.073",
+   "0.089",
+   "0.091",
+   "0.106",
+   "0.235",
+   "0.244",
+   "0.395",
+   "1.10",
+   "1.27",
+   "1.28",
+   "1.5"
+  ],
+  "all": [
+   "0.0016",
+   "0.0073",
+   "0.073",
+   "0.089",
+   "0.091",
+   "0.106",
+   "0.235",
+   "0.244",
+   "0.395",
+   "1.10",
+   "1.27",
+   "1.28",
+   "1.5"
+  ],
+  "text": "Latency is observed only for responders, so the conditional estimates could be biased by\nselective non-response. We therefore refit the three models after assigning every\nnon-responder a censored latency equal to 1.5 times the observed maximum: the distance\ncoefficient becomes 0.244 (SE 0.089, $p=0.0073$, multiplier 1.28) for head-up, 0.235\n(0.073, $p=0.0016$, 1.27) for approach and 0.091 (0.106, "
+ },
+ {
+  "a": 93,
+  "b": 103,
+  "words": 135,
+  "distinct": 12,
+  "in_tab": 1,
+  "only_prose": [
+   "1977",
+   "2000",
+   "2002",
+   "2005",
+   "2011",
+   "2012",
+   "2015",
+   "2019",
+   "2020",
+   "2024",
+   "2035"
+  ],
+  "all": [
+   "1977",
+   "2000",
+   "2002",
+   "2005",
+   "2011",
+   "2012",
+   "2015",
+   "2019",
+   "2020",
+   "2024",
+   "2035",
+   "8"
+  ],
+  "text": "The African penguin is listed as Critically Endangered \\cite{iucn2024} \\cite{sherley2020}. The\npopulation is declining at about 8\\% per year, and some projections place wild extinction\nnear 2035. The species breeds, moults and rests on land but forages in an open marine\nenvironment where individuals are separated by tens to hundreds of metres and where waves,\nlight and visibility make visual signa"
+ },
+ {
+  "a": 202,
+  "b": 211,
+  "words": 103,
+  "distinct": 12,
+  "in_tab": 10,
+  "only_prose": [
+   "0.0315",
+   "0.333"
+  ],
+  "all": [
+   "0.0315",
+   "0.333",
+   "0.383",
+   "0.452",
+   "0.456",
+   "0.884",
+   "0.915",
+   "0.934",
+   "0.941",
+   "0.950",
+   "1.000",
+   "50"
+  ],
+  "text": "The consequence for classification is shown in Table~\\ref{tab:classifier}. Under\nrepeated stratified five-fold cross-validation with ten repeats (50 folds), a random\nforest using six complete acoustic features with training-fold median imputation reaches\nbalanced accuracy 0.456; an SVM reaches 0.452 and a multinomial\nlogit 0.383. All three are statistically indistinguishable from the 0.333 chance "
+ },
+ {
+  "a": 453,
+  "b": 458,
+  "words": 57,
+  "distinct": 12,
+  "in_tab": 6,
+  "only_prose": [
+   "0.10",
+   "1.76",
+   "256",
+   "343",
+   "6.02",
+   "80"
+  ],
+  "all": [
+   "0.10",
+   "1",
+   "1.76",
+   "10",
+   "2",
+   "20",
+   "256",
+   "343",
+   "4",
+   "5",
+   "6.02",
+   "80"
+  ],
+  "text": "A spherical wave loses $20\\log_{10}(d_2/d_1)$ decibels when distance doubles, i.e.\n6.02~dB per doubling. Atmospheric absorption at 1~kHz, 20$^\\circ$C and 80\\% relative\nhumidity is about 5~dB/km, and sea-surface roughness adds a path-difference term. Using\na grazing angle of 10$^\\circ$, sound speed 343~m/s and roughness height 0.10~m, the\nroughness loss at the seven distances totals 1.76~dB. The ph"
+ },
+ {
+  "a": 763,
+  "b": 769,
+  "words": 75,
+  "distinct": 12,
+  "in_tab": 8,
+  "only_prose": [
+   "0.539",
+   "0.558",
+   "0.567",
+   "64"
+  ],
+  "all": [
+   "0.2",
+   "0.539",
+   "0.558",
+   "0.567",
+   "121.5",
+   "137.0",
+   "145.0",
+   "146.1",
+   "186.6",
+   "4",
+   "64",
+   "91.2"
+  ],
+  "text": "The $E=0.2$ radius is 121.5~m for flat, 186.6~m\nfor mod and 145.0~m for tv, with bootstrap intervals given in Table~\\ref{tab:p4}. The half-maximum radius is 91.2, 146.1 and\n137.0~m respectively. At 4~m the index values are 0.539, 0.558 and 0.567, so the three\ncall types are nearly equivalent at close range; differentiation emerges beyond about\n64~m, where flat falls fastest. The wide tv interval r"
+ },
+ {
+  "a": 931,
+  "b": 938,
+  "words": 85,
+  "distinct": 12,
+  "in_tab": 8,
+  "only_prose": [
+   "03",
+   "04",
+   "05",
+   "3.11"
+  ],
+  "all": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "1",
+   "11",
+   "18",
+   "2",
+   "3",
+   "3.11",
+   "4"
+  ],
+  "text": "All computations used Python 3.11.18 with NumPy, pandas, SciPy, scikit-learn,\nstatsmodels and SALib; figures used Matplotlib; the paper used XeLaTeX with the\n\\texttt{apmcmthesis} class. The analysis is fully scripted. The main entry points are\n\\texttt{01\\_p1.py} (missingness and classification), \\texttt{02\\_p2.py} and\n\\texttt{02b\\_p2\\_post.py} (propagation models), \\texttt{03\\_p3.py} (playback res"
+ },
+ {
+  "a": 329,
+  "b": 334,
+  "words": 60,
+  "distinct": 11,
+  "in_tab": 3,
+  "only_prose": [
+   "0.176",
+   "0.276",
+   "0.758",
+   "0.808",
+   "0.827",
+   "0.970",
+   "256",
+   "90.60"
+  ],
+  "all": [
+   "0.176",
+   "0.250",
+   "0.276",
+   "0.758",
+   "0.808",
+   "0.827",
+   "0.970",
+   "21",
+   "256",
+   "4",
+   "90.60"
+  ],
+  "text": "The three components are strongly redundant: the spectrogram and amplitude-spectrum\ncorrelations have Pearson $r=0.970$, and the first principal component of the 21\ncall-type-by-distance composite profiles explains 90.60\\% of their variance. Averaging therefore reduces\nmeasurement noise without changing the shape. At 4~m the composite fidelity is 0.827 for\nflat, 0.808 for mod and 0.758 for tv. At "
+ },
+ {
+  "a": 15,
+  "b": 25,
+  "words": 36,
+  "distinct": 10,
+  "in_tab": 7,
+  "only_prose": [
+   "0.05",
+   "0.85",
+   "0.95"
+  ],
+  "all": [
+   "0.05",
+   "0.60",
+   "0.85",
+   "0.95",
+   "10",
+   "2",
+   "3",
+   "4",
+   "5",
+   "8"
+  ],
+  "text": "\\setlength{\\intextsep}{8pt plus 2pt minus 2pt}\n\\setlength{\\textfloatsep}{10pt plus 2pt minus 3pt}\n\\setlength{\\floatsep}{8pt plus 2pt minus 2pt}\n\\renewcommand{\\topfraction}{0.95}\n\\renewcommand{\\bottomfraction}{0.60}\n\\renewcommand{\\textfraction}{0.05}\n\\renewcommand{\\floatpagefraction}{0.85}\n\\setcounter{topnumber}{4}\n\\setcounter{bottomnumber}{2}\n\\setcounter{totalnumber}{5}\n\\raggedbottom"
+ },
+ {
+  "a": 105,
+  "b": 111,
+  "words": 85,
+  "distinct": 10,
+  "in_tab": 6,
+  "only_prose": [
+   "03",
+   "256",
+   "278",
+   "300"
+  ],
+  "all": [
+   "01",
+   "02",
+   "03",
+   "108",
+   "11",
+   "139",
+   "256",
+   "278",
+   "300",
+   "4"
+  ],
+  "text": "The provided data contain three complementary views of the same system. Data01 gives 11\nrecorded variables for 108 individual calls. Data02 gives 278 playback rows forming 139\nnatural-call/control pairs. Data03--Data11 give nine correlation tables, each with 300 rows\nand seven distances from 4 to 256~m. The three sources were collected at different scales\nand cannot be merged naively: the recordin"
+ },
+ {
+  "a": 213,
+  "b": 217,
+  "words": 56,
+  "distinct": 10,
+  "in_tab": 4,
+  "only_prose": [
+   "0.024",
+   "0.051",
+   "0.077",
+   "0.101",
+   "0.276",
+   "0.390"
+  ],
+  "all": [
+   "0.024",
+   "0.026",
+   "0.051",
+   "0.077",
+   "0.101",
+   "0.276",
+   "0.390",
+   "0.456",
+   "01",
+   "02"
+  ],
+  "text": "Permutation importance confirms the mechanism. In the full arm the F02 indicator has\nimportance 0.390 (SD 0.026) and the pulse-rate indicator 0.276 (SD 0.051), while every\nacoustic feature stays at or below 0.024. In the acoustic-only arm the largest importance\nis F01 at 0.101 (SD 0.077). We therefore exclude all missing-value indicators from every\ndownstream model and treat 0.456 as the honest me"
+ },
+ {
+  "a": 778,
+  "b": 782,
+  "words": 61,
+  "distinct": 8,
+  "in_tab": 8,
+  "only_prose": [],
+  "all": [
+   "0.75",
+   "1.23",
+   "1.32",
+   "200",
+   "3.13",
+   "3.95",
+   "4.45",
+   "50"
+  ],
+  "text": "where $P_c(d,n)$ is the fitted response probability for call type $c$ and\n$\\widehat{p}(n)$ is the observed relative frequency of group size $n$. At 50~m a single playback is expected to recruit 3.13\nindividuals for flat, 3.95 for mod and 4.45 for tv. At 200~m the expectations fall to\n0.75, 1.32 and 1.23. The ordering at 200~m is mod, tv, flat, which matches the radius\nordering and confirms that fl"
+ },
+ {
+  "a": 855,
+  "b": 860,
+  "words": 63,
+  "distinct": 8,
+  "in_tab": 3,
+  "only_prose": [
+   "0.15",
+   "0.19",
+   "0.28",
+   "0.43",
+   "0.76"
+  ],
+  "all": [
+   "0.15",
+   "0.19",
+   "0.28",
+   "0.43",
+   "0.70",
+   "0.76",
+   "0.8",
+   "4"
+  ],
+  "text": "The P4 score is more sensitive to context than to any other input: total Sobol indices\n0.70--0.76 for context versus 0.28--0.43 for distance and 0.15--0.19 for group size. The\ncall-type ranking flips when the response multiplier falls below about 0.8 and is stable\nunder uniform fidelity loss. Expected responders use the empirical group-size\ndistribution, and the partial correlations in \\texttt{p4\\"
+ },
+ {
+  "a": 62,
+  "b": 67,
+  "words": 68,
+  "distinct": 7,
+  "in_tab": 3,
+  "only_prose": [
+   "1.6",
+   "13",
+   "65",
+   "87"
+  ],
+  "all": [
+   "0.58",
+   "1.6",
+   "13",
+   "29",
+   "3",
+   "65",
+   "87"
+  ],
+  "text": "For Problem~3 natural calls elicit a response in 65\\% of trials against 13\\% for\ncontrols. The strongest and least expected result is a negative group-size effect:\nresponse probability per standard deviation of group size is 0.58, falling from 87\\% in\nthe smallest groups to 29\\% in groups of twenty or more, while approach latency rises\nwith distance by a factor of 1.6 per standard deviation. A qui"
+ },
+ {
+  "a": 717,
+  "b": 723,
+  "words": 77,
+  "distinct": 7,
+  "in_tab": 5,
+  "only_prose": [
+   "0.826",
+   "7.461"
+  ],
+  "all": [
+   "0",
+   "0.826",
+   "1",
+   "1.000",
+   "2",
+   "3",
+   "7.461"
+  ],
+  "text": "where $F_c(d)$ is the LODO-selected fidelity curve from Problem~2, $P_c(d)$ is the\ncall-only GEE response probability from Problem~3, and $C_k$ is the context multiplier\nestimated as the exponentiated GEE context coefficient: commuting 1.000, after 0.826 and\nsearching 7.461. We call $E$ a \\emph{relative effectiveness score}, not an expected\nprobability: $F$ and $P$ lie in $[0,1]$, but $C_k$ can ex"
+ },
+ {
+  "a": 872,
+  "b": 881,
+  "words": 116,
+  "distinct": 7,
+  "in_tab": 7,
+  "only_prose": [],
+  "all": [
+   "0.277",
+   "0.597",
+   "01",
+   "02",
+   "108",
+   "139",
+   "90"
+  ],
+  "text": "The limitations are equally explicit. Data01 has 108 calls and the missingness is not\nmissing at random, so the acoustic-only interval (0.277--0.597) cannot be narrowed without\nnew recordings. Data02 is unbalanced in distance and group size, and 90 of 139 pairs differ\nin distance between the call and control rows, so the paired design controls the\nexperiment-level contrast but cannot recover a cle"
+ },
+ {
+  "a": 463,
+  "b": 464,
+  "words": 9,
+  "distinct": 6,
+  "in_tab": 0,
+  "only_prose": [
+   "0.005",
+   "1.26",
+   "1.76",
+   "256",
+   "36.12",
+   "39.14"
+  ],
+  "all": [
+   "0.005",
+   "1.26",
+   "1.76",
+   "256",
+   "36.12",
+   "39.14"
+  ],
+  "text": "with $\\alpha_{\\mathrm{atm}}=0.005$~dB/m. At 256~m, $L_{\\mathrm{phys}}=36.12+1.26+1.76\n=39.14$~dB."
+ },
+ {
+  "a": 840,
+  "b": 847,
+  "words": 100,
+  "distinct": 6,
+  "in_tab": 6,
+  "only_prose": [],
+  "all": [
+   "0.5",
+   "10",
+   "134.2",
+   "173.8",
+   "2",
+   "5"
+  ],
+  "text": "The P2 result is robust to the model family for flat (Hill wins AIC, BIC, LODO and\nbootstrap selection) and for tv at the strict threshold. The mod result is the one place\nwhere the criterion matters: AIC prefers logit, LODO prefers Hill, and we report both and\nuse Hill in the main index. The tv threshold interval is wide because its logit curvature\nis weakly identified; the $F=0.5$ interval 134.2"
+ },
+ {
+  "a": 535,
+  "b": 538,
+  "words": 23,
+  "distinct": 5,
+  "in_tab": 5,
+  "only_prose": [],
+  "all": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "text": "\\operatorname{logit}P(Y_{ij}=1)=\\beta_0+\\beta_1\\mathrm{Type}_{ij}\n+\\beta_2\\mathrm{Context}_{ij}+\\beta_3 z(\\mathrm{Distance}_{ij})\n+\\beta_4 z(\\mathrm{Npenguins}_{ij})+u_i,\n\\label{eq:gee}"
+ },
+ {
+  "a": 702,
+  "b": 707,
+  "words": 62,
+  "distinct": 5,
+  "in_tab": 0,
+  "only_prose": [
+   "0.537",
+   "1.439",
+   "521.71",
+   "531.19",
+   "9.48"
+  ],
+  "all": [
+   "0.537",
+   "1.439",
+   "521.71",
+   "531.19",
+   "9.48"
+  ],
+  "text": "The count model for vocalisation adds a distributional check. A negative binomial model\nhas AIC 531.19 with dispersion 1.439; a zero-inflated negative binomial model has AIC\n521.71 with dispersion 0.537, an improvement of 9.48. The zero-inflation component is\ntherefore supported, which is consistent with the many zero counts among controls. We do\nnot over-interpret the count model because the zero"
+ },
+ {
+  "a": 818,
+  "b": 830,
+  "words": 150,
+  "distinct": 5,
+  "in_tab": 4,
+  "only_prose": [
+   "0.76"
+  ],
+  "all": [
+   "0.2",
+   "0.7",
+   "0.70",
+   "0.76",
+   "20"
+  ],
+  "text": "Three conservation recommendations follow, each with an explicit condition. First,\nprotect quiet calling habitat and reduce vessel and machinery noise near colonies and\nforaging fronts; the context Sobol index (0.70--0.76) shows that the acoustic and\nbehavioural setting dominates the choice of call type. Second, match the call type to the\nobjective rather than declaring one universal winner: mod m"
+ },
+ {
+  "a": 38,
+  "b": 42,
+  "words": 53,
+  "distinct": 4,
+  "in_tab": 3,
+  "only_prose": [
+   "256"
+  ],
+  "all": [
+   "108",
+   "139",
+   "256",
+   "4"
+  ],
+  "text": "African penguins (\\textit{Spheniscus demersus}) are critically endangered, and their\nsurvival depends on acoustic contact at sea where vision is unreliable. We model the\nacoustic structure, propagation loss, behavioural response and conservation value of\nthree sea-surface call types (flat, modulated and two-voice) from 108 call recordings,\n139 paired playback trials and nine propagation tables spa"
+ },
+ {
+  "a": 44,
+  "b": 51,
+  "words": 88,
+  "distinct": 4,
+  "in_tab": 1,
+  "only_prose": [
+   "0.33",
+   "0.46",
+   "0.95"
+  ],
+  "all": [
+   "0.33",
+   "0.46",
+   "0.95",
+   "1"
+  ],
+  "text": "For Problem~1 we audit missingness before modelling it and find that it is not a nuisance\nbut a fingerprint of the recording protocol. Two acoustic variables are absent in\nmutually exclusive subsets of the three call types, and a classifier that sees only the\ntwo missing-value indicators reaches 0.95 balanced accuracy while six genuine acoustic\nfeatures reach 0.46, barely above the 0.33 random lev"
+ },
+ {
+  "a": 165,
+  "b": 178,
+  "words": 156,
+  "distinct": 4,
+  "in_tab": 4,
+  "only_prose": [],
+  "all": [
+   "0",
+   "01",
+   "1",
+   "4"
+  ],
+  "text": "\\item Recordings in Data01 are independent samples of the three call types. Missingness\nis allowed to depend on call type and recording batch, but not on the unobserved value\nitself beyond that dependence.\n\\item The composite fidelity $F$ is a normalized correlation in $[0,1]$. Near the source\nit saturates below 1 because of recording noise; it is not an absolute sound-pressure\nlevel. Comparisons "
+ },
+ {
+  "a": 219,
+  "b": 226,
+  "words": 103,
+  "distinct": 4,
+  "in_tab": 4,
+  "only_prose": [],
+  "all": [
+   "02",
+   "1.000",
+   "45",
+   "95"
+  ],
+  "text": "A protocol field such as ``F02 not measured'' is metadata, not a property of the sound;\nusing it as a predictor answers ``which protocol produced this row?'' rather than ``what\ndoes this call sound like?''. A protocol classifier at 95\\% cannot transfer to a new\nrecording team, because the missingness pattern is not a stable acoustic signature, whereas\nan acoustic classifier at 45\\% can in principl"
+ },
+ {
+  "a": 408,
+  "b": 409,
+  "words": 16,
+  "distinct": 4,
+  "in_tab": 4,
+  "only_prose": [],
+  "all": [
+   "0.30",
+   "0.50",
+   "0.60",
+   "0.70"
+  ],
+  "text": "Solving $F_c(d)=F^\\ast$ for $F^\\ast=0.30,0.50,0.60,0.70$ gives the tiered thresholds in\nTable~\\ref{tab:thresholds}. For flat Hill,"
+ },
+ {
+  "a": 834,
+  "b": 838,
+  "words": 61,
+  "distinct": 4,
+  "in_tab": 4,
+  "only_prose": [],
+  "all": [
+   "0.383",
+   "0.456",
+   "0.950",
+   "1"
+  ],
+  "text": "The P1 result is robust to the classifier family: random forest, SVM and multinomial\nlogit all give acoustic-only balanced accuracy between 0.383 and 0.456, and all give\nmissing-only accuracy 0.950. Median imputation is fitted inside each training fold, so no\ntest-fold information leaks into the acoustic arm; the only route to high accuracy is the\nmissing indicators, which we refuse to treat as ac"
+ },
+ {
+  "a": 849,
+  "b": 853,
+  "words": 60,
+  "distinct": 4,
+  "in_tab": 2,
+  "only_prose": [
+   "0.831",
+   "0.881"
+  ],
+  "all": [
+   "0.831",
+   "0.881",
+   "20",
+   "3"
+  ],
+  "text": "The P3 group-size result survives four checks: GEE, GLMM, Firth and dropping groups\nlarger than 20; the cluster bootstrap interval excludes zero. The distance null result also\nsurvives (GEE distance OR 0.881, GLMM 0.831). The latency result is conditional on\nresponding, so the total effect of distance exceeds the conditional latency effect, and the\ncount model supports zero-inflation without separ"
+ },
+ {
+  "a": 885,
+  "b": 893,
+  "words": 104,
+  "distinct": 4,
+  "in_tab": 4,
+  "only_prose": [],
+  "all": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "text": "Problem~1 shows that the acoustic features separate the three call types only weakly, and\nthat the apparent high accuracy of the full feature set is a missingness artefact rather\nthan acoustic information. Problem~2 selects a decay family per call type by held-out\ndistance, and the three types are not interchangeable: the ordering of their effective\nradii reverses between the permissive and the st"
+ },
+ {
+  "a": 311,
+  "b": 317,
+  "words": 76,
+  "distinct": 3,
+  "in_tab": 3,
+  "only_prose": [],
+  "all": [
+   "01",
+   "5",
+   "50"
+  ],
+  "text": "The acoustic evidence supports a graded rather than a categorical interpretation. Flat\ncalls have the highest F01 and peak frequency, tv calls the lowest, and mod lies between\nthem; Q50 follows the same ordering. Because flat also has the fastest propagation decay\n(Section~5), its high-frequency emphasis does not translate into a long-range advantage.\nThe measures retained for downstream work are "
+ },
+ {
+  "a": 362,
+  "b": 363,
+  "words": 13,
+  "distinct": 3,
+  "in_tab": 3,
+  "only_prose": [],
+  "all": [
+   "1",
+   "2",
+   "7"
+  ],
+  "text": "\\mathrm{LODO\\text{-}RMSE}=\\sqrt{\\frac{1}{7}\\sum_{j=1}^{7}\\left(\\hat F^{(-j)}(d_j)-F(d_j)\\right)^2}.\n\\label{eq:lodo}"
+ },
+ {
+  "a": 437,
+  "b": 441,
+  "words": 24,
+  "distinct": 3,
+  "in_tab": 2,
+  "only_prose": [
+   "06"
+  ],
+  "all": [
+   "0.5",
+   "0.7",
+   "06"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig06_thresholds.pdf}\n\\caption{Effective communication distance as a function of the recognition threshold.\nVertical lines mark $F=0.5$ and $F=0.7$.}\n\\label{fig:thr}"
+ },
+ {
+  "a": 460,
+  "b": 461,
+  "words": 13,
+  "distinct": 3,
+  "in_tab": 3,
+  "only_prose": [],
+  "all": [
+   "10",
+   "20",
+   "4"
+  ],
+  "text": "L_{\\mathrm{phys}}(d)=20\\log_{10}\\frac{d}{4}+\\alpha_{\\mathrm{atm}}(d-4)+L_{\\mathrm{rough}}(d),\n\\label{eq:phys}"
+ },
+ {
+  "a": 483,
+  "b": 487,
+  "words": 36,
+  "distinct": 3,
+  "in_tab": 0,
+  "only_prose": [
+   "08",
+   "128",
+   "6.02"
+  ],
+  "all": [
+   "08",
+   "128",
+   "6.02"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig08_physical.pdf}\n\\caption{Loss per doubling of distance in the far field. The dashed line is the\nspherical-spreading benchmark of 6.02~dB; all three call types exceed it beyond 128~m.}\n\\label{fig:phys}"
+ },
+ {
+  "a": 751,
+  "b": 760,
+  "words": 130,
+  "distinct": 3,
+  "in_tab": 2,
+  "only_prose": [
+   "0.76"
+  ],
+  "all": [
+   "0.6",
+   "0.70",
+   "0.76"
+  ],
+  "text": "Two practical readings follow. First, the total-order indices are the right quantities for\na manager who can change only one factor: context has a total effect of 0.70--0.76, while\ndistance and group size together rarely exceed 0.6. In the observed range, the behavioural\nstate of the group modulates the outcome more than a few tens of metres of separation.\nSecond, the gap between first-order and t"
+ },
+ {
+  "a": 53,
+  "b": 60,
+  "words": 90,
+  "distinct": 2,
+  "in_tab": 1,
+  "only_prose": [
+   "1.7"
+  ],
+  "all": [
+   "1.7",
+   "2"
+  ],
+  "text": "For Problem~2 the composite fidelity is the mean of spectrogram, amplitude-spectrum and\nenvelope correlations. Four decay families are fitted and compared by information\ncriteria and leave-one-distance-out cross-validation, which disagree on one call type;\nwe follow the cross-validated choice throughout. At half fidelity the effective radii\ndiffer by a factor of 1.7 across call types, and at the s"
+ },
+ {
+  "a": 69,
+  "b": 76,
+  "words": 86,
+  "distinct": 2,
+  "in_tab": 1,
+  "only_prose": [
+   "2010"
+  ],
+  "all": [
+   "2010",
+   "4"
+  ],
+  "text": "For Problem~4 a relative effectiveness score multiplies fidelity, response probability\nand a context multiplier. Global variance decomposition~\\cite{saltelli2010} attributes roughly half of the\ntotal-order variance to context and a fifth to distance, and the integrated radius is\nlargest for the modulated call, whereas the two-voice call wins at the strict threshold\nand recruits most individuals fr"
+ },
+ {
+  "a": 182,
+  "b": 189,
+  "words": 75,
+  "distinct": 2,
+  "in_tab": 2,
+  "only_prose": [],
+  "all": [
+   "0",
+   "1"
+  ],
+  "text": "Let $c\\in\\{\\mathrm{flat},\\mathrm{mod},\\mathrm{tv}\\}$ index call type, $d$ distance in\nmetres, $F_c(d)$ composite fidelity, $P_c(d)$ response probability, $C_k$ the context\nmultiplier and $E_c(d)=F_c(d)P_c(d)C_k$ the relative effectiveness score. For playback pair $i$,\n$Y_{i1}$ is the natural-call response and $Y_{i0}$ the control response. For the\nmixed models, $\\eta_{ij}$ is the linear predictor "
+ },
+ {
+  "a": 283,
+  "b": 288,
+  "words": 39,
+  "distinct": 2,
+  "in_tab": 2,
+  "only_prose": [],
+  "all": [
+   "01",
+   "02"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig01_missingness.pdf}\n\\caption{Missing-value structure in Data01. F02 is missing for every flat and mod call;\npulse rate is missing for every flat call. The pattern is a recording-protocol\nfingerprint, not random noise.}\n\\label{fig:missing}"
+ },
+ {
+  "a": 292,
+  "b": 298,
+  "words": 65,
+  "distinct": 2,
+  "in_tab": 1,
+  "only_prose": [
+   "1.5"
+  ],
+  "all": [
+   "02",
+   "1.5"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig02_descriptives.pdf}\n\\caption{Distributions of eight acoustic measures by call type. Boxes show median and\ninterquartile range; whiskers extend to 1.5 times the interquartile range. A panel shows only\nthe call types in which the measure was recorded and names the absent ones in its corner:\nF02 is absent for flat and mod, and pulse rate is absent for"
+ },
+ {
+  "a": 302,
+  "b": 307,
+  "words": 36,
+  "distinct": 2,
+  "in_tab": 1,
+  "only_prose": [
+   "03"
+  ],
+  "all": [
+   "03",
+   "50"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig03_classifier.pdf}\n\\caption{Balanced accuracy of the three feature-set arms under 50-fold repeated\nstratified cross-validation. The missing-only arm matches the full arm, which identifies\nlabel leakage through missingness.}\n\\label{fig:class}"
+ },
+ {
+  "a": 326,
+  "b": 327,
+  "words": 11,
+  "distinct": 2,
+  "in_tab": 2,
+  "only_prose": [],
+  "all": [
+   "1",
+   "3"
+  ],
+  "text": "F_c(d)=\\frac{1}{3}\\left[r^{\\mathrm{spec}}_c(d)+r^{\\mathrm{amp}}_c(d)+r^{\\mathrm{env}}_c(d)\\right].\n\\label{eq:F}"
+ },
+ {
+  "a": 346,
+  "b": 346,
+  "words": 8,
+  "distinct": 2,
+  "in_tab": 2,
+  "only_prose": [],
+  "all": [
+   "0",
+   "1"
+  ],
+  "text": "F(d)=\\frac{L}{1+\\exp\\left[k(d-d_0)\\right]}, \\label{eq:logit}"
+ },
+ {
+  "a": 416,
+  "b": 417,
+  "words": 10,
+  "distinct": 2,
+  "in_tab": 2,
+  "only_prose": [],
+  "all": [
+   "0",
+   "1"
+  ],
+  "text": "d(F^\\ast)=d_0+\\frac{1}{k}\\ln\\left(\\frac{L}{F^\\ast}-1\\right).\n\\label{eq:invlogit}"
+ },
+ {
+  "a": 516,
+  "b": 517,
+  "words": 8,
+  "distinct": 2,
+  "in_tab": 2,
+  "only_prose": [],
+  "all": [
+   "01",
+   "10"
+  ],
+  "text": "\\widehat{\\mathrm{OR}}_{\\mathrm{M}}=\\frac{n_{01}}{n_{10}},\n\\label{eq:mcnemar}"
+ },
+ {
+  "a": 519,
+  "b": 519,
+  "words": 8,
+  "distinct": 2,
+  "in_tab": 2,
+  "only_prose": [],
+  "all": [
+   "01",
+   "10"
+  ],
+  "text": "where $n_{01}$ counts call-only responses and $n_{10}$ counts control-only responses."
+ },
+ {
+  "a": 567,
+  "b": 571,
+  "words": 32,
+  "distinct": 2,
+  "in_tab": 1,
+  "only_prose": [
+   "09"
+  ],
+  "all": [
+   "09",
+   "95"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig09_response.pdf}\n\\caption{Response rates for natural calls and controls (panel a) and by context among\nnatural-call trials (panel b). Error bars are Wilson 95\\% confidence intervals.}\n\\label{fig:response}"
+ },
+ {
+  "a": 599,
+  "b": 603,
+  "words": 33,
+  "distinct": 2,
+  "in_tab": 2,
+  "only_prose": [],
+  "all": [
+   "10",
+   "95"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig10_group_size.pdf}\n\\caption{Response probability declines with group size. Shaded bands are 95\\%\nconfidence intervals; the trend remains after adjustment for distance and call type.}\n\\label{fig:group}"
+ },
+ {
+  "a": 788,
+  "b": 793,
+  "words": 35,
+  "distinct": 2,
+  "in_tab": 1,
+  "only_prose": [
+   "13"
+  ],
+  "all": [
+   "0.2",
+   "13"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig13_index.pdf}\n\\caption{Relative effectiveness score. Panel (a): $E$ versus distance with the\n$E=0.2$ threshold. Panel (b): total-order Sobol indices. Panel (c): expected responders\nversus distance, integrating over the observed group-size distribution.}\n\\label{fig:index}"
+ },
+ {
+  "a": 810,
+  "b": 815,
+  "words": 48,
+  "distinct": 2,
+  "in_tab": 1,
+  "only_prose": [
+   "14"
+  ],
+  "all": [
+   "0.2",
+   "14"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig14_sensitivity.pdf}\n\\caption{Range shift of the $E=0.2$ radius under the response multiplier $q$, uniform\nfidelity loss and threshold choice, by call type. Longer bars mean that the scenario moves\nthe radius more, so the ranking is more sensitive to that ingredient.}\n\\label{fig:tornado}"
+ },
+ {
+  "a": 864,
+  "b": 870,
+  "words": 83,
+  "distinct": 2,
+  "in_tab": 2,
+  "only_prose": [],
+  "all": [
+   "1",
+   "95"
+  ],
+  "text": "The main strength is that data quality is treated as a first-class modelling object: the\nmissingness audit changes the interpretation of Problem~1 from \"we can classify calls with\n95\\% accuracy\" to \"the labels are encoded in the recording protocol and the acoustic signal\nis nearly non-discriminative\", which protects every downstream model from leakage. Further\nstrengths are the parallel use of AIC"
+ },
+ {
+  "a": 941,
+  "b": 943,
+  "words": 34,
+  "distinct": 2,
+  "in_tab": 1,
+  "only_prose": [
+   "04"
+  ],
+  "all": [
+   "04",
+   "4"
+  ],
+  "text": "The listing below is an excerpt from the index and sensitivity solver; the complete\nsource is provided in \\texttt{code/}.\n\\lstinputlisting[language=Python,caption={Excerpt from the effectiveness-index solver (\\texttt{code/04\\_p4.py})}]{../code/04_p4.py}"
+ },
+ {
+  "a": 27,
+  "b": 29,
+  "words": 7,
+  "distinct": 1,
+  "in_tab": 0,
+  "only_prose": [
+   "00000000"
+  ],
+  "all": [
+   "00000000"
+  ],
+  "text": "\\tihao{C}\n\\baominghao{apmcm00000000}\n\\renewcommand{\\team}{Team Capmcm00000000}"
+ },
+ {
+  "a": 82,
+  "b": 84,
+  "words": 4,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "1"
+  ],
+  "text": "\\newpage\n\\setcounter{tocdepth}{1}\n\\tableofcontents"
+ },
+ {
+  "a": 86,
+  "b": 88,
+  "words": 5,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "1"
+  ],
+  "text": "\\newpage\n\\pagestyle{mainmatterstyle}\n\\setcounter{page}{1}"
+ },
+ {
+  "a": 114,
+  "b": 124,
+  "words": 130,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "1"
+  ],
+  "text": "This paper makes four contributions. First, we turn a data-quality problem into the main\nfinding of Problem~1: the two incompletely recorded measures are almost perfectly predicted\nby call type, so a high-accuracy classifier can be built from missing-value indicators\nalone. We report both arms and argue that the honest conclusion is near-random acoustic\nseparability. Second, we compare four propag"
+ },
+ {
+  "a": 349,
+  "b": 349,
+  "words": 4,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "1"
+  ],
+  "text": "F(d)=\\frac{L}{1+(d/h)^{b}}. \\label{eq:hill}"
+ },
+ {
+  "a": 353,
+  "b": 355,
+  "words": 21,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "2"
+  ],
+  "text": "\\mathrm{AIC}=n\\ln\\left(\\frac{\\mathrm{SSE}}{n}\\right)+2k,\\qquad\n\\mathrm{BIC}=n\\ln\\left(\\frac{\\mathrm{SSE}}{n}\\right)+k\\ln n,\n\\label{eq:aic}"
+ },
+ {
+  "a": 357,
+  "b": 360,
+  "words": 54,
+  "distinct": 1,
+  "in_tab": 0,
+  "only_prose": [
+   "2002"
+  ],
+  "all": [
+   "2002"
+  ],
+  "text": "where $k$ is the number of free parameters \\cite{burnham2002}. AIC and BIC reward fit but not extrapolation.\nWe therefore add leave-one-distance-out cross-validation: each of the seven distances is\nheld out in turn, the model is refitted to the other six, and the predicted value is\ncompared with the observed mean. The reported LODO-RMSE is"
+ },
+ {
+  "a": 399,
+  "b": 404,
+  "words": 36,
+  "distinct": 1,
+  "in_tab": 0,
+  "only_prose": [
+   "05"
+  ],
+  "all": [
+   "05"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig05_decay.pdf}\n\\caption{Observed composite fidelity versus distance for the three call types. Points\nare distance means; bars are standard errors. The fitted curves are the LODO-selected\nfamilies.}\n\\label{fig:decay}"
+ },
+ {
+  "a": 411,
+  "b": 412,
+  "words": 10,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "1"
+  ],
+  "text": "d(F^\\ast)=h\\left[\\left(\\frac{L}{F^\\ast}-1\\right)\\right]^{1/b},\n\\label{eq:invhill}"
+ },
+ {
+  "a": 445,
+  "b": 449,
+  "words": 33,
+  "distinct": 1,
+  "in_tab": 0,
+  "only_prose": [
+   "07"
+  ],
+  "all": [
+   "07"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig07_model_comparison.pdf}\n\\caption{Model comparison by AIC and leave-one-distance-out RMSE. The mod panel shows\nthe AIC--LODO conflict: AIC prefers logit while LODO prefers Hill.}\n\\label{fig:modelcmp}"
+ },
+ {
+  "a": 618,
+  "b": 623,
+  "words": 36,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "11"
+  ],
+  "text": "\\centering\n\\includegraphics[width=\\linewidth]{fig11_combinations.pdf}\n\\caption{Share of the eight response combinations in natural-call and control trials.\nThe all-absent cell dominates controls; the full triple response occurs only after\nnatural calls.}\n\\label{fig:combo}"
+ },
+ {
+  "a": 697,
+  "b": 699,
+  "words": 20,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "8"
+  ],
+  "text": "\\caption{Predicted response probability and median latency at Npenguins $=8$ and\ncommuting context. Latencies are conditional on responding.}\n\\label{tab:pred}"
+ },
+ {
+  "a": 725,
+  "b": 728,
+  "words": 41,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "4"
+  ],
+  "text": "The components are not assigned additive weights. The global sensitivity analysis below\ntreats distance, group size and context as inputs of the fitted surface; the Latin-hypercube\npartial correlations in \\texttt{p4\\_weights.csv} are reported as descriptive diagnostics,\nnot used to weight $E$."
+ },
+ {
+  "a": 742,
+  "b": 745,
+  "words": 22,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "1"
+  ],
+  "text": "S_i=\\frac{\\operatorname{Var}_{X_i}\\!\\left[\\mathbb{E}(E\\mid X_i)\\right]}{\\operatorname{Var}(E)},\n\\qquad\nS_i^{T}=1-\\frac{\\operatorname{Var}_{X_{-i}}\\!\\left[\\mathbb{E}(E\\mid X_{-i})\\right]}{\\operatorname{Var}(E)}.\n\\label{eq:sobol}"
+ },
+ {
+  "a": 771,
+  "b": 773,
+  "words": 26,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "4"
+  ],
+  "text": "Table~\\ref{tab:p4} integrates the fitted response probability over the empirical\ngroup-size distribution. For a group of size $n$ at distance $d$, the expected number of\nresponding individuals is"
+ },
+ {
+  "a": 907,
+  "b": 908,
+  "words": 4,
+  "distinct": 1,
+  "in_tab": 1,
+  "only_prose": [],
+  "all": [
+   "1"
+  ],
+  "text": "{\\small\n\\setlength{\\itemsep}{1pt}"
+ }
+]

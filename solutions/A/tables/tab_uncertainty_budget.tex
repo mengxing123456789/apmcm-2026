@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Uncertainty budget across the five stages. Every entry is read from a released result file; the table states how each stage's input uncertainty reaches the next stage.}
+\label{tab:uncertainty}
+\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{p{0.12\linewidth}p{0.19\linewidth}p{0.15\linewidth}p{0.29\linewidth}p{0.13\linewidth}}
+\toprule
+Stage & Input uncertainty & Propagation & Output range & Downstream effect \\
+\midrule
+P1 probability & conformal, patch level & log-ratio score & coverage 39.7\% (tiny), 100.0\% (k=30); width 0.83 & carried as $\sigma_i$ \\
+P2 grade & Monte-Carlo area draws & $|a-k|^2w_{u}$ & CV 0.19-1.05; top grade vanishes with p=0.30 & grade areas move, siting does not \\
+P3 transfer & baseline and threshold sweeps & same classifier, new scene & 6.51-19.59 km$^2$ (baseline), 11.78-22.99 km$^2$ (threshold) & exposure and demand shift \\
+P4 exposure & 20 map-and-threshold scenarios & recompute exposure per scenario & population 1,251-2,302; area 6.45-27.43 km$^2$ & flood bonus in P5 demand \\
+P5 siting & flood-map variants & re-solve p-median & shared sites 1-3/10 across the three maps & recommendation is map-sensitive \\
+\bottomrule
+\end{tabular}
+\end{table}

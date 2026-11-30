@@ -1,0 +1,98 @@
+[
+ {
+  "figure": "fig01_missingness.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695237.35,
+  "bytes": 41237
+ },
+ {
+  "figure": "fig02_descriptives.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695238.369,
+  "bytes": 84545
+ },
+ {
+  "figure": "fig03_classifier.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695238.667,
+  "bytes": 57745
+ },
+ {
+  "figure": "fig05_decay.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695239.644,
+  "bytes": 58744
+ },
+ {
+  "figure": "fig06_thresholds.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695240.011,
+  "bytes": 52730
+ },
+ {
+  "figure": "fig07_model_comparison.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695240.832,
+  "bytes": 65035
+ },
+ {
+  "figure": "fig08_physical.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695241.139,
+  "bytes": 51889
+ },
+ {
+  "figure": "fig09_response.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695241.652,
+  "bytes": 48763
+ },
+ {
+  "figure": "fig10_group_size.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695241.968,
+  "bytes": 29191
+ },
+ {
+  "figure": "fig11_combinations.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695242.294,
+  "bytes": 42314
+ },
+ {
+  "figure": "fig13_index.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695243.334,
+  "bytes": 101282
+ },
+ {
+  "figure": "fig14_sensitivity.png",
+  "status": "PASS",
+  "worst": "",
+  "defects": [],
+  "mtime": 1795695243.75,
+  "bytes": 41317
+ }
+]

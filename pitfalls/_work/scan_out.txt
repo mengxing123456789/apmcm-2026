@@ -1,0 +1,647 @@
+====== 2022年A题优秀论文.txt 2167
+   1 Introduction ... 1
+   1.1 Problem Background ... 1
+   1.2 Problem requirements ... 1
+   2 Problem analysis ... 2
+   2.1 Analysis of Question One ... 2
+   2.2 Analysis of Question Two ... 3
+   2.3 Analysis of Question Three ... 3
+   3 Model assumptions ... 3
+   4 Symbol description ... 4
+   5 Model building and solutions ... 5
+   5.1 Model buiding and solving Problem One ... 5
+   5.1.1 Image pre-processing ... 5
+   5.1.2 Pixel discriminant modeling ... 5
+   5.1.3 Pixel discriminant model solution and results ... 7
+   5.1.4 Test analysis ... 8
+   5.1.5 Short summary ... 12
+   5.2 Problem 2 Model Building and Solving ... 13
+   5.2.1 Preparation for model building ... 13
+   5.2.2 Feature-based equation of state modelling ... 13
+   5.2.3 Solution and results of feature-based equation of state model ... 16
+   5.2.4 Test analysis ... 19
+   5.2.5 Short summary ... 20
+   5.3 Model establishment and solution of problem three ... 21
+   5.3.1 Establishment of polynomial regression model ... 21
+   5.3.2 Test analysis ... 25
+   5.3.3 Short summary ... 26
+   6 Evaluation and promotion of models ... 27
+   6.1 Advantages of the model ... 27
+   6.2 Disadvantages of the model ... 27
+   6.3 Promotion of the model ... 27
+   7 References ... 27
+   imds = imageDatastore(digitDatasetPath,...
+   options = trainingOptions('sgdm',...
+   'MaxEpochs',50,...
+   'ValidationData',imdsValidation,...
+   'ValidationFrequency',5,...
+   'Verbose',false,...
+====== 2022年B题优秀论文.txt 1703
+   1. Introduction ... 1
+   1 . 1 Problem Background ... 1
+   1 . 2 Restatement of the Problem ... 1
+   1 . 3 Our Work ... 2
+   2. Model Assumptions ... 3
+   3. Symbol Description ... 3
+   4. Models ... 4
+   4 . 1 Physical basis of the model ... 4
+   4 . 1 . 1 Principle of Continuity ... 4
+   4 . 1 . 2 Daniel Bernoulli’s Equation ... 4
+   4 . 1 . 3 J. L. M. Poiseuille’s Equation ... 5
+   4 . 2 Air Resistance model and Force Analysis of the high-speed train ... 7
+   4 . 2 . 1 Air Resistance model ... 7
+   4 . 2 . 2 Force Analysis ... 8
+   4 . 2 . 3 Simulation of Conical and Four Typical models ... 8
+   4 . 3 Optimization model of high-speed train head ... 12
+   4 . 3 . 1 Introduction to Pareto Optimality ... 12
+   4 . 3 . 2 Optimal numerical solution ... 13
+   4 . 4 Noise model of high-speed train ... 14
+   4 . 4 . 1 Status of foreign high-speed train noise research ... 14
+   4 . 4 . 2 Bow wave and Mach cone ... 15
+   4 . 4 . 3 High-speed rail external Aerodynamic Noise model ... 16
+   4 . 4 . 4 Aerodynamic noise Simulation ... 16
+   4 . 5 Optimized model for both Resistance and Noise ... 18
+   4 . 5 . 1 Introduction to Multi-Objective Particle Swarm Algorithm ... 18
+   4 . 5 . 2 Numerical solution of the model ... 19
+   4 . 5 . 3 Internal adjustment of the integrated optimization train model ... 20
+   5. Evaluation of the models ... 20
+   5 . 1 Advantages of the model ... 20
+   5 . 2 Disadvantages of the model ... 20
+   6. Optimization of the model ... 21
+   7. Future work ... 21
+   8. References ... 22
+   9. Appendix ... 23
+====== 2022年C题优秀论文.txt 3044
+   Abstract: ... 1
+   Content ... 2
+   1. Introduction ... 3
+   1.1 Problem background ... 3
+   1.2 Restatement of the Problem ... 3
+   1.3 Our work ... 3
+   1.3.1 Problem 1 ... 4
+   1.3.2 Problem 2 ... 4
+   1.3.3 Problem 3 ... 4
+   2. Assumptions and Justifications ... 4
+   3. Notations ... 5
+   4. Data Desceiption ... 5
+   4.1 Data Collection ... 5
+   4.2 Data Cleaning ... 6
+   5. Models and Solutions ... 6
+   5.1 Models and Solutions for Problem1 ... 7
+   5.2 Models and Solutions for Problem2: Explore the causes of temperature changes ... 14
+   6. Sensitivity Analysis ... 23
+   7. Model Evalustion and Further Discussion ... 23
+   7.1 Multi-global climate change multivariate linear regression model ... 23
+   7.2 ARIMA-based time series model ... 23
+   7.3 Multivariate nonlinear regression model based on random forest algorithm ... 24
+   7.4 GA-BP neural network model ... 24
+   8. Conclusions ... 24
+   8.1 For Problem one ... 24
+   8.2 For Problem two ... 24
+   9. Article ... 25
+   10. References and Appendices ... 26
+   Appendix ... 27
+   Appendix A：List of Support Materials ... 27
+   Appendix B：Key Data Appendix ... 28
+   Appendix C：Code Appendix ... 62
+   For the i-th neuron, x1, x2 ... are the input variables of the neuron, w1, w2 ... are the connection weights
+   RF__Schedule__Bar__Num=waitbar(0,'Random Forest_Solving...____');
+   RFfModData=TreeBagger(n__Tree__Num,T_rain__VARI__Num,Train__Yield__Num,...
+   Forest_Solving...____',num2str(100*RFCycleRun_Round__num/RF__Run__Num__Set),'%'];
+   % ... if ~(strcmp(TifFileNames(TifFileNum).name(4:end-4),'MaizeArea') | ... 
+   save(sprintf('%sRF.mat',RF___Model___Save___Path),'n__Leaf__Num','n__Tree__Num',...
+   RFRMSE____NUm',...
+====== 2022年D题优秀论文.txt 879
+   1. Introduction ... 1
+   1.1 Background ... 1
+   1.2 Question restatement ... 1
+   2. Model hypothesis ... 1
+   3. Symbol description ... 1
+   4. Modeling and solution of Problem 1 ... 3
+   4.1 Phase change model ... 3
+   4.1.1 Governing equations ... 3
+   4.1.2 Initial and boundary conditions ... 5
+   4.1.3 Numerical procedure ... 5
+   4.2 Heat transfer process ... 7
+   4.2.1 Temperature distribution ... 7
+   4.2.2 Phase change time ... 8
+   4.2.3 Liquid fraction ... 8
+   4.3 Optimization of the interval angle ... 9
+   5. Modeling and solution of Problem 2 ... 11
+   5.1 Effect of the interval angle ... 11
+   5.2 Effect of the fin length ... 13
+   5.3 Effect of the fin width ... 15
+   6. Modeling and solution of Problem 3 ... 17
+   6.1 Problem analysis ... 17
+   6.2 Topology optimization ... 17
+   6.2.1 Variable density method ... 17
+   6.2.2 Optimization result ... 18
+   6.2.3 Model reconstruction ... 19
+   6.2.4 Heat transfer process ... 19
+   6.3 Fractal optimization ... 20
+   6.3.1 Murray’s law and branch generation ... 20
+   6.3.2 Optimization result ... 21
+   6.3.3 Heat transfer process ... 21
+   6.4 Comparison of two models ... 22
+   7. Recommendation letter ... 23
+   8. Model evaluation and promotion ... 24
+   7.1 Evaluation ... 24
+   7.2 Promotion ... 24
+   9. Strength and weakness ... 24
+   7.1 Strength ... 24
+   7.2 Weakness ... 25
+   Reference ... 26
+====== 2022年E题优秀论文.txt 1434
+   1.1 Background ... 1
+   1.2 Problem Restatement ... 1
+   2.1 Analysis of Question One ... 2
+   2.2 Analysis of Question Two ... 2
+   2.3 Analysis of Question Three ... 3
+   2.4 Analysis of Question Four ... 3
+   4.1 Data Collection ... 4
+   4.2 Problem Solving ... 5
+   4.2.1 The Solution of Problem a ... 5
+   4.2.2 The Solution of Problem b ... 5
+   4.2.2.1 Data Visualization ... 5
+   4.2.2.2 Problem Solving ... 6
+   4.2.3 The Solution of Problem c ... 7
+   4.2.4 The Solution of Problem d ... 8
+   4.2.4.1 Data Processing ... 8
+   4.2.4.2 Establishment and Solution of the Model ... 9
+   4.2.5 The Solution of Problem e ... 11
+    ... 12
+   5.1.1 Prediction Model Based on ARIMA Time Series ... 12
+   5.1.2 Stationarity Test ... 12
+   5.1.3 White Noise Test ... 13
+   5.1.4 Model Estimation and Test ... 14
+   5.2 The Number of Nuclear Weapons and National Projections ... 15
+   6.1 Measurement of Nuclear Weapon Energy ... 17
+   6.2 Definition of Earth Destruction ... 17
+   6.3 Model Establishment and Solution ... 17
+   6.3.1 Model Establishment and Solution Based on Definition ① ... 17
+   6.3.2 Model Establishment and Solution Based on Definition ② ... 19
+   6.3.2.1 Main Components of Nuclear Weapon Damage Radius ... 19
+   Algorithm ... 20
+   8.1 Strengths ... 25
+   8.2 Weaknesses ... 25
+   8.3 Further Discussion ... 25
+   [cidx,ctrs]=dbscan(B,k, 'Distance','city', ... 
+====== 2023年A题优秀论文.txt 2048
+   1. Introduction ... 1
+   1 . 1 Question Background ... 1
+   1 . 2 Restatement of Problem ... 1
+   2. Problem analysis ... 2
+   2 . 1 Analysis of Problem One ... 2
+   2 . 2 Analysis of Problem Two ... 2
+   2 . 3 Analysis of Problem Three ... 2
+   2 . 4 Analysis of Problem Four ... 3
+   2 . 5 Analysis of Problem Five ... 3
+   3. Model Hypothesis ... 3
+   3 . 1 Assumption 1 ... 3
+   3 . 2 Assumption 2 ... 4
+   3 . 3 Assumption 3 ... 4
+   3 . 4 Assumption 4 ... 4
+   4. Notations ... 5
+   5. Model Establishment and Solution of Problem 1 ... 6
+   5 . 1 Establishment of Apple Recognition Counting Model ... 6
+   5 . 1 . 1 Image Data Preprocessing ... 6
+   5 . 1 . 2 Methods for Identifying Apples in Images ... 9
+   5 . 1 . 3 Statistical Methods for Counting Apples and Their Improvements ... 11
+   5 . 2 Results and Histogram of apple distribution ... 14
+   6. Model Establishment and Solution of Problem 2 ... 15
+   6 . 1 Establishment of the Apple Position Determination Model ... 15
+   6 . 1 . 1 Principle Overview of YOLOv4 network ... 15
+   6 . 1 . 2 The Application of the YOLOv4 network and Results in this Problem ... 16
+   6 . 1 . 3 Comparison of Model Recognition and Sensitivity Analysis ... 20
+   6 . 2 Results and 2D Scatter Plot of Geometric Coordinates ... 20
+   7. Model Establishment and Solution of Problem 3 ... 21
+   7 . 1 Establishment of apple maturity detection model ... 21
+   7 . 1 . 1 The Application of YOLOv4 Network and Results in this Problem ... 21
+   7 . 1 . 2 Establishment of numerical calculation model for maturity ... 22
+   7 . 2 Results and Histogram of apple ripeness distribution ... 22
+   8. Model Establishment and Solution of Problem 4 ... 24
+   8 . 1 Preliminary estimates for Apple ... 24
+   8 . 2 Radance and radiation intensity ... 25
+   8 . 3 Establishment and calculation optimization of ranging model ... 26
+   8 . 4 Estimate of actual fruit size and mass ... 29
+   8 . 5 Results and mass distribution histogram ... 30
+   9. Model Establishment and Solution of Problem 5 ... 31
+   9 . 1 Establishment of an improved apple recognition model ... 31
+   9 . 1 . 1 Principle Overview of VGG19 network ... 31
+   9 . 1 . 2 The Application of the VGG19 network ... 33
+   9 . 2 Results and histogram for all Apple image ID numbers ... 34
+   10. Model Evaluation and Further Discussion ... 35
+   10 . 1 Merit ... 35
+   10 . 2 Shortcoming ... 35
+   10 . 3 Improvement Measures ... 36
+   11. References ... 36
+   12. Appendix ... 38
+   a1 ... a2 ... a56
+    a57 ... a58 ... a112 
+   a3081 a3082 ... a3136
+   H1 = a1 a2 ... a3136
+   K = H1 H2 ... H255 H256
+====== 2023年B题优秀论文.txt 781
+   1. Introduction ... 1
+   1 . 1 Natural ventilation ... 1
+   1 . 2 Mechanical ventilation ... 1
+   2. Restatements and Analyses of problems ... 1
+   2 . 1 Restatements ... 1
+   2 . 2 Analyses ... 2
+   3. Models ... 2
+   3 . 1 Terms, Definitions and Symbols ... 3
+   3 . 2 Assumptions ... 3
+   3 . 2 . 1 Model for transferring energy ... 4
+   3 . 3 Establishment of the CFD model ... 4
+   3 . 4 Evaluation ... 5
+   4. Solutions and Results ... 5
+   4 . 1 Question one ... 5
+   4 . 2 Question two ... 8
+   4 . 2 . 1 Results ... 8
+   4 . 2 . 2 Analyses ... 10
+   4 . 3 Question three ... 11
+   4 . 3 . 1 Results and comparisons ... 11
+   4 . 3 . 2 Validations ... 13
+   4 . 4 Question 4 ... 14
+   4 . 4 . 1 Select Crops ... 15
+   4 . 4 . 2 Fans optimization by the Genetic Algorithm ... 16
+   4 . 4 . 2.1 Innovative points ... 17
+   4 . 4 . 2.2 Results ... 17
+   5. Pros and Cons ... 17
+   5 . 1 Pros ... 17
+   5 . 2 Cons ... 19
+   6. References ... 21
+   7. Appendix ... 22
+====== 2023年C题优秀论文.txt 1530
+   1. Introduction ... 1
+   1 . 1 Background ... 1
+   1 . 2 Problem Restatement ... 1
+   2. Assumptions and Justifications ... 2
+   3. Notations ... 3
+   4. Main Factors : What Affect the Development of NEEVs? ... 3
+   4 . 1 Data Description ... 3
+   4 . 1 . 1 Data Collection and Pre-processing ... 3
+   4 . 2 New Energy Electric Vehicle Development Model ... 4
+   4 . 2 . 1 Influencing Factors and Index Setting ... 4
+   4 . 2 . 2 Multiple Linear Regression Model ... 5
+   4 . 2 . 3 Results ... 5
+   5. What Will the NEEVs Be In the Next 10 Years? ... 6
+   5 . 1 The Data ... 6
+   5 . 1 . 1 Data Collection and Data Pre-processing ... 6
+   5 . 2 Forecast model for the development of NEEVs in China ... 7
+   5 . 2 . 1 Influencing Factors ... 8
+   5 . 2 . 2 ARIMA time series forecasting ... 9
+   5 . 2 . 3 Results ... 11
+   6. An Impact on the Global Traditional Energy Vehicle Industry ... 13
+   6 . 1 Data Description ... 13
+   6 . 1 . 1 Data collection ... 13
+   6 . 1 . 2 Data Pre-processing ... 13
+   Vehicle Market ... 13
+   6 . 2 . 1 Optimal Species Competition Model in Math Modeling ... 13
+   6 . 2 . 2 Results ... 15
+   7. Resistance to China’s NEEVs and the Impact ... 16
+   7 . 1 Index Setting ... 16
+   7 . 2 Difference-in-Differences Model ... 17
+   7 . 3 Results ... 18
+   Million People ... 19
+   8 . 1 Data Description ... 19
+   dred Kilometers ... 19
+   Cars ... 19
+   8 . 2 . 2 The Fitted Model for Carbon Emissions and Vehicle Numbers ... 20
+   10. Sensitivity Analysis and Error Analysis ... 22
+   11. Model Evaluation and Further Discussion ... 23
+   11 . 1 Model Evaluation ... 23
+   11 . 1 . 1 Advantages of the Model ... 23
+   11 . 1 . 2 Shortcomings of the Model ... 24
+   11 . 2 Promotion of the Model ... 24
+   12. References ... 24
+   13. Appendix ... 25
+====== 2024年A题优秀论文.txt 2495
+   1. Introduction ... 1
+   1 . 1 Problem Background ... 1
+   1 . 2 Restatement of the Problem ... 1
+   1 . 3 Our Work ... 2
+   2. Assumptions and Justifications ... 2
+   3. Notations ... 3
+   4. Model Building and Problem Solving ... 4
+   4 . 1 Question 1: Classify the Degradation Types of the Attached Image ... 4
+   4 . 1 . 1 Comprehensive Analysis ... 4
+   4 . 1 . 2 Grayscale-histogram-based Brightness Analysis Model ... 4
+   4 . 1 . 3 Jensen-Shannon-divergence-based RGB Histogram Model ... 5
+   4 . 1 . 4 Laplacian-operator-based Blur Analysis Model ... 7
+   4 . 1 . 5 Result and Analysis ... 8
+   4 . 2 Question 2: Establish An Image Degradation Model for Underwater Scenes ... 8
+   4 . 2 . 1 A Simplified and Revised Underwater Image Formation Model ... 8
+   4 . 2 . 2 Underwater Image Degradation Model ... 10
+   4 . 2 . 3 Model testing and rationality analysis ... 12
+   4 . 2 . 4 Comparison between different degradation models ... 13
+   4 . 3 Question 3: Propose Image Enhancement Methods Tailored for A Single Scene ... 14
+   4 . 3 . 1 Fusion Enhancement Strategy Tailored for Blurred Scenarios ... 14
+   4 . 3 . 2 Forward-backward Random Forest Model Tailored for Color Cast Scene ... 14
+   4 . 3 . 3 Grayscale Adjustment Model Tailored for Low-Brightness Scene ... 16
+   4 . 3 . 4 Joint Quality Assessment and Enhancement Validation Using PSNR&UCIQE&UIQM ... 17
+   4 . 4 Question 4: Propose Multi-Compound Underwater Image Enhancement Model ... 19
+   4 . 4 . 1 The Need for a Multi-Compound Model ... 19
+   4 . 4 . 2 Our Multi-Compound Model ... 19
+   4 . 5 Question 5: Propose Feasibility Suggestions ... 22
+   5. Model Test ... 22
+   5 . 1 Sensitivity Validation ... 22
+   5 . 2 Robustness ... 23
+   6. Strengths and Weaknesses ... 24
+   6 . 1 Analysis of Strengths ... 24
+   6 . 2 Analysis of Weaknesses ... 25
+   7. References ... 26
+   8. Appendix ... 27
+   𝐻norm,𝑘 = Í𝑛−1 ... , 𝑘 = 0, 1, 2, ... , 𝑛 − 1
+====== 2024年B题优秀论文.txt 3281
+   1 ... Introduction ... 3
+   1.1 Problem Background ... 3
+   1.2 Question Restatement ... 3
+   2 ... problem analysis ... 4
+   2.1 analysis of problem 1 ... 4
+   2.2 analysis of problem 2 ... 4
+   2.3 analysis of problem 3 ... 5
+   2.4 analysis of problem 4 ... 5
+   3 ... Model assumptions ... 5
+   4 ... Symbol Description ... 6
+   5 ... Our Work ... 6
+   6 ... establishment and solution of the model ... 7
+   6.1 Model establishment and solution of problem 1 ... 7
+   6.2 Model establishment and solution of problem 2 ... 16
+   6.3 Model establishment and solution of problem 3 ... 20
+   6.4 Model establishment and solution of problem 4 ... 24
+   7 ... evaluation and generalization of the model ... 26
+   7.1 evaluation of the model ... 26
+   7.2 generalization of the model ... 27
+   References ... 28
+   Appendix ... 29
+====== 2024年C题优秀论文.txt 1419
+   1. Introduction ... 1
+   1.1 Background ... 1
+   1.2 Questtion Restatement ... 1
+   1.2.1Question 1 ... 1
+   1.2.2Question 2 ... 1
+   1.2.3Question 3 ... 2
+   1.2.4Question 4 ... 2
+   2. Problem analysis ... 2
+   2.1 Analysis of question one ... 2
+   2.2 Analysis of question two ... 2
+   2.3 Analysis of question three ... 3
+   2.4 Analysis of question four ... 3
+   3. Model assumptions ... 3
+   4. Description of the symbol ... 4
+   5. Problem 1: Establishment and solution of the model ... 4
+   5.1 Data analysis ... 4
+   5.2 Analysis of the development factors of China’s pet industry ... 6
+   5.2.1 Data Colletion ... 6
+   5.2.2 Analysis of the controlling factors ... 6
+   5.3 Forecast for the devel opment of Chi na’s pet indust ry ... 9
+   5.3.1 Time series forecasting ... 9
+   5.3.2 Randomforest regression prediction ... 10
+   5.3.3 Hybrid predictive models ... 11
+   6. Problem 2: Establishment and solution of the model ... 12
+   6.1 Data analysis ... 12
+   6.2 Forecast of pet food demand in other countries ... 15
+   6.2.1 Data Collection ... 15
+   6.2.2 Feature construction, selection, and correlation analysis ... 15
+   6.2.3 Model construction and solving ... 17
+   7. Problem 3: Establishment and solution of the model ... 18
+   7.1 Analysis of the development of China’s pet food industry ... 18
+   7.2 Forecast for the future development of China’s pet food industry ... 19
+   7.2.1 Data Collection ... 19
+   7.2.2 Data processing ... 20
+   7.2.3 Model building and solving ... 21
+   8. Problem 4: Establishment and solution of the model ... 23
+   8.1 Assumptions and variable definitions ... 24
+   8.2 Static game model ... 24
+   8.2.1 Gain funtion definition ... 24
+   8.2.2 Policy space ... 24
+   8.2.3 Earning matrix ... 24
+   8.2.4 Dynamic game model ... 25
+   8.3 Solving process and results ... 25
+   9. Model evaluation ... 27
+   9.1 Advantages of the Model ... 27
+   9.2 Disadvantages of the Model ... 28
+   10. References ... 28
+   11. Appendix ... 29
+====== 2024年D题优秀论文.txt 2622
+   Ⅰ. Problem Description ... 4
+   A. Problem Background ... 4
+   B. Problem Requirements ... 5
+   Ⅱ. Problem Analysis ... 5
+   A. First Model Analysis ... 5
+   B. Second Model Analysis ... 6
+   C. Third Model Analysis ... 7
+   Ⅲ. Model Assumptions ... 8
+   A. First Model Assumptions ... 8
+   1.Data Correlation Assumptions ... 8
+   2.AR Model Related Assumptions ... 9
+   3.Prediction Environment Assumptions ... 9
+   B. Second Model Assumptions ... 9
+   1.Data Correlation Assumptions ... 9
+   2.SVM Model Related Assumptions ... 10
+   3.Computation Environment Assumptions ... 10
+   C. Third Model Assumptions ... 10
+   1.Data Correlation Assumptions ... 10
+   2.Deep Learning Model Related Assumptions ... 11
+   3.Training Process Assumptions ... 11
+   Ⅳ. Symbol Description ... 11
+   Ⅴ. Model Establishment and Solution ... 13
+   A. First Problem Model Establishment and Solution ... 13
+   1.Model Preparation ... 13
+   2.Model Establishment ... 17
+   3.Model Solution ... 24
+   B. Second Problem Model Establishment and Solution ... 30
+   1.Model Preparation ... 30
+   2.Model Establishment ... 39
+   3.Model Solution ... 44
+   C. Third Problem Model Establishment and Solution ... 51
+   1.Model Preparation ... 51
+   2.Model Establishment ... 57
+   3.Model Solution ... 60
+   Ⅵ. Model Analysis and Testing ... 66
+   A. Model Analysis ... 66
+   1. Sensitivity Analysis ... 66
+   2. Error Analysis ... 68
+   B. Model Testing ... 69
+   1. AR Model Stability Testing ... 69
+   2. SVM Model Stability Testing ... 70
+   3. NCF Model Stability Testing ... 70
+   Ⅶ. Model Evaluation and Promotion ... 71
+   A. Model Advantages ... 71
+   1. Algorithmic Advantages ... 71
+   2. Application Advantages ... 71
+   B. Model Limitations ... 72
+   1. Technical Limitations ... 72
+   2. Application Limitations ... 72
+   C. Model Promotion and Improvement ... 73
+   1. Technical Improvements ... 73
+   2. Application Extensions ... 73
+   3. Future Research Directions ... 74
+   Ⅷ. References ... 75
+   Ⅸ. Appendices ... 77
+   ◆ ... User embedding vector: u = [u₁, u₂, ... , uD]
+   ◆ ... Movie embedding vector: v = [v₁, v₂, ... , vD]
+====== 2025年A题优秀论文.txt 1205
+   I. Introduction ... 1
+   1.1 ... Background ... 1
+   1.2 ... Problem Restatement ... 1
+   1.3 ... Our works ... 2
+   II. The Description of the Proble ... 2
+   2.1 ... Analysis ofspecific Issues ... 2
+   2.1.1 Analysis of Problem 1 ... 2
+   2.1.2 Analysis of Problem 2 ... 2
+   2.1.3 Analysis of Problem 3 ... 2
+   2.1.4 Analysis of Problem 4 ... 2
+   III. Basic assumption ... 3
+   IV. Symbol ... 3
+   4.1 ... Symbols ... 3
+   V. Models ... 4
+   5.1 ... Analysis andsolving of Question One ... 4
+   5.1.1 Model Preparation ... 4
+   5.1.2 Prediction Model for Endpoint Coordinates Based on the DH Model ... 4
+   5.1.3 Motorsafety Validation Model ... 5
+   5.1.4 Analysis of the Result ... 6
+   5.2 ... Analysis andsolving of Question Two ... 8
+   5.2.1 ... Model Preparation ... 8
+   5.2.2 ... Model of the Body's Non-Uniform Velocity Curve ... 8
+   5.2.3 ... Model of Kinematic ... 8
+   5.2.4 ... Analysis of the Result ... 9
+   5.3 ... Analysis andsolving of Question Three ... 11
+   5.3.1 ... Model Preparation ... 11
+   5.3.2 ... Establishment of Body Rotation and Dual-Arm Circular Motion Model ... 12
+   5.3.3 ... Analysis of the Result ... 13
+   5.4 ... Analysis andsolving of Question Four ... 17
+   5.4.1 Model Preparation ... 17
+   5.4.2 The establishment of the energy optimization model ... 19
+   5.4.3 Results ... 20
+   5.4.4 Analysis of the Result ... 21
+   VII. Evaluation and Promotion of Model ... 24
+   6.1 Strength And Weakness ... 24
+   6.1.1 Strength ... 24
+   6.1.2Weakness ... 24
+   VIII. References ... 25
+   Report on Use of AI Tools ... 26
+   Appendix ... 28
+   Appendix One ... 28
+   [1, 1, ... , 1]（indicating no initialscaling). The optimization algorithm is executed
+====== 2025年B题优秀论文.txt 1451
+   1. Introduction ... 1
+   1 . 1 Background ... 1
+   1 . 2 Question Restatement ... 1
+   1 . 2 . 1 Question 1 ... 1
+   1 . 2 . 2 Question 2 ... 1
+   1 . 2 . 3 Question 3 ... 1
+   1 . 2 . 4 Question 4 ... 1
+   2. Problem Analysis ... 2
+   2 . 1 Analysis of Question 1 ... 2
+   2 . 2 Analysis of Question 2 ... 2
+   2 . 3 Analysis of Question 3 ... 3
+   2 . 4 Analysis of Question 4 ... 3
+   3. Problem Assumptions ... 4
+   4. Symbol Explanation ... 5
+   5. Models ... 5
+   5 . 1 Establishment and Solution of Model for Problem 1 ... 5
+   5 . 1 . 1 Data Preprocessing ... 5
+   5 . 1 . 2 Establishment of the TMM Model ... 6
+   5 . 1 . 3 Model Solution and Result Analysis ... 8
+   5 . 1 . 4 Model Rationality Verification ... 11
+   5 . 2 Establishment and Solution of Model for Problem 2 ... 12
+   5 . 2 . 1 Data Preprocessing for Solar and Atmospheric Data ... 12
+   5 . 2 . 2 Comprehensive Evaluation Function ... 13
+   5 . 2 . 3 Numerical Solution and Trend Analysis ... 16
+   5 . 2 . 4 Optimization Results and Discussion ... 17
+   5 . 2 . 5 Recommendations for Advancement and Application ... 18
+   5 . 3 Establishment and Solution of Model for Problem 3 ... 19
+   5 . 3 . 1 Data Preprocessing ... 19
+   Structure ... 20
+   5 . 3 . 3 Model Solution and Result Analysis ... 23
+   5 . 4 Establishment and Solution of Model for Problem 4 ... 25
+   5 . 4 . 1 Design Strategy ... 25
+   5 . 4 . 2 Establishment of the Model ... 27
+   5 . 4 . 3 Optimization Results and Discussion ... 28
+   6. Model evaluation ... 31
+   6 . 1 Advantages of the model ... 31
+   6 . 1 . 1 Accurate Calculation Results ... 31
+   6 . 1 . 2 Comprehensive and Holistic Evaluation ... 31
+   6 . 2 Disadvantages of the model ... 32
+   6 . 2 . 1 High Computational Complexity ... 32
+   6 . 2 . 2 Idealized Assumptions Do Not Match Practical Applications ... 32
+   6 . 2 . 3 Practical Fabrication Constraints ... 32
+   7. References ... 32
+   8. Appendix ... 34
+   Specifically, let 𝑥𝑖(𝑘) denote the 𝑘-th performance metric (𝑘 = 1, ... , 𝐾) of the 𝑖-th
+   x0 = [1, 1, ... , 1], representing the optimal value for all benefit-type criteria. The gray
+   where 𝑟 1 , 𝑟 2 , 𝑟 3 ∈ {1, ... , 𝑁 𝑃 } are distinct random indices different from 𝑖, and 𝐹 ∈
+   A trial vector U𝑖 ... = [𝑢𝑖1 , ... , 𝑢𝑖5 ] ⊤ is then formed via binomial crossover:
+   for 𝑗 = 1, ... , 5, where rand 𝑗 ∼ U (0, 1), 𝐶 𝑅 ∈ [0, 1] is the crossover rate, and
+   𝑗rand ∈ {1, ... , 5} is a randomly chosen index to ensure U𝑖 ... ≠ X𝑖 .
+====== 2025年C题优秀论文.txt 1034
+   1 . 1 Background ... 1
+   1 . 2 Question Restatement ... 1
+   1 . 3 Our Approach ... 1
+   2 . 1 Notations ... 2
+   2 . 2 General Assumptions ... 3
+   3 . 1 Data Sources ... 4
+   3 . 2 Data Processing Framework ... 4
+   3 . 3 Rationality of Estimated Parameters ... 4
+   4 . 1 Data Insight and Status Analysis ... 5
+   4 . 2 Modeling and Solution: The Constrained Armington Framework ... 6
+   4 . 3 Robustness Analysis and Conclusion ... 8
+   5 . 1 Overview of U.S.-Japan Auto Trade ... 8
+   5 . 2 Game Theory Model for Supply Chain Decision ... 9
+   5 . 3 Results Analysis and Robustness Check ... 12
+   coupling ... 13
+   6 . 2 Policy Impact Assessment: A Bi-level Simulation Model ... 15
+   6 . 3 Validity Analysis and Robustness Check ... 16
+   7 . 1 Status Quo Analysis: Trade Resilience and Structural Asymmetry ... 17
+   7 . 2 Dynamic Modeling: Tariff-Revenue-Crisis Nexus ... 19
+   7 . 3 Model Evaluation and Policy Reflection ... 21
+   8 . 1 Supply-Side Shock: The Cost of Retaliation ... 22
+   8 . 2 Financial Market Feedback: A Systemic Risk Matrix ... 23
+   8 . 3 Comprehensive Evaluation: Is Reshoring Feasible? ... 23
+   9 . 1 Main Conclusions ... 24
+   9 . 2 Policy Recommendations ... 25
+   9 . 3 Strengths, Weaknesses, and Future Directions ... 25
+====== 2025年D题优秀论文.txt 1353
+   1. Problem Restatement ... 1
+   1 . 1 Problem Background ... 1
+   1 . 2 Problem Restatement ... 1
+   1 . 3 Our Work ... 1
+   2. Problem Analysis ... 2
+   2 . 1 Analysis of Problem One ... 2
+   2 . 2 Analysis of Problem Two ... 2
+   2 . 3 Analysis of Problem Three ... 2
+   2 . 4 Analysis of Problem Four ... 2
+   3. Symbol Legend ... 3
+   4. Basic Assumptions of the Model ... 3
+   gramming ... 4
+   Model ... 4
+   gramming ... 6
+   5 . 3 Problem 1: Solution of the Model ... 7
+   Based on Mixed-Integer Linear Programming ... 9
+   Mixed-Integer Linear Programming ... 9
+   6 . 2 Security-Constrained Unit Commitment via Mixed-Integer Linear Programming ... 11
+   6 . 3 Solving the Problem II Model ... 12
+   QUBO Modelling ... 15
+   7 . 2 Solving the Problem-Three Model ... 19
+   8. Scale Reduction Model Based on Variable Clustering and Time Decomposition ... 20
+   tering ... 20
+   Decomposition ... 23
+   8 . 3 Solving the Quadratic Equation Model ... 23
+   9. Advantages and Limitations of the Model ... 25
+   9 . 1 Advantages of the Model ... 25
+   9 . 2 Model Limitations ... 25
+   10. Appendix ... 26
+   Pi,t = Lt , ∀t ∈ {1, 2, ... , T } ... (2)
+   Pimin ui,t ≤ Pi,t ≤ Pimax ui,t , ... ∀i ∈ G, ∀t ∈ {1, 2, ... , T } ... (3)
+   Pi,t − Pi,t−1 ≤ Riup , ... ∀i ∈ G, ∀t ∈ {2, ... , T } ... (4)
+   Pi,t−1 − Pi,t ≤ Ridn , ... ∀i ∈ G, ∀t ∈ {2, ... , T } ... (5)
+   ui,t − ui,t−1 = vi,t − wi,t , ... ∀i ∈ G, ∀t ∈ {2, ... , T } ... (6)
+   ui,t ≥ vi,τ , ... ∀i ∈ G, ∀τ ∈ {1, ... , T }, ∀t ∈ {τ, ... , min(τ + Uimin − 1, T )} ... (7)
+   1 − ui,t ≥ wi,τ , ... ∀i ∈ G, ∀τ ∈ {1, ... , T }, ∀t ∈ {τ, ... , min(τ + Dimin − 1, T )} ... (8)
+   vi,t ∈ {0, 1}, ... wi,t ∈ {0, 1}, ... vi,t + wi,t ≤ 1, ... ∀i ∈ G, ∀t ∈ {1, ... , T } ... (9)
+   Gi,t = Lt , ... ∀t ∈ {1, ... , T } ... (11)
+   Pimin · zi,t ≤ Gi,t ≤ Pimax · zi,t , ... ∀i ∈ {1, ... , N }, ∀t ∈ {1, ... , T } ... (12)
+   zi,t − zi,t−1 ≤ zi,t+k , ... k = 0, 1, ... , Tiup − 1
+   zi,t−1 − zi,t ≤ 1 − zi,t+k , ... k = 0, 1, ... , Tidown − 1

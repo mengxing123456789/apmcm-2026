@@ -1,0 +1,230 @@
+{
+  "count": 45,
+  "files": [
+    {
+      "file": "2022/2022年A题优秀论文.pdf",
+      "bytes": 1952477,
+      "sha256": "121683ea07b1d9f48ec6707ab17401615ac31e53e76fac68eba482a041e46971"
+    },
+    {
+      "file": "2022/2022年B题优秀论文.pdf",
+      "bytes": 16580164,
+      "sha256": "7e8972f98f06015b2f0d2f569c59be736116eaf45e211a4238a0479139cd9bfa"
+    },
+    {
+      "file": "2022/2022年C题优秀论文.pdf",
+      "bytes": 8015910,
+      "sha256": "bddebddb9baaa12e240c9368c52e4b8d190ee6bcf0cb2d8f0b5e3a56e8eb6175"
+    },
+    {
+      "file": "2022/2022年D题优秀论文.pdf",
+      "bytes": 6830769,
+      "sha256": "6a922bbee49caadf99bd3b01530ab56c632e4c4845b9d21564955ea0327460f7"
+    },
+    {
+      "file": "2022/2022年E题优秀论文.pdf",
+      "bytes": 1650876,
+      "sha256": "473a2e5c47b81f125d5aa3dad2d75b30c8cca72a668795be0cbcef6d1a95d299"
+    },
+    {
+      "file": "2023/2023年A题优秀论文.pdf",
+      "bytes": 4705332,
+      "sha256": "5126f14d51257a66fbd787c63093ba8ccfe80e89cbbf24cc28484297cae57019"
+    },
+    {
+      "file": "2023/2023年B题优秀论文.pdf",
+      "bytes": 2264808,
+      "sha256": "bd5b6019a7545a9276185aff9fff881ae1aadb4f26204f5e13cfb6c80270e8c7"
+    },
+    {
+      "file": "2023/2023年C题优秀论文.pdf",
+      "bytes": 1082609,
+      "sha256": "3bd28eacd1e6795eee2f7c775fb20b3671d5172484e5bcbf978441780e17ccbf"
+    },
+    {
+      "file": "2024/2024年A题优秀论文.pdf",
+      "bytes": 6411219,
+      "sha256": "04f120fe525f7e85b61cbe8ea09116f1167630d53f2da8db1abd7e835bff43df"
+    },
+    {
+      "file": "2024/2024年B题优秀论文.pdf",
+      "bytes": 3030806,
+      "sha256": "208539448578c750e13f74965c09571df42a80ef60ca51267e3beb122d36c32f"
+    },
+    {
+      "file": "2024/2024年C题优秀论文.pdf",
+      "bytes": 1963021,
+      "sha256": "22b993d11ba7e70fe9b47115037a712c32149c1591d10655174b2314d8379d0b"
+    },
+    {
+      "file": "2024/2024年D题优秀论文.pdf",
+      "bytes": 4441499,
+      "sha256": "862a4d859176d733d20e6e438f57874af9f031411319884adde9bf4b5da654ac"
+    },
+    {
+      "file": "2024/A题02838.pdf",
+      "bytes": 1054117,
+      "sha256": "8dec30e91b4e1bd6bcf2db57c6747c03c37569523eef04502dbf0d44a7dfa93d"
+    },
+    {
+      "file": "2024/A题03112.pdf",
+      "bytes": 1690805,
+      "sha256": "a95f07c1bc62b520ec023993bf6fbc39eebc72039dd16fbda4186c2379d6b0b0"
+    },
+    {
+      "file": "2024/B题00536.pdf",
+      "bytes": 3830653,
+      "sha256": "587059c12e1d896c40dda63212ea9c057a889fbf34d99d55767b89e9346861d1"
+    },
+    {
+      "file": "2024/B题02462.pdf",
+      "bytes": 1848267,
+      "sha256": "6f80d099aa6a7a1f3be781bbe099a3b5e8419129e5b1aee13583e4834df24e93"
+    },
+    {
+      "file": "2024/C题00023.pdf",
+      "bytes": 2484692,
+      "sha256": "29cba91d1e2d8d9b6d6c01f1f7c4a5bfe571a68a3c4cd82e150c7ffaf9ce9371"
+    },
+    {
+      "file": "2024/C题02422.pdf",
+      "bytes": 1622511,
+      "sha256": "d658bff3ad893a282b4b1449c1fc0705d2921daa401a39732262ed3f511aa1a7"
+    },
+    {
+      "file": "2025/2025年A题优秀论文.pdf",
+      "bytes": 2737892,
+      "sha256": "817e1d02283e86fae771d1633ad7c1b97c7a4c1075288d5216494f344c5d1fce"
+    },
+    {
+      "file": "2025/2025年B题优秀论文.pdf",
+      "bytes": 1501482,
+      "sha256": "4c73615c7fac8a0d991a525fe8d049a0a0b618084272e3559ea7c8257282d6f1"
+    },
+    {
+      "file": "2025/2025年C题优秀论文.pdf",
+      "bytes": 2855058,
+      "sha256": "2802550f2f9d459dd3c0296662971a952761c2b91457ee211f44aa60e1992d1a"
+    },
+    {
+      "file": "2025/2025年D题优秀论文.pdf",
+      "bytes": 14025411,
+      "sha256": "85215a127175bcb6b073e8d92477f4962e00d8a08b03279bf558753432013345"
+    },
+    {
+      "file": "README.md",
+      "bytes": 1471,
+      "sha256": "c957160a573a4b670660a3a7b32ae2caab07c2705327094332de7b9f9af5ba5b"
+    },
+    {
+      "file": "text/2022年A题优秀论文.txt",
+      "bytes": 98862,
+      "sha256": "b4fda5551e2925662030fa31bff37b936ee43ef14cad142bfc8d78ead0986caf"
+    },
+    {
+      "file": "text/2022年B题优秀论文.txt",
+      "bytes": 99634,
+      "sha256": "9eea25ad1434ed765bb919f0d33b1d930d32dd701c307fcfc9523c12b710b4d7"
+    },
+    {
+      "file": "text/2022年C题优秀论文.txt",
+      "bytes": 206297,
+      "sha256": "cb9fc74bb8028054b3554b2161f2da6525cde93bd3b4b04f3feef36ba8c6ba3f"
+    },
+    {
+      "file": "text/2022年D题优秀论文.txt",
+      "bytes": 52998,
+      "sha256": "70c0d9aed40ddd5f76589f2be1f53b0ff0f7002d3f0d36bfafc119496156c7c7"
+    },
+    {
+      "file": "text/2022年E题优秀论文.txt",
+      "bytes": 82025,
+      "sha256": "9508f9840cb64b719a3c9495f33c0531def8df38df87e290940cab74ee75401a"
+    },
+    {
+      "file": "text/2023年A题优秀论文.txt",
+      "bytes": 113290,
+      "sha256": "375065cc65a5729fcbdceb2806fa2204b98e651d3bef282d2209944c470e7d80"
+    },
+    {
+      "file": "text/2023年B题优秀论文.txt",
+      "bytes": 40151,
+      "sha256": "7e804c6314dfecf6629732dde2bc37aacd4f6f06e8c37a93d5b19eec8a9c720a"
+    },
+    {
+      "file": "text/2023年C题优秀论文.txt",
+      "bytes": 88448,
+      "sha256": "e5cf28cbc4661f1c19ca60a62f8c24f6d08ebcfb43bed1633072deb43343c205"
+    },
+    {
+      "file": "text/2024年A题优秀论文.txt",
+      "bytes": 129655,
+      "sha256": "665b7549e22bc4d6d4ef508d2be308a14f697a4aa937ca15107e4800adf2cc8b"
+    },
+    {
+      "file": "text/2024年B题优秀论文.txt",
+      "bytes": 148004,
+      "sha256": "e39a85b3670698e9e06024eb150c4ba3f4b1b906fae031f9b033f66203d57835"
+    },
+    {
+      "file": "text/2024年C题优秀论文.txt",
+      "bytes": 82444,
+      "sha256": "49ac584bb96ef04affc399267f03a1e9c5ebc2fd9570241e101b4661e0a77a72"
+    },
+    {
+      "file": "text/2024年D题优秀论文.txt",
+      "bytes": 136033,
+      "sha256": "f1a33c70444ab71d053e34ef201edc166e77893c1db0729f043c984855b0e157"
+    },
+    {
+      "file": "text/2025年A题优秀论文.txt",
+      "bytes": 74659,
+      "sha256": "041e20cf074d76e526a1d26e89929b6f3f30b6621fd885b06c5f1baccdfd813f"
+    },
+    {
+      "file": "text/2025年B题优秀论文.txt",
+      "bytes": 87675,
+      "sha256": "d7aa8466c2e1aba10ffeefee0853d4ad9202840a21b8f2fa633cb5a460811167"
+    },
+    {
+      "file": "text/2025年C题优秀论文.txt",
+      "bytes": 59047,
+      "sha256": "8b0efce7764839312373f1522cb34252cac55eef541fa9b65bddd056d998ade4"
+    },
+    {
+      "file": "text/2025年D题优秀论文.txt",
+      "bytes": 84896,
+      "sha256": "3b0ea6fb5ece1a5e8acaeead1eaf766a1da0849463b6b7e1e87ca9d6efc28bd3"
+    },
+    {
+      "file": "text/A题02838.txt",
+      "bytes": 38003,
+      "sha256": "83ad8b21b1b8e4d3736b86b2467be5584975e31a2098e457f6f05f0249192096"
+    },
+    {
+      "file": "text/A题03112.txt",
+      "bytes": 52978,
+      "sha256": "fdd9a5b4a9f30689733ab16fcb958a4abfe003191bb2a112e7a1556d572dc8a8"
+    },
+    {
+      "file": "text/B题00536.txt",
+      "bytes": 122446,
+      "sha256": "41a5e281b3714c4ff5eff6e573969fc018e012ec9310a7c55b784257b9dbc95c"
+    },
+    {
+      "file": "text/B题02462.txt",
+      "bytes": 55040,
+      "sha256": "affcd65884fc9fddc59788809eb51d09c2a1e2b141493b8cf904011f2526759e"
+    },
+    {
+      "file": "text/C题00023.txt",
+      "bytes": 95000,
+      "sha256": "813b0e998f5034f60ca025713068b531dfda3c56d36e3a2d7cca34017bc3e79e"
+    },
+    {
+      "file": "text/C题02422.txt",
+      "bytes": 88276,
+      "sha256": "0707c059713a1cb31083e1a0a8bade8c0cec72153d5dd4e4e522ecea3af59b06"
+    }
+  ]
+}

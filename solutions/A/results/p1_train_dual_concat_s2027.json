@@ -1,0 +1,18 @@
+{
+  "tag": "dual_concat_s2027",
+  "variant": "dual_concat",
+  "seed": 2027,
+  "params": 4480633,
+  "best_val_iou": 0.8223620279181485,
+  "best_epoch": 13,
+  "epochs_run": 23,
+  "train_s": 329.7,
+  "split": {
+    "n_train": 739,
+    "n_val": 261,
+    "val_blocks": [
+      2,
+      6
+    ]
+  }
+}

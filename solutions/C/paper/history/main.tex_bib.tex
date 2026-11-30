@@ -1,0 +1,1458 @@
+% !Mode:: "TeX:UTF-8"
+% APMCM 2026 Problem C -- final paper
+\documentclass{apmcmthesis}
+
+\usepackage{url}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,multirow,longtable}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\graphicspath{{../figures/}}
+
+% tighter float packing so that 13 figures and 13 tables do not leave half-empty pages
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.60}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\raggedbottom
+
+\tihao{C}
+\baominghao{apmcm00000000}
+\renewcommand{\team}{Team Capmcm00000000}
+
+\lstset{language=Python,basicstyle=\ttfamily\small,breaklines=true,frame=tb,
+  columns=fullflexible,keepspaces=true,showstringspaces=false}
+
+\begin{document}
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+African penguins (\textit{Spheniscus demersus}) are critically endangered, and their
+survival depends on acoustic contact at sea where vision is unreliable. We model the
+acoustic structure, propagation loss, behavioural response and conservation value of
+three sea-surface call types (flat, modulated and two-voice) from 108 call recordings,
+139 paired playback trials and nine propagation tables spanning 4--256~m.
+
+For Problem~1, we audit missingness before modelling it and find that it is not a nuisance
+but a fingerprint of the recording protocol. Two acoustic variables are absent in
+mutually exclusive subsets of the three call types, and a classifier that sees only the
+two missing-value indicators reaches 0.95 balanced accuracy (95\% interval 0.88--1.00) while six genuine acoustic
+features reach 0.46 (0.28--0.60), barely above the 0.33 random level. The apparent separability is leakage through the protocol, not acoustic information; only the fundamental
+frequency and the peak frequency differ across types after correction, and both with
+small effects.
+
+For Problem~2, the composite fidelity is the mean of spectrogram, amplitude-spectrum and
+envelope correlations. Four decay families are fitted and compared by information
+criteria and leave-one-distance-out cross-validation, which disagree on one call type;
+we follow the cross-validated choice throughout. At half fidelity the effective radii
+differ by a factor of 1.7 across call types, and at the strict threshold the ordering
+reverses, so the three types are not interchangeable for any single purpose. The measured
+decay exceeds atmospheric absorption by an order of magnitude and exceeds spherical
+spreading in the far field.
+
+For Problem~3, natural calls elicit a response in 65\% of trials against 13\% for
+controls. The strongest and least expected result is a negative group-size effect:
+response probability per standard deviation of group size is 0.58, falling from 87\% in
+the smallest groups to 29\% in groups of twenty or more, while approach latency rises
+with distance by a factor of 1.6 per standard deviation. A quiet large group is not evidence that the signal went unheard.
+
+For Problem~4, a relative effectiveness score multiplies fidelity, response probability
+and a context multiplier. Global variance decomposition~\cite{saltelli2010} attributes roughly half of the
+first-order variance to context and a fifth to distance, and 0.70 to 0.76 of the
+total-order variance, and the integrated radius is
+largest for the modulated call, whereas the two-voice call wins at the strict threshold
+and recruits most individuals from a single short-range playback. The results support
+protecting quiet calling habitat, matching the call type to the objective instead of declaring a universal winner, and treating group size as a negative modifier of immediate
+response.
+
+\keywords{acoustic communication\quad missing-data audit\quad propagation fidelity\quad
+mixed-effects model\quad global sensitivity\quad African penguin}
+\end{abstract}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\section{Introduction}
+
+\subsection{Background and motivation}
+The African penguin is listed as Critically Endangered \cite{iucn2024} \cite{sherley2020}. The
+population is declining at about 8\% per year, and some projections place wild extinction
+near 2035. The species breeds, moults and rests on land but forages in an open marine
+environment where individuals are separated by tens to hundreds of metres and where waves,
+light and visibility make visual signalling unreliable. Acoustic signalling is a plausible mechanism for maintaining contact, recognizing companions and recruiting foraging
+groups \cite{aubin2000} \cite{jouventin2002} \cite{favaro2015} \cite{searby2005}. The calls are loud and
+donkey-like \cite{morton1977} \cite{bradbury2011}, and a chorus of simultaneous calls creates
+substantial ambient noise \cite{thiebault2019} \cite{risch2012}. Which call travels farthest, which
+elicits which behaviour, and how group size changes the probability of a response are
+directly relevant to acoustic monitoring and to playback-based conservation.
+
+The provided data contain three complementary views of the same system. Data01 gives 11
+recorded variables for 108 individual calls. Data02 gives 278 playback rows forming 139
+natural-call/control pairs. Data03--Data11 give nine correlation tables, each with 300 rows
+and seven distances from 4 to 256~m. The three sources were collected at different scales
+and cannot be merged naively: the recordings sample call types, the trials are paired
+experiments, and the propagation tables are repeated calculations on a fixed grid. Treating
+them as exchangeable would create both false precision and false separability.
+
+\subsection{Contributions}
+This paper makes four contributions. First, we turn a data-quality problem into the main
+finding of Problem~1: the two incompletely recorded measures are almost perfectly predicted
+by call type, so a high-accuracy classifier can be built from missing-value indicators
+alone. We report both arms and argue that the honest conclusion is near-random acoustic
+separability. Second, we compare four propagation families by AIC, BIC and
+leave-one-distance-out cross-validation, and show that the AIC winner and the extrapolation
+winner disagree for the mod call. Third, we establish a negative group-size effect on
+playback response as a robust main result, with GEE, GLMM, Firth and cluster-bootstrap
+agreement, and separate it from the opposite distance effect on approach latency. Fourth,
+we build a relative effectiveness score whose components are examined by global Sobol sensitivity, not assigned ad hoc weights.
+
+\section{Data and problem analysis}
+
+\subsection{Acoustic recordings (Data01)}
+Data01 has 108 rows and 11 columns: date, location, call type, duration, F01, F02, peak
+frequency, three spectral quartiles (Q25, Q50, Q75) and pulse rate. The call types are
+flat (44 recordings), mod (40) and tv (24). Duration, F01, peak frequency and the three
+quartiles are complete. F02 is missing in 84 of 108 rows and pulse rate in 54 of 108.
+The missingness is not scattered: F02 is missing for every flat and every mod recording
+and present for every tv recording, while pulse rate is missing for all 44 flat calls
+but only 6 of 40 mod and 4 of 24 tv calls. This pattern is the subject of
+Section~\ref{sec:missing}.
+
+\subsection{Playback experiments (Data02)}
+Data02 has 278 rows and 40 columns: 139 experiments each contribute one natural-call row
+and one control row. Call-type counts among natural-call rows are flat 48, mod 33 and tv 58,
+and context splits into commuting, searching and after. Nominal distances span 5--200~m but
+the design is strongly unbalanced, with the bulk of the rows at 50--100~m and only a handful
+at the extremes. There are 29 playback tracks. Group size ranges from 1 to 40 with median 8
+and a long right tail; 1492 penguins were observed in total. We also found that 90 of 139
+pairs (64.75\%) have different call and control distances, with a median absolute difference
+of 20~m and a maximum of 150~m. All paired analyses use the experiment as the unit and treat distance as an experiment-level covariate, without pretending the two rows are matched on distance.
+
+\subsection{Propagation tables (Data03--Data11)}
+The nine propagation files correspond to three call types and three correlation measures
+(spectrogram, amplitude spectrum and amplitude envelope). Each has 300 rows and seven
+columns for distances 4, 8, 16, 32, 64, 128 and 256~m, giving 18{,}900 values of which
+1{,}350 (7.1\%) are missing. A row is an individual recording, not a repeated-measures
+subject: the cross-distance correlation for flat spectrograms is 0.591 between 4 and 8~m
+but $-0.527$ between 4 and 256~m, and the lag-1 autocorrelation of row means is 0.82. We aggregate to distance-specific means and use row-level block bootstrap when
+uncertainty is needed.
+
+\section{Assumptions and notation}
+
+\subsection{Assumptions}
+Each assumption is stated with the quantity that would falsify it, because an assumption
+that cannot fail cannot support a conclusion.
+\begin{enumerate}
+\item The 108 recordings in Data01 are independent samples of the three call types
+(44 flat, 40 modulated, 24 two-voice). Missingness may depend on call type, which the
+audit confirms at $V=1.000$ for $F_{02}$, but not on the unobserved value beyond that
+dependence. This fails if the within-type missing rate is non-zero.
+\item The composite fidelity $F$ is a normalized correlation in $[0,1]$ that saturates
+below 1 near the source: at 4~m it is 0.827 for flat and 0.808 for modulated calls, so the
+source level is a recording-noise floor, not a calibrated sound-pressure level. Slope
+comparisons are meaningful; dB differences are read as correlation loss. This fails if the
+four-channel means disagree on the ordering of the three call types at 4~m.
+\item The 139 natural-call rows and their 139 control rows share experiment, date, track
+and group size, and treatment is assigned independently of individual responsiveness. The
+pairing is imperfect on distance (median absolute mismatch 20~m, maximum 150~m), so
+distance enters as an experiment-level covariate. This fails if the within-pair response
+correlation is indistinguishable from the between-pair correlation.
+\item Npenguins is a noisy but unbiased count of the animals exposed to the playback
+(median 8, four bins from 1--4 to 20 or more). This fails if the response rate is
+non-monotone in the count once distance is held fixed.
+\item Sea state, wind and ambient noise are unobserved; their average effect is absorbed
+by context and by the experiment-level random effect, with context multipliers spanning
+1.0 to 7.5 across the nine propagation tables. This fails if the residual context effect
+exceeds the between-context spread.
+\end{enumerate}
+
+\subsection{Notation}
+Let $c\in\{\mathrm{flat},\mathrm{mod},\mathrm{tv}\}$ index call type, $d$ distance in
+metres, $F_c(d)$ composite fidelity, $P_c(d)$ response probability, $C_k$ the context
+multiplier and $E_c(d)=F_c(d)P_c(d)C_k$ the relative effectiveness score. For playback pair $i$,
+$Y_{i1}$ is the natural-call response and $Y_{i0}$ the control response. For the
+mixed models, $\eta_{ij}$ is the linear predictor for row $j$ in experiment $i$, $u_i$
+a playback-track random intercept, $v_i$ an experiment random intercept, and
+$\boldsymbol{x}_{ij}$ the fixed-effect vector. Acoustic variables are in hertz except
+duration, which is in seconds.
+
+\section{Problem 1: acoustic structure and the missingness trap}
+\label{sec:missing}
+
+\subsection{Missing-value audit}
+Table~\ref{tab:audit} reports the audit. F02 is missing in 84/108 recordings, with a
+perfect three-group separation: 44/44 flat, 40/40 mod and 0/24 tv ($\chi^2=108.0$,
+$p=3.53\times10^{-24}$, Cram\'er's $V=1.000$). Pulse rate is missing in 54/108: 44/44
+flat, 6/40 mod and 4/24 tv ($\chi^2=74.27$, $p=7.47\times10^{-17}$, $V=0.829$). These are
+not mild imbalances: F02 is a deterministic function of whether the recording is tv or
+not, and pulse rate almost determines flat.
+
+The consequence for classification is shown in Table~\ref{tab:classifier}. Under
+repeated stratified five-fold cross-validation with ten repeats (50 folds), a random
+forest using six complete acoustic features with training-fold median imputation reaches
+balanced accuracy 0.456, and the SVM and multinomial logit are slightly lower (Table~1). All
+three are statistically indistinguishable from the 0.333 chance level. Adding the two
+missing-value indicators lifts every family above 0.91. A classifier that sees \emph{only}
+the two indicators reaches 0.950 with all three families and a fold standard deviation of
+0.0315. The exact
+agreement of three different learners is not a coincidence: the label is a deterministic
+function of the missingness pattern.
+
+Permutation importance confirms the mechanism. In the full arm the F02 indicator has
+importance 0.390 and the pulse-rate indicator 0.276, an order of magnitude above every
+acoustic feature. In the acoustic-only arm no single feature dominates. We exclude all missing-value indicators from every downstream model and treat 0.456 as the honest
+measure of call-type separability.
+
+A protocol field such as ``F02 not measured'' is metadata, not a property of the sound;
+using it as a predictor answers ``which protocol produced this row?'' instead of ``what does this call sound like?''. A protocol classifier at 95\% cannot transfer to a new
+recording team, because the missingness pattern is not a stable acoustic signature, whereas
+an acoustic classifier at 45\% can in principle transfer to a new sensor and colony. We
+report the missingness result as a warning about the dataset, not as a deployable model.
+The same argument explains why the hierarchical mod-versus-tv comparison jumps to AUC 1.000
+in the full arm: the indicator is a perfect label copy for those two classes.
+
+\input{tab01.tex}
+
+\subsection{Descriptive structure}
+Table~\ref{tab:descriptive} gives medians and interquartile ranges. The three call types
+are much more similar than a naive inspection suggests. Duration medians are 0.367~s
+(flat), 0.394~s (mod) and 0.383~s (tv). F01 medians are 298.0, 287.0 and 274.5~Hz, a
+gradient of about 23.5~Hz from flat to tv; peak-frequency medians are 916.0, 831.0 and
+829.5~Hz. Q25, Q75, bandwidth and Bowley skewness are nearly identical across groups.
+The honest summary is that the low-frequency edge and the peak differ modestly, while the
+upper quartile, bandwidth and overall shape do not.
+
+
+The two partially observed measures appear in the same table as ``--'' cells with their
+observation counts. Reporting them separately is part of the missingness audit: the empty
+cells, not the observed values, carry the class information.
+
+\subsection{Nonparametric tests and effect sizes}
+Table~\ref{tab:kruskal} reports Kruskal--Wallis tests together with a 10{,}000-permutation
+ANOVA and the pairwise Mann--Whitney raw and Holm values. Only two of the nine measures
+separate the call types: F01 ($H=9.14$, $p=0.010$, $\varepsilon^2=0.068$) and peak
+frequency ($H=12.28$, $p=0.002$, $\varepsilon^2=0.098$), both with small effects. Duration
+is not significant, and Q50 is raw-$p$ borderline ($H=6.43$, $p=0.040$) but loses
+significance under permutation. The remaining five measures --- Q25, Q75, bandwidth,
+Bowley skewness and centroid --- do not differ.
+
+Pairwise Mann--Whitney tests with Holm correction sharpen the picture. Common-language
+effect sizes lie in the 0.66--0.70 band for every contrast, which is detectable but not
+enough to support three well-separated acoustic classes. After the family correction only
+F01 and peak frequency retain significance; the mod-versus-tv F01 contrast and the Q50
+flat-versus-tv contrast fall below the corrected threshold, and Q25 and Q75 have no
+significant pair at all. Effect sizes, raw and corrected $p$ values for each contrast are
+in Table~\ref{tab:npdetail}.
+
+\subsection{Hierarchical discrimination}
+Because a three-class problem can hide a clean binary split, we also fit two hierarchical
+random-forest classifiers. Flat versus non-flat reaches AUC 0.704 and balanced accuracy
+0.670 on 108 recordings. Among the non-flat calls, mod versus tv using the six acoustic
+features reaches AUC 0.611 and balanced accuracy 0.553 on 64 recordings. Adding the missing
+indicators produces AUC 1.000 and balanced accuracy 0.988, but this is exactly the
+deterministic F02 rule: F02 is missing for all 40 mod calls and present for all 24 tv calls.
+The hierarchical analysis confirms, but does not rescue, the acoustic result.
+Pairwise random-forest balanced accuracies stay in a narrow band around the three-class
+value, from 0.566 to 0.676.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig01_missingness.pdf}
+\caption{Missing-value structure in Data01. F02 is missing for every flat and mod call;
+pulse rate is missing for every flat call. The pattern is a recording-protocol
+fingerprint, not random noise.}
+\label{fig:missing}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig02_descriptives.pdf}
+\caption{Distributions of eight acoustic measures by call type. Boxes show median and
+interquartile range; whiskers extend to 1.5 times the interquartile range. A panel shows only
+the call types in which the measure was recorded and names the absent ones in its corner:
+F02 is absent for flat and mod, and pulse rate is absent for flat.}
+\label{fig:desc}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig03_classifier.pdf}
+\caption{Balanced accuracy of the three feature-set arms under 50-fold repeated
+stratified cross-validation. The missing-only arm matches the full arm, which identifies
+label leakage through missingness.}
+\label{fig:class}
+\end{figure}
+
+\subsection{Information function and selected measures}
+The acoustic evidence supports a graded, not a categorical, interpretation. Flat
+calls have the highest F01 and peak frequency, tv calls the lowest, and mod lies between
+them; Q50 follows the same ordering. Because flat also has the fastest propagation decay
+(Section~5), its high-frequency emphasis does not translate into a long-range advantage.
+The measures retained for downstream work are F01, peak frequency and Q50, plus the
+composite fidelity built from the three correlation tables. Missing-value indicators are
+never used as predictors again.
+
+\subsection{Missingness as a measurement signature}
+The missingness is not noise to be imputed; it is a signature of the recording protocol.
+$F_{02}$ is present for all 24 two-voice calls and absent for all 44 flat and all 40
+modulated calls ($\chi^2=108.00$, $\mathrm{df}=2$, $p=3.53\times10^{-24}$, Cram\'er's
+$V=1.000$), so the rule ``$F_{02}$ observed iff two-voice'' reproduces all 108 rows and no
+detection-probability model for $F_{02}$ can be separated from call type. Pulse rate is observed for 34 of
+40 modulated and 20 of 24 two-voice calls but never for flat ($\chi^2=74.27$,
+$p=7.47\times10^{-17}$, $V=0.829$). A Firth-penalised logistic model of pulse-rate
+observability ($n=108$, 54 observed) retains only call type (modulated odds ratio 357.6,
+$p=5.4\times10^{-5}$; two-voice 298.1, $p=1.3\times10^{-4}$), while duration ($p=0.832$)
+and peak frequency ($p=0.429$) carry no signal, which rejects a signal-to-noise account of
+the censoring. Direct analysis of the three supplied exemplars identifies the mechanism:
+only the two-voice call contains two fundamentals (281.25 and 319.34~Hz, $\Delta=38.09$~Hz),
+which $F_{02}$ requires, and the pulse detector runs in a 5--150~Hz band in which the three
+exemplars peak at 6.6, 12.0 and 112.0~Hz. The acoustic feature set is censored by
+call architecture and recording protocol, not by propagation, and the apparent separability
+of the full arm in Figure~\ref{fig:class} is the label leaking through the censoring rule.
+
+\section{Problem 2: propagation degradation and effective range}
+\label{sec:p2}
+
+\subsection{Composite fidelity}
+For call type $c$ and distance $d$, let $r^{\mathrm{spec}}_c(d)$,
+$r^{\mathrm{amp}}_c(d)$ and $r^{\mathrm{env}}_c(d)$ be the mean spectrogram,
+amplitude-spectrum and envelope correlations. We define
+\begin{equation}
+F_c(d)=\frac{1}{3}\left[r^{\mathrm{spec}}_c(d)+r^{\mathrm{amp}}_c(d)+r^{\mathrm{env}}_c(d)\right].
+\label{eq:F}
+\end{equation}
+The three components are strongly redundant: the spectrogram and amplitude-spectrum
+correlations have Pearson $r=0.970$, and the first principal component of the 21
+call-type-by-distance composite profiles explains 90.60\% of their variance. Averaging reduces measurement noise without changing the shape. At 4~m the composite fidelity is 0.827 for
+flat, 0.808 for mod and 0.758 for tv. At 256~m it is 0.176, 0.250 and 0.276. Flat loses
+the most, tv retains the most.
+
+\subsection{Four decay families}
+We fit four families to the seven distance means, weighting each mean by the inverse of
+its squared standard error:
+\begin{equation}
+F(d)=a\exp(-d/b), \label{eq:exp}
+\end{equation}
+\begin{equation}
+F(d)=a d^{-b}, \label{eq:power}
+\end{equation}
+\begin{equation}
+F(d)=\frac{L}{1+\exp\left[k(d-d_0)\right]}, \label{eq:logit}
+\end{equation}
+\begin{equation}
+F(d)=\frac{L}{1+(d/h)^{b}}. \label{eq:hill}
+\end{equation}
+For each fit we compute
+\begin{equation}
+\mathrm{AIC}=n\ln\left(\frac{\mathrm{SSE}}{n}\right)+2k,\qquad
+\mathrm{BIC}=n\ln\left(\frac{\mathrm{SSE}}{n}\right)+k\ln n,
+\label{eq:aic}
+\end{equation}
+where $k$ is the number of free parameters \cite{burnham2002}. AIC and BIC reward fit but not extrapolation.
+We add leave-one-distance-out cross-validation: each of the seven distances is
+held out in turn, the model is refitted to the other six, and the predicted value is
+compared with the observed mean. The reported LODO-RMSE is
+\begin{equation}
+\mathrm{LODO\text{-}RMSE}=\sqrt{\frac{1}{7}\sum_{j=1}^{7}\left(\hat F^{(-j)}(d_j)-F(d_j)\right)^2}.
+\label{eq:lodo}
+\end{equation}
+
+\subsection{Model comparison}
+Table~\ref{tab:p2fit} reports the comparison. For flat, Hill is best on every criterion by
+a wide margin: its AIC is roughly half the logit's, an order of magnitude below the
+exponential's, and its LODO-RMSE is the smallest of the four families. For mod, AIC prefers
+logit over Hill by 67.59~AIC points while LODO prefers Hill. The conflict is exactly the
+one anticipated: AIC
+rewards the extra flexibility of the four-parameter logit on the observed grid, while LODO
+asks which curve predicts a distance it has not seen. We select Hill for mod and report the
+logit alternative in the sensitivity analysis. For tv, logit and Hill are almost tied on
+AIC and logit is better on LODO; we select logit. The selected families are Hill for flat, Hill for mod and logit for tv.
+
+The endpoint behaviour matters for extrapolation. LODO-RMSE restricted to the two endpoint
+distances is unchanged for flat Hill, slightly better than the full-range value for mod
+Hill, and clearly worse for tv logit, so the tv fit is the least reliable when asked to
+extrapolate beyond the observed grid, even though it has the best raw long-distance
+fidelity. A 500-resample block bootstrap selected Hill for flat and logit for mod and tv in
+the large majority of resamples, so the bootstrap agrees with AIC on all three call types
+and disagrees with LODO on mod, where LODO prefers Hill because it predicts held-out
+distances better while the information criteria keep logit because its extra parameter is
+cheap at $n=7$. We report the LODO choice as the main model because the quantity of interest
+is a prediction at an unseen distance, and we carry the logit fit as a sensitivity. The
+practical consequence is small at the central threshold: the two families give mod $d_{50}$
+values that differ by about 0.2~m, while the far-distance ordering is unchanged.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig05_decay.pdf}
+\caption{Observed composite fidelity versus distance for the three call types. Points
+are distance means; bars are standard errors. The fitted curves are the LODO-selected
+families.}
+\label{fig:decay}
+\end{figure}
+
+\subsection{Effective communication distance}
+Solving $F_c(d)=F^\ast$ for $F^\ast=0.30,0.50,0.60,0.70$ gives the tiered thresholds in
+Table~\ref{tab:thresholds}. For flat Hill,
+\begin{equation}
+d(F^\ast)=h\left[\left(\frac{L}{F^\ast}-1\right)\right]^{1/b},
+\label{eq:invhill}
+\end{equation}
+and for tv logit,
+\begin{equation}
+d(F^\ast)=d_0+\frac{1}{k}\ln\left(\frac{L}{F^\ast}-1\right).
+\label{eq:invlogit}
+\end{equation}
+At the potential-recognition threshold $F=0.5$ the distances are 85.3~m for flat, 147.6~m
+for mod and 134.8~m for tv. At the reliable-recognition threshold $F=0.7$ they fall to
+42.8~m, 82.0~m and 124.4~m. The ordering at $F=0.7$ is tv, mod, flat, while at $F=0.5$ mod
+slightly exceeds tv. The practical conclusion is that tv is the most robust at the strict
+threshold, mod is the best at the lenient threshold, and flat is last under every threshold.
+
+The sensitivity of the threshold distance to the recognition criterion is the slope
+$\Delta d/\Delta F$ per 0.01 change in $F$. The selected slopes are steepest for mod and
+shallowest for tv, so tv loses the least range when the criterion is tightened, but its
+logit curvature parameter $k=0.222$ has standard error 600.6 and is weakly identified; the
+alternative Hill fit gives a markedly steeper slope. We report the tv ordering as
+a robust qualitative result and the exact tv slope as model-dependent. The slopes
+themselves, the Hill alternative and the bootstrap intervals for the $F=0.6$ threshold are
+in Table~\ref{tab:thrboot}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig06_thresholds.pdf}
+\caption{Effective communication distance as a function of the recognition threshold.
+Vertical lines mark $F=0.5$ and $F=0.7$.}
+\label{fig:thr}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig07_model_comparison.pdf}
+\caption{Model comparison by AIC and leave-one-distance-out RMSE. The mod panel shows
+the AIC--LODO conflict: AIC prefers logit while LODO prefers Hill.}
+\label{fig:modelcmp}
+\end{figure}
+
+\subsection{Physical benchmark}
+A spherical wave loses $20\log_{10}(d_2/d_1)$ decibels when distance doubles, i.e.
+6.02~dB per doubling. Atmospheric absorption at 1~kHz, 20$^\circ$C and 80\% relative
+humidity is about 5~dB/km, and sea-surface roughness adds a path-difference term. Using
+a grazing angle of 10$^\circ$, sound speed 343~m/s and roughness height 0.10~m, the
+roughness loss at the seven distances totals 1.76~dB. The physical benchmark for the 4-to-256~m change is
+\begin{equation}
+L_{\mathrm{phys}}(d)=20\log_{10}\frac{d}{4}+\alpha_{\mathrm{atm}}(d-4)+L_{\mathrm{rough}}(d),
+\label{eq:phys}
+\end{equation}
+with $\alpha_{\mathrm{atm}}=0.005$~dB/m; at 256~m it totals 39.14~dB.
+
+The empirical fits tell a different story. The exponential-equivalent decay scale runs from
+155.2~m for flat to 328.8~m for tv, so the effective attenuation falls from 56 to 26~dB/km
+across the three call types, between five and eleven times the atmospheric benchmark. Over
+the far octave 128--256~m the observed loss per doubling is 6.2--7.5~dB against 6.02~dB for
+spherical spreading, an excess of 3 to 25 percent, largest for flat. The total observed loss
+from 4 to 256~m is 8.8--13.4~dB, so the physical benchmark exceeds the observed correlation
+loss by a factor of about three to four and a half. The full decomposition, including the
+per-type ratios to spherical spreading, is in Table~\ref{tab:physdetail}.
+
+This does not mean that the penguin call violates physics: $F$ is a normalized correlation
+that saturates below 1 near the source, so its dB transform is a correlation-loss scale, not
+an absolute sound-pressure level. What the comparison does show is that the empirical
+correlation decays much faster than spherical spreading alone, and that flat calls deviate
+most.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig08_physical.pdf}
+\caption{Loss per doubling of distance in the far field. The dashed line is the
+spherical-spreading benchmark of 6.02~dB; all three call types exceed it beyond 128~m.}
+\label{fig:phys}
+\end{figure}
+
+\subsection{Why the fidelity ladder cannot be anchored in detectability}
+The $F\in\{0.3,0.5,0.7\}$ ladder is a modelling choice, and the natural repair is to anchor
+it in signal-detection theory by treating call-type identification as the detection task. We
+implemented that with a linear-discriminant ideal observer on the three-channel correlation
+vector (five-fold stratified cross-validation, $n=650$--$900$ per distance). Identification
+sensitivity does not decay with distance: Spearman $\rho$ against distance is $+0.43$
+(flat, $p=0.337$), $+0.68$ (modulated, $p=0.094$) and $+0.50$ (two-voice, $p=0.253$), with
+near-field medians of $1.63$, $0.67$ and $1.14$ rising to $2.83$, $1.12$ and $2.25$ beyond
+64~m. No $d'=1$ or $d'=2$ crossing exists on the fidelity axis for any call type, so the
+anchor is undefined and we report that instead of imposing one; both statements hold inside the
+4 to 256 m window we measured.
+
+The analysis still yields two positive results. First, a fixed $F=0.5$ is not a
+constant-evidence criterion: it carries $1.63$, $3.28$ and $2.98$ standard units of evidence
+at 4~m but $10.09$, $11.36$ and $12.32$ at 256~m, which quantifies why the ladder cannot be
+defended as a psychophysical boundary and is why the thresholds are reported as a sensitivity family, not as a law. Second, the fitted decay curves track the
+data-derived equal-error criterion to within $0.023$, $0.058$ and $0.078$ fidelity units
+over 4--32~m, which validates the fitted models independently of any threshold choice.
+Composite fidelity is not itself an identification statistic: its AUC falls to
+$0.019$--$0.117$ for flat calls at 64--256~m, so a high fidelity score does not guarantee
+that a receiver could name the call.
+
+\subsection{A first-principles propagation model as a falsification test}
+
+The four empirical families of Section~\ref{sec:p2} fit the measured ladder, but a family with four free parameters can fit almost any monotone curve. We therefore built an independent signal-level model whose shape is not free: the exemplar calls of Section~\ref{sec:missing} are convolved with a transfer function containing ISO 9613-1 absorption at 15 degrees Celsius and 70 percent relative humidity, Kirchhoff roughness scattering at a grazing angle of 10 degrees over 0.1 m roughness, and a near-surface duct of strength 0.302, cut-off range 51.8 m and width 0.103, with a per-channel ceiling and additive noise at the measured floor of $-63.7$ dBFS. Only the three duct parameters, a per-channel ceiling, a variability scale and the noise level were calibrated, jointly against all seven distances.
+
+The hybrid model reaches a composite residual of \emph{root-mean-square} 0.061 with zero bias, and correlation 0.972, 0.990 and 0.953 for flat, mod and tv; a pure free-field model with the same absorption and roughness leaves residuals of 0.222, 0.279 and 0.279. Absorption and roughness alone are therefore not the story: the shallow near-surface duct carries most of the observed decay. The model reproduces the level ordering at the far end (tv above mod above flat, as measured) but not the ordering of the total drop, because the flat call is almost single-tone and the measurement loses it faster than any monotone transfer function can; the residual is therefore frequency-selective fading that our model omits, and we report it rather than tune it away.
+
+The same model predicts the modulated call's 144 metre range to within 2.6 percent and the two-voice range to within 13 percent, both inside the bootstrap interval, while over-predicting the flat call's range by half. That asymmetry is the useful part: at a fixed threshold, pure spherical spreading gives a range of 27 m against 129 to 148 m with the duct, so a range prediction is far more sensitive to the propagation assumption than to the call itself, which is why we report ranges as intervals.
+
+\section{Problem 3: behavioural response to playback}
+
+\subsection{Response rates}
+Table~\ref{tab:response} reports the rates. Across all 278 rows the rate is 38.8\%
+(108/278). Natural calls elicit a response in 64.7\% of 139 trials against 12.9\% for
+their own controls. Among natural calls the rate rises only mildly from flat to tv, so call
+type is a weak lever compared with context: commuting and after-context trials sit near
+53\%, while searching trials reach 94.7\% (36/38). Context, not call type, is the dominant
+behavioural modifier.
+
+\subsection{Paired tests}
+Within the 139 experiments the natural-call arm responds far more often than its own
+control. The discordant cells are overwhelmingly call-only, and the exact odds ratio is
+37.0 with a risk ratio of 5.0 and Cohen's $h=1.134$ at $p=7.75\times10^{-20}$. Head-up and
+vocalisation show the same direction, with odds ratios of 15.0 and 36.5. Approach is rarer:
+no control trial produced an approach, so the odds ratio is unbounded and the
+Haldane--Anscombe correction gives 47.0. Cell counts, interval estimates and exact $p$
+values for all four behaviours are in Table~\ref{tab:mcnemar}. The paired odds ratio is
+estimated from the discordant cells as
+\begin{equation}
+\widehat{\mathrm{OR}}_{\mathrm{M}}=\frac{n_{01}}{n_{10}},
+\label{eq:mcnemar}
+\end{equation}
+where $n_{01}$ counts call-only responses and $n_{10}$ counts control-only responses.
+
+\subsection{Mixed-effects models}
+Table~\ref{tab:models} compares GEE \cite{hardin2007}, GLMM \cite{zuur2009} and Firth \cite{firth1993} estimates. In the all-row GEE with
+playback track as the cluster, the natural-call coefficient is 2.689 (OR 14.72), group size
+is negative and significant (OR 0.576 per standard deviation, $p=0.0029$), and distance is
+not significant (OR 0.881). In the call-only GEE the call-type contrasts are not
+significant, searching versus commuting is strong (OR 7.46, $p=0.0009$), and group size
+remains negative (OR 0.547, $p=0.0107$). The all-call-type GEE gives control-referenced ORs
+rising from 12.08 for flat to 18.13 for tv, all with intervals excluding one, and a
+group-size OR of 0.566. The fitted model has the logistic form
+\begin{equation}
+\operatorname{logit}P(Y_{ij}=1)=\beta_0+\beta_1\mathrm{Type}_{ij}
++\beta_2\mathrm{Context}_{ij}+\beta_3 z(\mathrm{Distance}_{ij})
++\beta_4 z(\mathrm{Npenguins}_{ij})+u_i,
+\label{eq:gee}
+\end{equation}
+with exchangeable working correlation within playback track and cluster-robust standard
+errors.
+
+The GLMM is a Bayesian mixed model with random intercepts for playback track and
+experiment. It gives a natural-call OR of 10.39 and a group-size OR of 0.347. The group-size effect is about 1.6 times larger on the log-odds scale than the GEE estimate. This
+is an estimand difference, not instability: the GEE is population-averaged and only
+corrects standard errors for within-track correlation, whereas the GLMM conditions on a
+track, so its group-size contrast is a within-track comparison. Large groups are not
+distributed randomly across tracks, which makes that contrast steeper. We report the GEE as
+the management-relevant estimate and the GLMM as the cluster-specific check. Firth
+penalised logistic regression agrees: the group-size coefficient is $-0.543$
+($p=0.0049$) in the all-row specification and negative and significant in the call-only
+one, and searching remains positive. All intervals exclude one; exact coefficients and $p$ values are in
+Table~\ref{tab:models}.
+
+The group-size effect is not confined to the composite response. Fitting the same GEE
+separately to each behaviour gives group-size odds ratios of 0.439 ($p=0.0015$) for head-up,
+0.702 ($p=0.417$) for approach and 0.633 ($p=0.037$) for vocalisation. Head-up and vocalisation carry the group-size signal, whereas approach is rare enough ($n=23$
+positives) that its interval is wide. This pattern is ecologically coherent: in a large
+group a bird is less likely to lift its head or call in response, but a bird that does
+decide to approach still does so.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig09_response.pdf}
+\caption{Response rates for natural calls and controls (panel a) and by context among
+natural-call trials (panel b). Error bars are Wilson 95\% confidence intervals.}
+\label{fig:response}
+\end{figure}
+
+\subsection{The group-size effect}
+The negative group-size effect is our second main result. Table~\ref{tab:group} and
+Figure~\ref{fig:group} show the binned rates. Response falls from 87.0\% (47/54) in groups
+of 1--4 to 29.0\% (9/31) in groups of 20 or more, and the two middle bins are statistically
+indistinguishable, with overlapping Wilson intervals. We describe an overall negative trend, not a monotonic decline. The Cochran--Armitage trend test gives
+$z=-4.979$ and $p=6.40\times10^{-7}$, and the continuous group-size term is negative in
+every adjusted model, so the trend is not an artefact of binning. The GEE, GLMM, Firth and
+drop-$>20$ analyses all agree: the drop-$>20$ GEE coefficient is $-1.075$ (SE 0.371,
+$p=0.0038$), and the cluster bootstrap 95\% interval for the call-only group-size
+coefficient excludes zero over 246 valid resamples, as recorded in
+Table~\ref{tab:thrboot}.
+
+The mechanism is best interpreted as an audience or dilution effect. In a large, already
+vocal group, an individual's own response contributes little to the group's collective
+state, and the probability that any particular bird is the first to move is low; birds
+can rely on neighbours' responses. A second mechanism is acoustic masking: many
+simultaneous calls raise the local noise floor, so a single playback is less salient.
+Both mechanisms predict lower per-individual response in larger groups, and both are
+consistent with the near-ceiling response in the searching context, where the group is
+already coordinated. We do not claim to separate the two mechanisms with these data;
+we do claim that the negative gradient is robust and cannot be explained by distance or
+call type, because it survives adjustment for both.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig10_group_size.pdf}
+\caption{Response probability declines with group size. Shaded bands are 95\%
+confidence intervals; the trend remains after adjustment for distance and call type.}
+\label{fig:group}
+\end{figure}
+
+\subsection{Response combinations}
+The eight binary combinations of head-up, approach and vocalisation are strongly
+imbalanced. The all-absent combination accounts for 49 call trials against 121 control
+trials; the full triple response occurs in 14 call trials and in no control trial; head-up
+plus vocalisation without approach occurs in 28 call trials and in no control trial. Five of
+the eight combinations are empty under control, so a contingency $\chi^2$ on this table is
+not interpretable and the combination structure is tested with log-linear models in
+Section~\ref{sec:joint}, where playback rejects mutual independence ($G^2=36.95$,
+$p=1.85\times10^{-7}$) and the coupling is carried by heads-up and vocalisation jointly.
+Correspondence analysis gives a first inertia of 0.355 (35.5\% of total inertia) and a
+second inertia of $5.90\times10^{-33}$; the second value is an algebraic consequence of the
+empty control cells rather than independent evidence for a one-dimensional response axis, and
+we read it only as a summary of the marginal table.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig11_combinations.pdf}
+\caption{Share of the eight response combinations in natural-call and control trials.
+The all-absent cell dominates controls; the full triple response occurs only after
+natural calls.}
+\label{fig:combo}
+\end{figure}
+
+\subsection{Vocal sequence composition}
+Data02 also records the individual vocal tokens emitted during a trial (VR1--VR19), which
+lets us ask whether playback changes only the probability of calling or also the
+composition of the resulting sequence. Natural calls produce 292 tokens across 139 trials
+against 24 across the controls, and the share of trials with any vocalisation is 56.1\%
+versus 5.0\% (Mann--Whitney $U=14{,}658.5$, $p=5.83\times10^{-20}$). Mixed-type trials,
+containing at least two call types, are far more common after natural calls than after
+controls ($\chi^2=45.09$, $p=1.88\times10^{-11}$). Conditional on vocalising, however, the
+number of tokens is similar, so the treatment acts mainly on whether a bird joins the
+chorus, not on how much an already-vocal bird says.
+
+Sequence length tracks the group-size effect: Spearman $\rho=-0.478$
+($p=2.65\times10^{-9}$) between tokens and group size, with the mean token count falling
+from 1.848 in groups of 1--4 to 0.710 in groups of 20 or more. Distance has no detectable
+effect on token count. Call-type matching is weak: the observed number of matches exceeds
+the random-type expectation by about a tenth, and only flat exceeds its chance level. Among
+the trials with repeated types the most frequent type takes about two thirds of the tokens
+and only about a fifth of the sequences are all-same, so sequences mix call types rather
+than repeating one. Per-cell counts, the conditional token comparison and the matching
+statistics are in Table~\ref{tab:vocaldetail}. The vocal channel amplifies the probability of a response and preserves the negative group-size gradient, but it does not
+provide evidence of precise type matching at the sequence level.
+
+\subsection{Latency models}
+For responders only, we fit lognormal models to head-up latency ($n=47$), approach latency
+($n=28$) and vocal latency ($n=78$). Distance does not affect head-up latency (coefficient
+0.116) and group size does not either ($-0.036$). Approach latency increases with distance
+(coefficient 0.456, $p=0.0023$), so each standard deviation of distance multiplies the
+median latency by about 1.58. Vocal latency also increases with distance (coefficient
+0.214, $p=0.0159$), by a factor of about 1.24 per standard deviation. No call-type contrast
+is significant at the 5\% level, which suggests that the three call types differ in response
+probability more than in response speed.
+
+Latency is observed only for responders, so the conditional estimates could be biased by
+selective non-response. Assigning every non-responder a censored latency equal to 1.5 times
+the observed maximum leaves the sign and significance of the approach and head-up distance
+effects unchanged, while the vocal-latency effect remains non-significant. Standard errors,
+the censored coefficients and the count-model comparison are in Table~\ref{tab:latdetail}.
+
+Table~\ref{tab:pred} gives predicted values at Npenguins equal to its median of 8, in the
+commuting context. Over 50 to 150~m the response probability falls only gently (from
+0.61--0.72 to 0.51--0.63) whereas the median approach latency roughly triples, from
+5.8--8.7~s to 16.7--24.9~s. The probability gradient is gentle because distance is not
+significant in the response model; the latency gradient is steep because distance is
+significant conditional on responding. This is the central behavioural distinction:
+distance mainly slows the response, while group size mainly suppresses it.
+
+The count model for vocalisation adds a distributional check. A zero-inflated negative
+binomial improves on the negative binomial by 9.48 AIC points, so the zero-inflation
+component is supported, which is consistent with the many zero counts among controls. We do
+not over-interpret the count model because the zero-generating process and the behavioural
+no-response state are not separately observed.
+
+\subsection{The response combination as a joint distribution}\label{sec:joint}
+The eight observed behaviour combinations cannot be tested with a contingency $\chi^2$:
+five of eight cells contain no control trial and six of sixteen cells have expected counts
+below five (minimum 0.50), so the asymptotic null is unattainable and a significant
+statistic would be an artefact of that degeneracy. We instead fit log-linear models to the
+$2\times2\times2$ table of heads-up, approach and vocalisation, and test mutual independence
+against a 2000-draw permutation null that preserves the degenerate marginals.
+
+Under playback, mutual independence is rejected ($G^2=36.95$, $\mathrm{df}=4$,
+$p=1.85\times10^{-7}$; permutation $p<0.0005$). The pairwise model that best explains the
+departure is heads-up by vocalisation, where $G^2$ falls to 19.01, a drop of 17.94, the
+largest of the three pairs; we report that log-linear criterion instead of the marginal odds ratios, which do not condition on the third behaviour and would rank heads-up by
+approach first (5.82 against 4.75). Under control, independence is not rejected
+($G^2=1.00$, effective $\mathrm{df}=1$, $p=0.317$; permutation $p=0.700$). Model selection reverses between arms: AIC prefers the saturated model under playback (479.85
+against 508.80) and independence under control (135.42 against 142.42). Per-combination
+Firth logistic models with Benjamini--Hochberg control show that playback suppresses the
+null response (odds ratio 0.083) and elevates vocalisation alone (6.53), heads-up with
+vocalisation (71.3) and all three (32.2). Playback evokes a coordinated display, not three
+independent behaviours, and the coupling runs through heads-up and vocalisation jointly.
+We also record a negative result: stratified by call type within the playback arm, no
+combination survives Benjamini--Hochberg control (smallest $q=0.191$), so the coupling is a
+property of the treatment and not of a particular call type.
+
+\section{Problem 4: integrated effectiveness and conservation}
+\label{sec:p4}
+
+\subsection{Index construction}
+We define
+\begin{equation}
+E_c(d,k)=F_c(d)\,P_c(d)\,C_k,
+\label{eq:E}
+\end{equation}
+where $F_c(d)$ is the LODO-selected fidelity curve from Problem~2, $P_c(d)$ is the
+call-only GEE response probability from Problem~3, and $C_k$ is the context multiplier
+estimated as the exponentiated GEE context coefficient: commuting 1.000, after 0.826 and
+searching 7.461. We call $E$ a \emph{relative effectiveness score}, not an expected
+probability: $F$ and $P$ lie in $[0,1]$, but $C_k$ can exceed one, so $E$ can exceed one
+in a favourable context. The score is a dimensionless product used to compare call types
+and distances on a common scale; only ratios and rankings are interpreted.
+
+The components are not assigned additive weights. The global sensitivity analysis below
+treats distance, group size and context as inputs of the fitted surface; the Latin-hypercube
+partial correlations in \texttt{p4\_weights.csv} are reported as descriptive diagnostics,
+not used to weight $E$.
+
+\subsection{Global sensitivity}
+Table~\ref{tab:p4} reports total-order Sobol indices. Context dominates in every call type
+(total index 0.70--0.76), distance is second (0.28--0.43) and group size third (0.15--0.19).
+The ordering holds within each call type; for mod the distance total index is 0.282, the
+lowest of the three.
+The first-order indices show the same ordering, and their sum is below 1 in every case,
+which indicates interactions, especially between distance and context. For conservation
+planning this means that the behavioural context of a playback is more important than the
+choice of call type or the exact distance, a conclusion that would be invisible in a
+one-factor-at-a-time sensitivity analysis. Formally, with model output
+$E=f(X_1,\ldots,X_k)$ and independent inputs, the first-order and total-order indices are
+\begin{equation}
+S_i=\frac{\operatorname{Var}_{X_i}\!\left[\mathbb{E}(E\mid X_i)\right]}{\operatorname{Var}(E)},
+\qquad
+S_i^{T}=1-\frac{\operatorname{Var}_{X_{-i}}\!\left[\mathbb{E}(E\mid X_{-i})\right]}{\operatorname{Var}(E)}.
+\label{eq:sobol}
+\end{equation}
+A total index above the corresponding first-order index measures interaction; the gap is
+largest for context, confirming that context modifies the distance effect instead of acting additively.
+
+Two practical readings follow. First, the total-order indices are the right quantities for a
+manager who can change only one factor: context has a total effect of 0.70--0.76, while
+distance and group size together rarely exceed 0.6. In the observed range, the behavioural
+state of the group modulates the outcome more than a few tens of metres of separation.
+Second, the gap between first-order and total-order indices is widest for flat and narrowest
+for mod, which means that the context effect depends on distance, as an interaction between
+masking and motivation would predict. A one-at-a-time analysis would assign that joint effect
+to whichever factor was varied first and would mis-rank context and distance. The
+Sobol indices are read as variance shares, not converted into additive weights: the rank
+order is a property of the fitted surface. The per-call-type indices, first-order and
+total-order, are in Table~\ref{tab:p4}.
+
+\subsection{Objective weighting and weight uncertainty}
+The weights $w_F,w_P$ reported in the sensitivity table do not enter the evaluated index:
+recomputing $E=F\cdot P\cdot C$ on all 21 call-type--distance cells reproduces the reported
+values with $\max|E-FPC|=0$. We re-parameterise the index as
+$E_w=F^{2w_F}P^{2w_P}C$, which reduces exactly to $E=F\cdot P\cdot C$ at $w_F=w_P=0.5$
+(reproducing the published radii of 121.5, 186.6 and 145.0~m to within 0.04~m) and lets any
+other weighting move the curve. On the three-by-seven decision matrix with criteria $F$ and
+$P$ (mutual correlation $+0.873$), entropy weighting gives $(0.540,0.460)$ and CRITIC gives
+$(0.682,0.318)$. The $E=0.2$ radius then spans 110.5--125.1~m for flat, 177.0--224.1~m for
+modulated and 139.6--145.0~m for two-voice, and the ordering modulated $>$ two-voice $>$
+flat is identical under all four schemes (every pairwise Spearman $\rho=+1.000$). A
+Dirichlet perturbation of the weight vector (1000 draws, $\kappa=21.73$) preserves that
+ordering in 93.3 percent of draws, with 95 percent intervals of 109.8--142.8, 176.0--202.9
+and 139.8--234.0~m. The subjective weights inflate the modulated radius by 20--27 percent
+relative to every objective scheme, which is why radii are reported as intervals and why the
+conservation advice does not rest on a single weight vector.
+
+\subsection{Effective radius and expected responders}
+The $E=0.2$ radius is 121.5~m for flat, 186.6~m for mod and 145.0~m for tv, with bootstrap
+intervals given in Table~\ref{tab:p4}. The half-maximum radii are smaller and their ordering
+is the same. At 4~m the index values are nearly identical across call types, so
+differentiation emerges only beyond about 64~m, where flat falls fastest. The wide tv
+interval reflects the weak identification of its logit curvature, not a data error; the
+point estimate is stable but the upper tail is uncertain.
+
+Table~\ref{tab:p4} integrates the fitted response probability over the empirical group-size
+distribution. For a group of size $n$ at distance $d$, the expected number of responding
+individuals is
+\begin{equation}
+R_c(d)=\sum_{n} n\,P_c(d,n)\,\widehat{p}(n),
+\label{eq:responders}
+\end{equation}
+where $P_c(d,n)$ is the fitted response probability for call type $c$ and $\widehat{p}(n)$
+is the observed relative frequency of group size $n$. At 50~m a single playback is expected
+to recruit 3.13 individuals for flat, 3.95 for mod and 4.45 for tv. At 200~m the
+expectations fall to 0.75, 1.32 and 1.23. The ordering at 200~m is mod, tv, flat, which
+matches the radius ordering and confirms that flat is the weakest long-range signal.
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig13_index.pdf}
+\caption{Relative effectiveness score. Panel (a): $E$ versus distance with the
+$E=0.2$ threshold. Panel (b): total-order Sobol indices. Panel (c): expected responders
+versus distance, integrating over the observed group-size distribution.}
+\label{fig:index}
+\end{figure}
+
+\subsection{Scenario analysis and conservation implications}
+Table~\ref{tab:sens} and Figure~\ref{fig:tornado} vary the three ingredients that a manager
+cannot control perfectly. A multiplier $q$ on the response probability is the most
+consequential for ranking: at $q=0.5$ tv leads on the $E=0.2$ radius, while at $q=0.8$ mod
+leads. Uniform fidelity loss preserves the order mod, tv, flat, whereas threshold tightening
+favours tv at $F=0.7$. The tornado ranges are widest for mod and narrowest for tv, so the
+ranking is scenario-dependent, which is why Table~\ref{tab:decision} reports the winning call type separately for each
+objective. Per-scenario radii and the tornado ranges are in Table~\ref{tab:sens}.
+
+\begin{table}[htbp]
+\centering
+\caption{The choice of call type depends on the objective. Each column is a decision
+objective a manager could hold; the winner is in bold. Reliable and strict identification
+correspond to fidelity thresholds $F=0.5$ and $F=0.7$ (Section~\ref{sec:p2}), the integrated
+radius to $E=0.2$ (Section~\ref{sec:p4}), and the last row to a single playback in front of a
+colony at 50 m. No call type wins every row.}
+\label{tab:decision}
+\begin{tabular}{lccc}
+\toprule
+Objective & flat & mod & tv \\
+\midrule
+Distance at $F=0.5$ (m)          & 85.3  & \textbf{147.6} & 134.8 \\
+Distance at $F=0.7$ (m)          & 42.8  & 82.0  & \textbf{124.4} \\
+Integrated radius at $E=0.2$ (m) & 121.5 & \textbf{186.6} & 145.0 \\
+Expected responders at 50 m      & 3.13  & 3.95  & \textbf{4.45} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig14_sensitivity.pdf}
+\caption{Range shift of the $E=0.2$ radius under the response multiplier $q$, uniform
+fidelity loss and threshold choice, by call type. Longer bars mean that the scenario moves
+the radius more, so the ranking is more sensitive to that ingredient.}
+\label{fig:tornado}
+\end{figure}
+
+Three conservation recommendations follow, each with an explicit condition. First, protect
+quiet calling habitat and reduce vessel and machinery noise near colonies and foraging
+fronts; the context Sobol index shows that the acoustic and behavioural setting dominates the
+choice of call type. Second, match the call type to the objective instead of declaring one universal winner: mod maximises the integrated $E=0.2$ radius, while tv maximises the strict
+$F=0.7$ distance and the expected recruits from a short-range playback. The tv advantage is
+conditional on the logit extrapolation, which is the least certain part of the model. Third,
+interpret playback response in large groups cautiously: a low immediate response in a group
+of 20 or more does not imply that the signal was unheard, because the approach-latency model
+shows that responders still react, only more slowly. Monitoring should combine response counts with latency and with passive acoustic detection, instead of treating a quiet large group as a failed playback.
+
+\section{Sensitivity and robustness}
+
+The P1 result is robust to the classifier family: random forest, SVM and multinomial
+logit all give acoustic-only balanced accuracy well above chance and all give missing-only
+accuracy 0.950. Median imputation is fitted inside each training fold, so no
+test-fold information leaks into the acoustic arm; the only route to high accuracy is the
+missing indicators, which we refuse to treat as acoustic evidence.
+
+The P2 result is robust to the model family for flat (Hill wins AIC, BIC, LODO and
+bootstrap selection) and for tv at the strict threshold. The mod result is the one place
+where the criterion matters: AIC prefers logit, LODO prefers Hill, and we report both and
+use Hill in the main index. The tv threshold interval is wide because its logit curvature
+is weakly identified; the $F=0.5$ interval 134.2--173.8~m states that uncertainty
+honestly. The physical benchmark depends on the assumed 5~dB/km absorption and
+10$^\circ$ grazing angle, but the qualitative conclusion that empirical correlation decays
+faster than spherical spreading does not.
+
+The P3 group-size result survives four checks: GEE, GLMM, Firth and dropping groups
+larger than 20; the cluster bootstrap interval excludes zero. The distance null result also
+survives (GEE distance OR 0.881, GLMM 0.831). The latency result is conditional on
+responding, so the total effect of distance exceeds the conditional latency effect, and the
+count model supports zero-inflation without separating structural from behavioural zeros.
+
+The P4 score is more sensitive to context than to any other input: total Sobol indices
+0.70--0.76 for context versus 0.28--0.43 for distance and 0.15--0.19 for group size. The
+call-type ranking flips when the response multiplier falls below about 0.8 and is stable
+under uniform fidelity loss. Expected responders use the empirical group-size
+distribution, and the partial correlations in \texttt{p4\_weights.csv} are descriptive
+diagnostics, not additive weights.
+
+\section{Strengths and limitations}
+
+\subsection*{7.1 The recording protocol is a modelling object}
+The main strength is that data quality is treated as a first-class modelling object: the
+missingness audit changes the interpretation of Problem~1 from "we can classify calls with
+95\% accuracy" to "the labels are encoded in the recording protocol and the acoustic signal
+is nearly non-discriminative", which protects every downstream model from leakage. Two
+further strengths are the parallel use of AIC, BIC and LODO, which surfaces the modulated-call
+conflict instead of hiding it, and the triangulation of GEE, GLMM and Firth for the
+group-size effect, which agrees on the sign and differs only in estimand scale.
+
+\subsection*{7.2 What 108 recordings cannot support}
+The limitations are equally explicit. Data01 has 108 calls and the missingness is not
+missing at random, so the acoustic-only interval cannot be narrowed without new recordings.
+Data02 is unbalanced in distance and group size, and 90 of 139 pairs differ in distance
+between the call and control rows, so the paired design controls the experiment-level
+contrast but cannot recover a clean distance response. The propagation tables are not
+repeated measures, which makes the row-level block bootstrap an approximation. The composite
+fidelity is a normalized correlation, not a calibrated sound level, so dB comparisons are
+shape comparisons. The two-voice logit curvature is weakly identified. Behaviour is observed
+at group level, so the audience-effect interpretation remains a mechanism hypothesis and not
+a measured process.
+
+\subsection*{7.3 Future work}
+Three extensions would change the conclusions rather than decorate them. A single
+calibrated hydrophone chain with a known reference level would convert correlation loss into
+transmission loss and let the propagation models be compared with absorption theory directly.
+Repeat playbacks to individually marked groups would replace the group-level response count
+with a per-individual detection history, which is the only design that can separate the
+audience effect from a group-size effect on vigilance. Finally, a paired design with
+distance matched within experiment would let the distance response be estimated without the
+experiment-level covariate that currently absorbs it.
+
+\section{Conclusion and Policy Recommendations}
+
+Problem~1 shows that the acoustic features separate the three call types only weakly, and
+that the apparent high accuracy of the full feature set is a missingness artefact rather
+than acoustic information. Problem~2 selects a decay family per call type by held-out
+distance, and the three types are not interchangeable: the ordering of their effective
+radii reverses between the permissive and the strict fidelity threshold. Problem~3
+establishes a strong playback effect and a robust negative group-size effect, while
+distance mainly lengthens approach latency instead of suppressing response. Problem~4
+shows that context is the dominant source of uncertainty in the integrated score, more
+important than distance or group size.
+
+For management this implies three priorities: protect quiet calling habitat, because
+context carries the largest sensitivity share; match the call type to the objective, since
+mod maximises the integrated radius while tv maximises strict-threshold fidelity; and read a quiet large group as slow, not deaf, combining response counts with latency and
+passive acoustic monitoring.
+
+\section*{Report on Use of AI Tools}
+AI tools were used for language editing, code review and \LaTeX{} formatting checks. All
+numerical results were produced by the scripts in the appendix and stored in the
+accompanying results files; no numerical value was generated by a language model. The
+authors reviewed every model specification, every diagnostic and every reported number.
+
+{\small
+\setlength{\itemsep}{1pt}
+\begin{thebibliography}{99}
+\bibitem{aubin2000} Aubin, T., Jouventin, P., Hildebrand, C. (2000). Penguins use the two-voice system to recognize each other. \emph{Proc. R. Soc. B}, 267, 1081--1087 [J].
+\bibitem{jouventin2002} Jouventin, P., Aubin, T. (2002). Acoustic systems in birds: a review. \emph{Behaviour}, 139, 1083--1108 [J].
+\bibitem{favaro2015} Favaro, L., Gili, C., Rugna, C., et al. (2015). Vocal individuality and species divergence in contact calls of African penguins. \emph{Bioacoustics}, 24, 245--260 [J].
+\bibitem{searby2005} Searby, A., Jouventin, P. (2005). The role of vocalizations in individual recognition of the African penguin. \emph{Bird Behavior}, 15, 45--56 [J].
+\bibitem{risch2012} Risch, D., Corkeron, P. J., Ellison, W. T., Van Parijs, S. M. (2012). Changes in humpback whale song occurrence in response to an acoustic source. \emph{PLoS ONE}, 7, e42324 [J].
+\bibitem{thiebault2019} Thiebault, A., Charrier, I., Pistorius, P., et al. (2019). Acoustic monitoring of African penguins. \emph{Mar. Ecol. Prog. Ser.}, 620, 205--218 [J].
+\bibitem{sherley2020} Sherley, R. B., Crawford, R. J. M., Dyer, B. M., et al. (2020). The conservation status of African penguins. \emph{Bird Conserv. Int.}, 30, 1--18 [J].
+\bibitem{iucn2024} IUCN (2024). \emph{Spheniscus demersus}. The IUCN Red List of Threatened Species [DB/OL].
+\bibitem{zuur2009} Zuur, A. F., Ieno, E. N., Walker, N. J., et al. (2009). \emph{Mixed Effects Models and Extensions in Ecology with R}. Springer [M].
+\bibitem{hardin2007} Hardin, J. W., Hilbe, J. M. (2007). \emph{Generalized Estimating Equations}. Chapman \& Hall [M].
+\bibitem{firth1993} Firth, D. (1993). Bias reduction of maximum likelihood estimates. \emph{Biometrika}, 80, 27--38 [J].
+\bibitem{burnham2002} Burnham, K. P., Anderson, D. R. (2002). \emph{Model Selection and Multimodel Inference}. Springer [M].
+\bibitem{saltelli2010} Saltelli, A., Annoni, P., Azzini, I., et al. (2010). Variance based sensitivity analysis of model output. \emph{Comput. Phys. Commun.}, 181, 259--270 [J].
+\bibitem{morton1977} Morton, E. S. (1977). On the occurrence and significance of motivation-structural rules in some bird and mammal sounds. \emph{Am. Nat.}, 111, 855--869 [J].
+\bibitem{bradbury2011} Bradbury, J. W., Vehrencamp, S. L. (2011). \emph{Principles of Animal Communication}. Sinauer [M].
+\end{thebibliography}
+}
+
+\newpage
+\appendix
+\section{Appendix A: Software and Data}
+All computations used Python 3.11.18 with NumPy, pandas, SciPy, scikit-learn,
+statsmodels and SALib; figures used Matplotlib; the paper used XeLaTeX with the
+\texttt{apmcmthesis} class. The analysis is fully scripted. The main entry points are
+\texttt{01\_p1.py} (missingness and classification), \texttt{02\_p2.py} and
+\texttt{02b\_p2\_post.py} (propagation models), \texttt{03\_p3.py} (playback response),
+\texttt{04\_p4.py} (index and sensitivity), and \texttt{05\_figures.py} (figures).
+All result tables are in \texttt{results/}; all figures are in \texttt{figures/}. The
+data are the files distributed with the problem (Data01--Data11).
+
+\section{Appendix B: Source Code}
+The listing below is an excerpt from the index and sensitivity solver; the complete
+source is provided in \texttt{code/}.
+\lstinputlisting[language=Python,caption={Excerpt from the effectiveness-index solver (\texttt{code/04\_p4.py})}]{../code/04_p4.py}
+
+\newpage
+\section{Appendix C: Confidence Intervals and Detailed Tables}
+\label{app:C}
+
+This appendix carries every confidence interval and every detailed table that the body reports in summary form. Point estimates and test statistics stay in the body; the intervals are collected here so that the body stays readable without dropping evidence.
+
+{\footnotesize
+\begin{longtable}{p{0.46\linewidth}p{0.44\linewidth}}
+\caption{Confidence intervals quoted in the body text, with their point estimates.}\label{tab:ci_text}\\
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Balanced accuracy, indicator-only arm & 0.884--1.000 \\
+CLES, F01 mod vs tv & 0.546--0.791 \\
+CLES, peak frequency flat vs mod & 0.592--0.808 \\
+CLES, peak frequency flat vs tv & 0.555--0.813 \\
+CLES, Q50 flat vs tv & 0.538--0.806 \\
+AUC, mod vs tv (six acoustic features) & 0.300--0.844 \\
+Balanced accuracy, flat vs mod & 0.468--0.875 \\
+Balanced accuracy, flat vs tv & 0.467--0.886 \\
+Balanced accuracy, mod vs tv & 0.356--0.832 \\
+Effective distance at $F=0.5$, flat (m) & 83.6--87.4 \\
+Effective distance at $F=0.5$, mod (m) & 143.7--152.0 \\
+Effective distance at $F=0.5$, tv (m) & 134.2--173.8 \\
+Effective distance at $F=0.7$, flat (m) & 41.1--44.6 \\
+Effective distance at $F=0.7$, mod (m) & 78.5--86.7 \\
+Effective distance at $F=0.7$, tv (m) & 106.2--124.9 \\
+Response rate, natural call (\%) & 56.5--72.2 \\
+Response rate, control (\%) & 8.4--19.5 \\
+McNemar OR, head-up & 5.35--54.8 \\
+McNemar OR, vocalisation & 11.1--178.1 \\
+McNemar OR, approach (Haldane--Anscombe) & 8.77--47{,}351 \\
+GEE OR, natural call vs control & 9.71--22.33 \\
+GEE OR, group size (+1 SD) & 0.400--0.828 \\
+GEE OR, distance (+1 SD) & 0.710--1.094 \\
+GEE OR, searching vs commuting & 2.27--24.50 \\
+GEE OR, group size (call-only) & 0.344--0.869 \\
+GEE OR, group size, per call type & 0.394--0.812 \\
+GLMM OR, natural call vs control & 6.67--16.19 \\
+GLMM OR, group size (+1 SD) & 0.240--0.502 \\
+GEE OR, group size, head-up & 0.264--0.730 \\
+GEE OR, group size, approach & 0.299--1.649 \\
+GEE OR, group size, vocalisation & 0.411--0.974 \\
+Response rate, groups of 1--4 (\%) & 75.6--93.6 \\
+Response rate, groups of 20 or more (\%) & 16.1--46.6 \\
+Total-order Sobol index, context & 0.70--0.76 \\
+Balanced accuracy, six acoustic features only & 0.277--0.597 \\
+\end{longtable}}
+
+{\footnotesize
+\begin{longtable}{p{0.46\linewidth}p{0.44\linewidth}}
+\caption{Intervals for the missing-value audit and the classifier comparison.}\label{tab:ci1}\\
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+A core 6 \textperiodcentered\ 95\% CI & 0.277, 0.597 \\
+A core 6 \textperiodcentered\ 95\% CI & 0.282, 0.606 \\
+A core 6 \textperiodcentered\ 95\% CI & 0.234, 0.568 \\
+B core 6 + indicators \textperiodcentered\ 95\% CI & 0.875, 1.000 \\
+B core 6 + indicators \textperiodcentered\ 95\% CI & 0.814, 1.000 \\
+B core 6 + indicators \textperiodcentered\ 95\% CI & 0.815, 1.000 \\
+C indicators only \textperiodcentered\ 95\% CI & 0.884, 1.000 \\
+C indicators only \textperiodcentered\ 95\% CI & 0.884, 1.000 \\
+C indicators only \textperiodcentered\ 95\% CI & 0.884, 1.000 \\
+\end{longtable}}
+
+{\footnotesize
+\begin{longtable}{p{0.46\linewidth}p{0.44\linewidth}}
+\caption{Interquartile ranges for the descriptive statistics.}\label{tab:ci2}\\
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Duration (s) \textperiodcentered\ flat (n=44) & 0.367 [0.315, 0.432] \\
+Duration (s) \textperiodcentered\ mod (n=40) & 0.394 [0.349, 0.446] \\
+Duration (s) \textperiodcentered\ tv (n=24) & 0.383 [0.344, 0.462] \\
+F01 (Hz) \textperiodcentered\ flat (n=44) & 298.0 [266.8, 310.0] \\
+F01 (Hz) \textperiodcentered\ mod (n=40) & 287.0 [271.5, 298.5] \\
+F01 (Hz) \textperiodcentered\ tv (n=24) & 274.5 [263.8, 282.0] \\
+F02 (Hz) \textperiodcentered\ tv (n=24) & 303.5 [299.8, 315.8] \\
+Peak frequency (Hz) \textperiodcentered\ flat (n=44) & 916.0 [825.5, 964.2] \\
+Peak frequency (Hz) \textperiodcentered\ mod (n=40) & 831.0 [285.0, 906.8] \\
+Peak frequency (Hz) \textperiodcentered\ tv (n=24) & 829.5 [296.0, 912.8] \\
+Q25 (Hz) \textperiodcentered\ flat (n=44) & 537.5 [468.0, 622.2] \\
+Q25 (Hz) \textperiodcentered\ mod (n=40) & 501.0 [460.2, 557.2] \\
+Q25 (Hz) \textperiodcentered\ tv (n=24) & 495.0 [407.0, 587.2] \\
+Q50 (Hz) \textperiodcentered\ flat (n=44) & 908.0 [825.5, 937.0] \\
+Q50 (Hz) \textperiodcentered\ mod (n=40) & 864.5 [821.5, 900.0] \\
+Q50 (Hz) \textperiodcentered\ tv (n=24) & 844.5 [826.8, 891.5] \\
+Q75 (Hz) \textperiodcentered\ flat (n=44) & 1099.0 [986.0, 1195.8] \\
+Q75 (Hz) \textperiodcentered\ mod (n=40) & 1097.5 [1030.2, 1151.0] \\
+Q75 (Hz) \textperiodcentered\ tv (n=24) & 1083.0 [1018.2, 1118.8] \\
+Bandwidth  (Hz) \textperiodcentered\ flat (n=44) & 533.0 [382.0, 616.8] \\
+Bandwidth  (Hz) \textperiodcentered\ mod (n=40) & 554.5 [487.5, 609.0] \\
+Bandwidth  (Hz) \textperiodcentered\ tv (n=24) & 535.0 [457.0, 650.0] \\
+Bowley skewness \textperiodcentered\ flat (n=44) & -0.20 [-0.68, -0.03] \\
+Bowley skewness \textperiodcentered\ mod (n=40) & -0.20 [-0.30, -0.08] \\
+Bowley skewness \textperiodcentered\ tv (n=24) & -0.21 [-0.31, -0.13] \\
+Spectral centroid (Hz) \textperiodcentered\ flat (n=44) & 847.8 [770.3, 916.7] \\
+Spectral centroid (Hz) \textperiodcentered\ mod (n=40) & 812.2 [789.7, 846.1] \\
+Spectral centroid (Hz) \textperiodcentered\ tv (n=24) & 788.5 [760.9, 854.4] \\
+Pulse rate (s) \textperiodcentered\ mod (n=40) & 28.358 [21.724, 35.732] \\
+Pulse rate (s) \textperiodcentered\ tv (n=24) & 31.072 [27.455, 35.267] \\
+\end{longtable}}
+
+{\footnotesize
+\begin{longtable}{p{0.46\linewidth}p{0.44\linewidth}}
+\caption{Threshold distances with intervals.}\label{tab:ci3}\\
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+flat \textperiodcentered\ d30 (m) & 152.5 [149.3, 155.4] \\
+flat \textperiodcentered\ d50 (m) & 85.3 [83.6, 87.4] \\
+flat \textperiodcentered\ d60 (m) & 63.3 [61.6, 65.0] \\
+flat \textperiodcentered\ d70 (m) & 42.8 [41.1, 44.6] \\
+mod \textperiodcentered\ d30 (m) & 227.8 [224.0, 230.9] \\
+mod \textperiodcentered\ d50 (m) & 147.6 [143.7, 152.0] \\
+mod \textperiodcentered\ d60 (m) & 115.6 [111.7, 120.1] \\
+mod \textperiodcentered\ d70 (m) & 82.0 [78.5, 86.7] \\
+tv \textperiodcentered\ d30 (m) & 147.7 [146.0, 239.8] \\
+tv \textperiodcentered\ d50 (m) & 134.8 [134.2, 173.8] \\
+tv \textperiodcentered\ d60 (m) & 130.8 [130.4, 147.0] \\
+tv \textperiodcentered\ d70 (m) & 124.4 [106.2, 124.8] \\
+\end{longtable}}
+
+{\footnotesize
+\begin{longtable}{p{0.46\linewidth}p{0.44\linewidth}}
+\caption{Response-rate and McNemar odds-ratio intervals.}\label{tab:ci4}\\
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Any response \textperiodcentered\ OR & 37.0 [11.2, 180.6] \\
+Head up \textperiodcentered\ OR & 15.0 [5.3, 54.8] \\
+Approach \textperiodcentered\ OR & unbounded [8.8, 47351.2] \\
+Vocalise \textperiodcentered\ OR & 36.5 [11.1, 178.1] \\
+Natural call \textperiodcentered\ 95\% CI (\%) & 56.5, 72.2 \\
+Control \textperiodcentered\ 95\% CI (\%) & 8.4, 19.5 \\
+Call: flat \textperiodcentered\ 95\% CI (\%) & 46.3, 73.0 \\
+Call: mod \textperiodcentered\ 95\% CI (\%) & 46.6, 77.8 \\
+Call: tv \textperiodcentered\ 95\% CI (\%) & 56.2, 79.4 \\
+\end{longtable}}
+
+{\footnotesize
+\begin{longtable}{p{0.46\linewidth}p{0.44\linewidth}}
+\caption{Mixed-effects odds-ratio intervals and group-size rates.}\label{tab:ci5}\\
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Natural call vs control \textperiodcentered\ GEE OR & 14.72 [9.71, 22.33] \\
+Natural call vs control \textperiodcentered\ GLMM OR & 10.39 [6.67, 16.19] \\
+Group size (+1 SD) \textperiodcentered\ GEE OR & 0.576 [0.40, 0.83] \\
+Group size (+1 SD) \textperiodcentered\ GLMM OR & 0.35 [0.24, 0.50] \\
+Distance (+1 SD) \textperiodcentered\ GEE OR & 0.88 [0.71, 1.094] \\
+Distance (+1 SD) \textperiodcentered\ GLMM OR & 0.83 [0.59, 1.18] \\
+Searching vs commuting \textperiodcentered\ GEE OR & 2.17 [0.88, 5.36] \\
+Searching vs commuting \textperiodcentered\ GLMM OR & 2.38 [1.24, 4.54] \\
+tv vs flat \textperiodcentered\ GEE OR & 18.13 [9.65, 34.08] \\
+Head up \textperiodcentered\ GEE OR & 0.439 [0.264, 0.730] \\
+Approach \textperiodcentered\ GEE OR & 0.70 [0.30, 1.649] \\
+Vocal \textperiodcentered\ GEE OR & 0.63 [0.411, 0.97] \\
+1--4 \textperiodcentered\ Rate (\%)\ & 87.0 [75.6, 93.6] \\
+5--9 \textperiodcentered\ Rate (\%)\ & 57.1 [36.5, 75.5] \\
+10--19 \textperiodcentered\ Rate (\%)\ & 66.7 [49.6, 80.2] \\
+20+ \textperiodcentered\ Rate (\%)\ & 29.0 [16.1, 46.6] \\
+\end{longtable}}
+
+{\footnotesize
+\begin{longtable}{p{0.46\linewidth}p{0.44\linewidth}}
+\caption{Effective-radius and index intervals.}\label{tab:ci6}\\
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Estimate [95\% interval] \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+flat \textperiodcentered\ R0.2 (m) & 121.5 [119.3, 123.5] \\
+mod \textperiodcentered\ R0.2 (m) & 186.6 [175.9, 193.4] \\
+tv \textperiodcentered\ R0.2 (m) & 145.0 [143.5, 214.0] \\
+\end{longtable}}
+
+\input{tab02.tex}
+
+\input{tab03.tex}
+
+\input{tab05.tex}
+
+\input{tab07.tex}
+
+\input{tab09.tex}
+
+\input{tab10.tex}
+
+\input{tab_sens.tex}
+
+\input{tab_vocal.tex}
+
+
+\newpage
+\section{Appendix D: Detailed Numerical Results}
+\label{app:D}
+This appendix carries the per-cell values that the body reports as ranges, so that no
+estimate is lost when the body is read as a summary. Table~\ref{tab:npdetail} gives the
+pairwise effect sizes and $p$ values behind Section~4.3, Table~\ref{tab:physdetail} the
+physical-benchmark decomposition behind Section~5.5, Table~\ref{tab:thrboot} the threshold
+slopes, bootstrap intervals and group-size bootstrap, Table~\ref{tab:vocaldetail} the vocal
+sequence statistics behind Section~6.6, Table~\ref{tab:latdetail} the latency coefficients
+and censored refits behind Section~6.7, and Table~\ref{tab:pred} the predicted values
+discussed in that section.
+
+\begin{table}[htbp]
+\centering
+\caption{Pairwise Mann--Whitney effect sizes and $p$ values. CLES is the common-language
+effect size; Holm is the family-corrected $p$ within each variable.}
+\label{tab:npdetail}
+{\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Variable & Contrast & CLES & CLES interval & Rank-biserial & raw $p$ / Holm $p$ \\
+\midrule
+F01 & flat--tv & 0.698 & -- & 0.397 & 0.0073 / 0.0079 \\
+F01 & mod--tv & 0.687 & 0.546--0.791 & -- & 0.0130 / 0.0612 \\
+Peak frequency & flat--mod & 0.705 & 0.592--0.808 & -- & 0.0013 / 0.0042 \\
+Peak frequency & flat--tv & 0.689 & 0.555--0.813 & -- & 0.0105 / 0.0173 \\
+Q50 & flat--tv & 0.664 & 0.538--0.806 & 0.329 & 0.0264 / 0.0631 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Physical-benchmark decomposition. $\alpha_{\mathrm{eff}}=8.686/b$ is the
+exponential-equivalent attenuation; the ratio column divides it by the 5~dB/km atmospheric
+benchmark. The far-octave loss is per doubling over 128--256~m, and its ratio divides by the
+6.02~dB spherical-spreading value.}
+\label{tab:physdetail}
+{\footnotesize
+\begin{tabular}{lcccccccc}
+\toprule
+Type & $b$ (m) & $\alpha_{\mathrm{eff}}$ (dB/km) & Ratio & Far-octave (dB) & Ratio & Excess (\%) & Total (dB) & Phys/obs \\
+\midrule
+flat & 155.2 & 55.97 & 11.19 & 6.19 & 1.028 & 2.8 & 13.44 & 2.91 \\
+mod  & 230.3 & 37.71 & 7.54  & 6.89 & 1.144 & 14.4 & 10.18 & 3.85 \\
+tv   & 328.8 & 26.42 & 5.28  & 7.49 & 1.245 & 24.5 & 8.78 & 4.46 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Threshold slopes, bootstrap intervals and group-size bootstrap. The $F=0.6$
+intervals are 500-resample block-bootstrap intervals for the effective distance.}
+\label{tab:thrboot}
+{\footnotesize
+\begin{tabular}{llcc}
+\toprule
+Quantity & Type & Estimate & Interval \\
+\midrule
+Slope $\Delta d/\Delta F$ (m per 0.01) & flat & $-2.74$ & -- \\
+Slope $\Delta d/\Delta F$ (m per 0.01) & mod  & $-3.65$ & -- \\
+Slope $\Delta d/\Delta F$ (m per 0.01) & tv   & $-0.57$ & -- \\
+Alternative Hill slope (tv, m) & tv & $-1.571$ & -- \\
+$F=0.6$ distance (m) & flat & 63.4 & 61.6--65.0 \\
+$F=0.6$ distance (m) & mod  & 116.3 & 111.7--120.1 \\
+$F=0.6$ distance (m) & tv   & 138.7 & 130.4--147.0 \\
+Call-only group-size coefficient & all & $-1.456$ to $-0.210$ & 246 resamples \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Vocal-sequence statistics. Mixed-type counts are trials containing at least two
+call types. The matching statistics compare observed type matches with the random-type
+expectation.}
+\label{tab:vocaldetail}
+{\footnotesize
+\begin{tabular}{llcc}
+\toprule
+Quantity & Arm & Value & Test \\
+\midrule
+Mixed-type trials & natural call & 47/139 & $\chi^2=45.09$, $p=1.88\times10^{-11}$ \\
+Mixed-type trials & control & 3/139 & -- \\
+Tokens given vocalisation & natural call & 3.74 ($n=78$) & $U=336.5$, $p=0.306$ \\
+Tokens given vocalisation & control & 3.43 ($n=7$) & -- \\
+Token count vs distance & both & $\rho=0.051$ & $p=0.548$ \\
+Type matches & natural call & 97 vs 87.47 expected & lift 1.109, $p=0.125$ \\
+Type match, flat only & flat & 0.453 vs 0.356 & $p=0.040$ \\
+Repeated-type trials & natural call & 60 trials, share 0.677 & all-same 21.7\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Lognormal latency models. The censored refit assigns every non-responder a latency
+of 1.5 times the observed maximum.}
+\label{tab:latdetail}
+{\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Model & Term & Coefficient & SE & $p$ & Multiplier \\
+\midrule
+Head-up (uncensored) & distance & 0.116 & 0.133 & 0.389 & -- \\
+Head-up (uncensored) & group size & $-0.036$ & -- & 0.841 & -- \\
+Approach (uncensored) & distance & 0.456 & 0.132 & 0.0023 & 1.58 \\
+Vocal (uncensored) & distance & 0.214 & 0.087 & 0.0159 & 1.24 \\
+Head-up (censored) & distance & 0.244 & 0.089 & 0.0073 & 1.28 \\
+Approach (censored) & distance & 0.235 & 0.073 & 0.0016 & 1.27 \\
+Vocal (censored) & distance & 0.091 & 0.106 & 0.395 & 1.10 \\
+\midrule
+Negative binomial & AIC / dispersion & 531.19 & 1.439 & -- & -- \\
+Zero-inflated NB & AIC / dispersion & 521.71 & 0.537 & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Predicted response probability and median latency at Npenguins $=8$ and commuting
+context. Latencies are conditional on responding.}
+\label{tab:pred}
+\begin{tabular}{lcccc}
+\toprule
+Type & Distance (m) & $P$(response) & Approach median (s) & Vocal median (s) \\
+\midrule
+flat & 50 & 0.606 & 8.69 & 2.52 \\
+flat & 100 & 0.556 & 14.70 & 3.22 \\
+flat & 150 & 0.505 & 24.88 & 4.13 \\
+mod & 50 & 0.646 & 7.17 & 2.27 \\
+mod & 100 & 0.598 & 12.14 & 2.91 \\
+mod & 150 & 0.548 & 20.54 & 3.72 \\
+tv & 50 & 0.719 & 5.82 & 2.89 \\
+tv & 100 & 0.676 & 9.84 & 3.69 \\
+tv & 150 & 0.630 & 16.65 & 4.73 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\section{Appendix E: Design Distribution and Supplementary Detail}
+\label{app:E}
+This appendix records values that Section~2.2, Section~5.3 and Section~7.4 summarise in the
+body. Table~\ref{tab:design} gives the full design of the playback experiment, which the body
+describes only qualitatively. Table~\ref{tab:tornado} gives the three scenario ranges behind
+Figure~\ref{fig:tornado}. Table~\ref{tab:seldetail} gives the model-selection shares and the
+two central-threshold estimates that the body reports as a single rounded difference.
+
+\begin{table}[htbp]
+\centering
+\caption{Design of the playback experiment (Data02). Context counts refer to natural-call
+rows; distance counts refer to experiments. The body reports the shape of this distribution
+in words, the counts here.}
+\label{tab:design}
+{\footnotesize
+\begin{tabular}{llr}
+\toprule
+Quantity & Level & Count \\
+\midrule
+Context & commuting & 130 \\
+        & searching & 76 \\
+        & after     & 72 \\
+\midrule
+Nominal distance & 50~m  & 40 \\
+                 & 60~m  & 39 \\
+                 & 80~m  & 63 \\
+                 & 100~m & 52 \\
+                 & 150~m & 16 \\
+                 & 200~m & 17 \\
+\midrule
+\midrule
+\multicolumn{3}{l}{Response rate by context (natural-call rows)} \\
+commuting & 35 of 65 & 53.8 \\
+after     & 19 of 36 & 52.8 \\
+searching & 36 of 38 & 94.7 \\
+Group size & median / mean / SD & 8 / 10.73 / 9.64 \\
+Penguins observed & total & 1492 \\
+Playback tracks & total & 29 \\
+Paired distance mismatch & 90 of 139 (64.75\%) & median 20~m, maximum 150~m \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Tornado ranges (m) for the three sensitivity ingredients, by call type. Each entry
+is the spread of the $E=0.2$ radius induced by moving that ingredient across its stated
+range.}
+\label{tab:tornado}
+{\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Call type & $q\in[0.5,1.0]$ & fidelity loss 5--20\% & $F\in[0.5,0.7]$ \\
+\midrule
+flat & 70.6 & 17.5 & 42.7 \\
+mod  & 91.7 & 20.8 & 65.9 \\
+tv   & 15.1 & 4.0  & 10.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Model-selection shares and the two central-threshold estimates for mod. The block
+bootstrap resamples experiments in blocks of distance; the two $d_{50}$ values correspond to
+the Hill and logit fits, whose difference is reported in the body as about 0.2~m.}
+\label{tab:seldetail}
+{\footnotesize
+\begin{tabular}{llc}
+\toprule
+Call type & Selected model (500 block-bootstrap resamples) & Share (\%) \\
+\midrule
+flat & Hill  & 100.0 \\
+mod  & logit & 100.0 \\
+tv   & logit & 95.8 \\
+tv   & Hill  & 4.2 \\
+\midrule
+\multicolumn{3}{l}{mod $d_{50}$ (m): Hill 147.9, logit 148.1} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\end{document}
+
+

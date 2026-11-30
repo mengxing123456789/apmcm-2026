@@ -1,0 +1,444 @@
+{
+ "schema": "p30_radius/1",
+ "method": "sim_radius: largest distance on the simulated composite curve (variant C_hybrid, 25 distances, 1.5-384 m) at which F >= threshold, log-linear interpolation; obs_radius: bootstrap median of the fitted decay law (p2_threshold_ci_main.csv), lo/hi its 2.5-97.5 percentile",
+ "thresholds": [
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7
+ ],
+ "rows": [
+  {
+   "call_type": "flat",
+   "threshold": 0.3,
+   "level": "d30",
+   "sim_radius_m": 215.5397,
+   "sim_radius_from_7pts_m": 228.0692,
+   "obs_radius_m": 152.5307,
+   "obs_lo": 149.3285,
+   "obs_hi": 155.3945,
+   "diff_m": 63.009,
+   "diff_pct": 41.309,
+   "ratio": 1.4131,
+   "within_ci": false
+  },
+  {
+   "call_type": "flat",
+   "threshold": 0.4,
+   "level": "d40",
+   "sim_radius_m": 161.3486,
+   "sim_radius_from_7pts_m": 171.2473,
+   "obs_radius_m": 112.8748,
+   "obs_lo": 110.5064,
+   "obs_hi": 115.2315,
+   "diff_m": 48.4737,
+   "diff_pct": 42.9447,
+   "ratio": 1.4294,
+   "within_ci": false
+  },
+  {
+   "call_type": "flat",
+   "threshold": 0.5,
+   "level": "d50",
+   "sim_radius_m": 127.4425,
+   "sim_radius_from_7pts_m": 128.5822,
+   "obs_radius_m": 85.3496,
+   "obs_lo": 83.6272,
+   "obs_hi": 87.4027,
+   "diff_m": 42.0929,
+   "diff_pct": 49.3182,
+   "ratio": 1.4932,
+   "within_ci": false
+  },
+  {
+   "call_type": "flat",
+   "threshold": 0.6,
+   "level": "d60",
+   "sim_radius_m": 90.5653,
+   "sim_radius_from_7pts_m": 87.2292,
+   "obs_radius_m": 63.2828,
+   "obs_lo": 61.5773,
+   "obs_hi": 65.043,
+   "diff_m": 27.2825,
+   "diff_pct": 43.1121,
+   "ratio": 1.4311,
+   "within_ci": false
+  },
+  {
+   "call_type": "flat",
+   "threshold": 0.7,
+   "level": "d70",
+   "sim_radius_m": 53.7834,
+   "sim_radius_from_7pts_m": 48.6172,
+   "obs_radius_m": 42.8344,
+   "obs_lo": 41.1223,
+   "obs_hi": 44.5855,
+   "diff_m": 10.949,
+   "diff_pct": 25.5613,
+   "ratio": 1.2556,
+   "within_ci": false
+  },
+  {
+   "call_type": "mod",
+   "threshold": 0.3,
+   "level": "d30",
+   "sim_radius_m": 233.103,
+   "sim_radius_from_7pts_m": 234.0681,
+   "obs_radius_m": 227.8476,
+   "obs_lo": 224.0281,
+   "obs_hi": 230.9435,
+   "diff_m": 5.2554,
+   "diff_pct": 2.3065,
+   "ratio": 1.0231,
+   "within_ci": false
+  },
+  {
+   "call_type": "mod",
+   "threshold": 0.4,
+   "level": "d40",
+   "sim_radius_m": 181.385,
+   "sim_radius_from_7pts_m": 182.1051,
+   "obs_radius_m": 183.2648,
+   "obs_lo": 178.8626,
+   "obs_hi": 187.0724,
+   "diff_m": -1.8798,
+   "diff_pct": -1.0257,
+   "ratio": 0.9897,
+   "within_ci": true
+  },
+  {
+   "call_type": "mod",
+   "threshold": 0.5,
+   "level": "d50",
+   "sim_radius_m": 143.788,
+   "sim_radius_from_7pts_m": 141.6779,
+   "obs_radius_m": 147.6493,
+   "obs_lo": 143.6546,
+   "obs_hi": 152.0414,
+   "diff_m": -3.8613,
+   "diff_pct": -2.6152,
+   "ratio": 0.9738,
+   "within_ci": true
+  },
+  {
+   "call_type": "mod",
+   "threshold": 0.6,
+   "level": "d60",
+   "sim_radius_m": 104.6197,
+   "sim_radius_from_7pts_m": 99.6411,
+   "obs_radius_m": 115.5874,
+   "obs_lo": 111.7497,
+   "obs_hi": 120.1213,
+   "diff_m": -10.9677,
+   "diff_pct": -9.4886,
+   "ratio": 0.9051,
+   "within_ci": false
+  },
+  {
+   "call_type": "mod",
+   "threshold": 0.7,
+   "level": "d70",
+   "sim_radius_m": 66.4372,
+   "sim_radius_from_7pts_m": 65.4336,
+   "obs_radius_m": 82.0453,
+   "obs_lo": 78.5113,
+   "obs_hi": 86.6873,
+   "diff_m": -15.6082,
+   "diff_pct": -19.0238,
+   "ratio": 0.8098,
+   "within_ci": false
+  },
+  {
+   "call_type": "tv",
+   "threshold": 0.3,
+   "level": "d30",
+   "sim_radius_m": 242.2119,
+   "sim_radius_from_7pts_m": 241.8949,
+   "obs_radius_m": 147.7238,
+   "obs_lo": 145.9553,
+   "obs_hi": 239.8268,
+   "diff_m": 94.4881,
+   "diff_pct": 63.9627,
+   "ratio": 1.6396,
+   "within_ci": false
+  },
+  {
+   "call_type": "tv",
+   "threshold": 0.4,
+   "level": "d40",
+   "sim_radius_m": 194.4141,
+   "sim_radius_from_7pts_m": 188.9822,
+   "obs_radius_m": 138.9812,
+   "obs_lo": 138.1997,
+   "obs_hi": 200.1645,
+   "diff_m": 55.4328,
+   "diff_pct": 39.8851,
+   "ratio": 1.3989,
+   "within_ci": true
+  },
+  {
+   "call_type": "tv",
+   "threshold": 0.5,
+   "level": "d50",
+   "sim_radius_m": 152.6663,
+   "sim_radius_from_7pts_m": 147.6437,
+   "obs_radius_m": 134.7643,
+   "obs_lo": 134.2238,
+   "obs_hi": 173.7977,
+   "diff_m": 17.902,
+   "diff_pct": 13.284,
+   "ratio": 1.1328,
+   "within_ci": true
+  },
+  {
+   "call_type": "tv",
+   "threshold": 0.6,
+   "level": "d60",
+   "sim_radius_m": 110.3219,
+   "sim_radius_from_7pts_m": 107.0974,
+   "obs_radius_m": 130.7901,
+   "obs_lo": 130.3957,
+   "obs_hi": 146.9878,
+   "diff_m": -20.4682,
+   "diff_pct": -15.6497,
+   "ratio": 0.8435,
+   "within_ci": false
+  },
+  {
+   "call_type": "tv",
+   "threshold": 0.7,
+   "level": "d70",
+   "sim_radius_m": 72.1536,
+   "sim_radius_from_7pts_m": 70.1667,
+   "obs_radius_m": 124.4017,
+   "obs_lo": 106.2113,
+   "obs_hi": 124.8491,
+   "diff_m": -52.2482,
+   "diff_pct": -41.9996,
+   "ratio": 0.58,
+   "within_ci": false
+  }
+ ],
+ "per_call": {
+  "flat": {
+   "thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+   ],
+   "sim_radius_m": [
+    215.54,
+    161.349,
+    127.443,
+    90.565,
+    53.783
+   ],
+   "obs_radius_m": [
+    152.531,
+    112.875,
+    85.35,
+    63.283,
+    42.834
+   ],
+   "diff_m": [
+    63.009,
+    48.474,
+    42.093,
+    27.283,
+    10.949
+   ],
+   "diff_pct": [
+    41.31,
+    42.94,
+    49.32,
+    43.11,
+    25.56
+   ],
+   "mean_abs_diff_pct": 40.4490708712038,
+   "n_within_ci": 0
+  },
+  "mod": {
+   "thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+   ],
+   "sim_radius_m": [
+    233.103,
+    181.385,
+    143.788,
+    104.62,
+    66.437
+   ],
+   "obs_radius_m": [
+    227.848,
+    183.265,
+    147.649,
+    115.587,
+    82.045
+   ],
+   "diff_m": [
+    5.255,
+    -1.88,
+    -3.861,
+    -10.968,
+    -15.608
+   ],
+   "diff_pct": [
+    2.31,
+    -1.03,
+    -2.62,
+    -9.49,
+    -19.02
+   ],
+   "mean_abs_diff_pct": 6.891988543828953,
+   "n_within_ci": 2
+  },
+  "tv": {
+   "thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+   ],
+   "sim_radius_m": [
+    242.212,
+    194.414,
+    152.666,
+    110.322,
+    72.154
+   ],
+   "obs_radius_m": [
+    147.724,
+    138.981,
+    134.764,
+    130.79,
+    124.402
+   ],
+   "diff_m": [
+    94.488,
+    55.433,
+    17.902,
+    -20.468,
+    -52.248
+   ],
+   "diff_pct": [
+    63.96,
+    39.89,
+    13.28,
+    -15.65,
+    -42.0
+   ],
+   "mean_abs_diff_pct": 34.956197818864254,
+   "n_within_ci": 2
+  }
+ },
+ "summary": {
+  "n_rows": 15,
+  "mean_abs_diff_pct": 27.432419077965665,
+  "median_abs_diff_pct": 25.56130866242807,
+  "max_abs_diff_pct": 63.9626724967485,
+  "n_within_ci": 4,
+  "mean_ratio": 1.154587376114669
+ },
+ "sensitivity": {
+  "B_duct": {
+   "flat": {
+    "d30": 183.61,
+    "d40": 149.16,
+    "d50": 113.82,
+    "d60": 72.88,
+    "d70": 43.77
+   },
+   "mod": {
+    "d30": 223.01,
+    "d40": 175.94,
+    "d50": 138.8,
+    "d60": 94.86,
+    "d70": 59.02
+   },
+   "tv": {
+    "d30": 256.0,
+    "d40": 206.17,
+    "d50": 160.17,
+    "d60": 122.04,
+    "d70": 79.78
+   }
+  },
+  "D_paramfree": {
+   "flat": {
+    "d30": 256.0,
+    "d40": 256.0,
+    "d50": 101.32,
+    "d60": 74.38,
+    "d70": 51.47
+   },
+   "mod": {
+    "d30": 256.0,
+    "d40": 138.99,
+    "d50": 103.96,
+    "d60": 83.52,
+    "d70": 67.1
+   },
+   "tv": {
+    "d30": 256.0,
+    "d40": 126.11,
+    "d50": 104.16,
+    "d60": 86.03,
+    "d70": 71.06
+   }
+  },
+  "A_freefield": {
+   "flat": {
+    "d30": 49.87,
+    "d40": 37.9,
+    "d50": 27.08,
+    "d60": 17.5,
+    "d70": 10.21
+   },
+   "mod": {
+    "d30": 62.12,
+    "d40": 46.24,
+    "d50": 34.43,
+    "d60": 22.66,
+    "d70": 13.66
+   },
+   "tv": {
+    "d30": 72.49,
+    "d40": 53.97,
+    "d50": 39.82,
+    "d60": 28.19,
+    "d70": 17.96
+   }
+  },
+  "C_hybrid_7pts": {
+   "flat": {
+    "d30": 228.07,
+    "d40": 171.25,
+    "d50": 128.58,
+    "d60": 87.23,
+    "d70": 48.62
+   },
+   "mod": {
+    "d30": 234.07,
+    "d40": 182.11,
+    "d50": 141.68,
+    "d60": 99.64,
+    "d70": 65.43
+   },
+   "tv": {
+    "d30": 241.89,
+    "d40": 188.98,
+    "d50": 147.64,
+    "d60": 107.1,
+    "d70": 70.17
+   }
+  }
+ }
+}

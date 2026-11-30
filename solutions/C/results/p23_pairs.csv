@@ -1,0 +1,7 @@
+﻿arm,pair,a1b1,a1b0,a0b1,a0b0,OR,fisher_p,note,n
+call,HU-AP,17,38,6,78,5.815789473684211,0.000348367934231233,exact,139
+call,HU-VO,42,13,34,50,4.751131221719457,5.0416429301023624e-05,exact,139
+call,AP-VO,19,4,57,59,4.916666666666667,0.005066909625442635,exact,139
+control,HU-AP,0,13,0,126,9.37037037037037,1.0,Haldane-Anscombe 0.5 correction applied (zero cell),139
+control,HU-VO,0,13,5,121,0.8181818181818182,1.0,Haldane-Anscombe 0.5 correction applied (zero cell),139
+control,AP-VO,0,0,5,134,24.454545454545453,1.0,Haldane-Anscombe 0.5 correction applied (zero cell),139

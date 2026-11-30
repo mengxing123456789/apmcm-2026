@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Interventions that reuse the six trained checkpoints on the same 261 validation patches. The last row estimates area from the probability map instead of thresholding it, so IoU and the Brier score are not defined for it.}
+\label{tab:p1ens}
+\begin{tabular}{lccccc}
+\toprule
+Setting & Aggregate IoU & Mean IoU & Mean area error (\%) & Total bias & Brier \\
+\midrule
+Best single model & 0.8371 & 0.5624 & 197.2 & +0.0251 & 0.0195 \\
+Ensemble, six fusion models & 0.8413 & 0.5678 & 209.3 & +0.0271 & 0.0186 \\
+Ensemble, plus both ablations & 0.8423 & 0.5658 & 208.1 & +0.0189 & 0.0209 \\
+Global threshold, 0.55 & 0.8422 & 0.5666 & 195.5 & +0.0089 & 0.0186 \\
+Hysteresis, 0.5/0.8 & 0.8438 & 0.5681 & 192.7 & +0.0162 & 0.0186 \\
+Uncertainty-adaptive & 0.8422 & 0.5666 & 195.4 & +0.0092 & 0.0186 \\
+Area from calibrated soft sum & -- & -- & 4237.0 & -0.0115 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

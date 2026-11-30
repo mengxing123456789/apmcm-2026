@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Problem 1 area-error decomposition by true positive-rate bucket (cross-attention model, seed 2026). All error columns are percentages of the true area; the mean is signed.}
+\label{tab:p1bucket}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Positive rate & $n$ & Mean IoU & Median $|$ARE$|$ (\%) & $p_{90}$ $|$ARE$|$ (\%) & Mean signed error (\%) \\
+\midrule
+0--1\% & 58 & 0.1670 & 313.7 & 1743.2 & +1203.3 \\
+1--5\% & 81 & 0.4903 & 27.5 & 68.4 & +33.0 \\
+5--20\% & 69 & 0.6822 & 7.5 & 25.8 & -1.5 \\
+20--50\% & 30 & 0.8572 & 4.0 & 10.2 & -3.9 \\
+50--100\% & 23 & 0.9696 & 1.1 & 3.1 & -1.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
