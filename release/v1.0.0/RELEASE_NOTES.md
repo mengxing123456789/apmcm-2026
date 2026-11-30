@@ -35,8 +35,8 @@
 GitHub Actions 已构建并推送：
 
 ```
-ghcr.io/mengxing123456789/apmcm-repro:2026
-ghcr.io/mengxing123456789/apmcm-repro:sha-063979dd7c5b885517bc0d72d5689f4180da61f3
+ghcr.io/mengxing123456789/apmcm-2026-repro:2026
+ghcr.io/mengxing123456789/apmcm-2026-repro:sha-063979dd7c5b885517bc0d72d5689f4180da61f3
 ```
 
 摘要 `sha256:34f816681b85b24e802248c22cab48ec49e3091d4bc1ec009932d276d12eb85f`。私有仓库的镜像需要 `docker login ghcr.io` 后拉取；容器内已实测 `check_reproduction.py` 17/17 + 118/118、`xelatex ×2` 40 页 0 error。

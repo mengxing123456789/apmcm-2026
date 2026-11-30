@@ -38,7 +38,7 @@ pitfalls/          82 条编号坑位（环境 / 建模 / 写作 / 一等奖手�
 past-problems/     2015–2026 官方题面 PDF（32 份）与 35 份题面文本、归档清单
 award-papers/      2022–2025 优秀论文 PDF（22 篇）+ 同文 OCR/抽取文本（22 份）
 release/           v1.0.0 发布资产与 Release 说明（四个提交件 + SHA256）
-packages/          apmcm-repro 容器环境定义（TeX Live + Python），可发 GHCR
+packages/          apmcm-2026-repro 容器环境定义（TeX Live + Python），可发 GHCR
 MANIFEST.md        逐目录、逐关键文件的具体说明
 ```
 
@@ -110,7 +110,7 @@ python check_reproduction.py
 
 ## 容器镜像
 
-GitHub Actions 每次 push `main` 会构建并推送 `ghcr.io/mengxing123456789/apmcm-repro:2026`
+GitHub Actions 每次 push `main` 会构建并推送 `ghcr.io/mengxing123456789/apmcm-2026-repro:2026`
 （摘要 `sha256:34f816681b85b24e802248c22cab48ec49e3091d4bc1ec009932d276d12eb85f`）。
 私有仓库需先 `docker login ghcr.io`。镜像内不含 CUDA/torch（训练在宿主 GPU），但包含
 XeLaTeX + Microsoft 字体 + Python 检查链；容器内已实测 `check_reproduction.py` 17/17 + 118/118、
