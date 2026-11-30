@@ -13,6 +13,6 @@ figures/  the plotted PDFs used in the paper
 
 Reproduce
 ---------
-Run the scripts in code/ in numeric order. Input data paths are read from
-environment variables (see the top of 00_common.py); point them at the
-official attachment directories before running.
+Run the scripts in code/ in numeric order. Paths are resolved relative to
+this directory; point APMCM_DATA at the official attachment directories
+before running. The paper quotes the JSON/CSV files in results/.
